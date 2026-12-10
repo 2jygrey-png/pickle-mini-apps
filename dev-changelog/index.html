@@ -701,10 +701,10 @@
         <div id="timeline"></div>
       </section>
 
-      <section class="block" id="expBlock">
+      <section class="block" id="expBlock" hidden>
         <div class="sec-head">
-          <span class="num">04</span>
-          <h2>대외활동 · 경험 보고서</h2>
+          <span class="num">EXP</span>
+          <h2>경험 · 대외활동 보고서</h2>
           <span class="hint">대회·견학·포트폴리오 기록</span>
         </div>
         <div id="experiences"></div>
@@ -775,7 +775,7 @@
    3) 아래 APP_VERSION 을 올린다.
    ═══════════════════════════════════════════════════════════════ */
 
-var APP_VERSION = 'v1.2.0';
+var APP_VERSION = 'v1.3.0';
 var EXPORT_DATE = '2026-12-10';
 
 var PROJECTS = [
@@ -886,9 +886,9 @@ var PROJECTS = [
     id: 'devlog',
     name: '지윤이의 개발일지',
     short: '개발일지',
-    currentVersion: 'v1.2.0',
+    currentVersion: 'v1.3.0',
     period: '2026-12-10',
-    updated: '2026-12-10 15:46',
+    updated: '2026-12-10 15:48',
     stack: ['HTML·CSS·JS', 'Markdown 생성기', 'Clipboard API + 폴백', 'Blob 다운로드', 'localStorage 메모'],
     design: [
       '버전 번호와 시각은 JetBrains Mono로 맞춰 릴리스 노트처럼 정렬되게',
@@ -897,6 +897,9 @@ var PROJECTS = [
       '메모는 항목마다 devlog_notes_v1:<id> 키로 따로 저장해 서로 덮어쓰지 않게'
     ],
     releases: [
+      { v: 'v1.3.0', date: '12/10', time: '15:48', level: 'minor',
+        title: '경험·대회 전용 탭 분리 및 지스타 체험 보강',
+        points: ['경험 보고서를 개발일지 하단(04번)에서 상단 「경험·대회」 전용 탭으로 분리', '구글 포토 기록을 반영해 VR 시연·레이싱 시뮬레이터·특설무대 체험 내용을 보고서에 보강'] },
       { v: 'v1.2.0', date: '12/10', time: '15:46', level: 'minor',
         title: '대외활동 · 경험 보고서 섹션 추가',
         points: ['04번 「대외활동 · 경험 보고서」 구역을 새로 추가해 견학·대회 기록을 포트폴리오용 보고서 형식으로 보관', '군산대 앵커(RISE)사업단 「AI·SW관련 견학(국제 G-STAR 2026 참관 및 동서대학교 견학)」 보고서 등록', '개별 보고서 복사 · .md 다운로드 및 전체 .md 내보내기 연동'] },
@@ -935,7 +938,7 @@ var EXPERIENCES = [
       },
       {
         heading: '2. 주요 활동 내용',
-        body: '부산 벡스코에서 열린 G-STAR 2026은 41개국 1237개사가 참여한 대규모 전시회였다. 제1전시장에서는 크래프톤·호요버스·웹젠·크랙 등 주요 기업의 대형 부스와 신작 시연을 둘러보았고 제2전시장에서는 글로벌 게임 쇼케이스와 100여 개 개발사가 모인 인디 쇼케이스 2.0(Galaxy)을 참관했다. 또한 AR·VR 기반 체험 콘텐츠와 Unity AI Game Jam 등 AI 기술이 실제 게임 개발에 적용된 사례를 확인했다. 이어 동서대학교 AI+X 융합연구센터를 방문해 학내 연구 환경과 AI 융합 세미나 내용을 듣고 질의응답과 교류 시간을 가졌다.'
+        body: '부산 벡스코에서 열린 G-STAR 2026은 41개국 1237개사가 참여한 대규모 전시회였다. 11월 19일에는 벡스코 전시장 외부 포토존을 시작으로 제1전시장 주요 부스와 제2전시장 글로벌·인디 쇼케이스를 둘러보았다. 특히 현장 체험존에서 VR 헤드셋과 모션 컨트롤러를 착용한 가상현실 시연과 레이싱 시뮬레이터 주행 체험에 직접 참여했고 특설무대 현장 행사도 참관했다. 이어 동서대학교 AI+X 융합연구센터 견학 및 세미나를 통해 대학 융합 연구와 AI·SW 활용 사례를 접했다.'
       },
       {
         heading: '3. 현장 관찰 및 배운 점',
@@ -1009,6 +1012,7 @@ function renderTabs() {
   PROJECTS.forEach(function (p) {
     list.push({ id: p.id, label: p.short, count: p.releases.length });
   });
+  list.push({ id: 'exp', label: '경험·대회', count: EXPERIENCES.length });
   list.forEach(function (t) {
     var b = el('button', 'tab', t.label);
     b.type = 'button';
@@ -1024,17 +1028,25 @@ function renderTabs() {
   });
 }
 function applyFilter() {
+  var isExp = (currentFilter === 'exp');
+  var pb = $('#projectBlock'), nb = $('#noteBlock'), tb = $('#timelineBlock'), eb = $('#expBlock');
+  if (pb) pb.hidden = isExp;
+  if (nb) nb.hidden = isExp;
+  if (tb) tb.hidden = isExp;
+  if (eb) eb.hidden = !isExp;
+
   Array.prototype.forEach.call(document.querySelectorAll('.card'), function (c) {
-    c.hidden = !(currentFilter === 'all' || c.getAttribute('data-project') === currentFilter);
+    if (!c.getAttribute('data-project')) return;
+    c.hidden = isExp || !(currentFilter === 'all' || c.getAttribute('data-project') === currentFilter);
   });
   Array.prototype.forEach.call(document.querySelectorAll('.proj-group'), function (g) {
-    g.hidden = !(currentFilter === 'all' || g.getAttribute('data-project') === currentFilter);
+    g.hidden = isExp || !(currentFilter === 'all' || g.getAttribute('data-project') === currentFilter);
   });
   Array.prototype.forEach.call(document.querySelectorAll('.note'), function (n) {
-    n.hidden = !(currentFilter === 'all' || n.getAttribute('data-project') === currentFilter);
+    n.hidden = isExp || !(currentFilter === 'all' || n.getAttribute('data-project') === currentFilter);
   });
   var sel = $('#nProject');
-  if (sel && currentFilter !== 'all') {
+  if (sel && currentFilter !== 'all' && currentFilter !== 'exp') {
     sel.value = currentFilter;
   }
 }
