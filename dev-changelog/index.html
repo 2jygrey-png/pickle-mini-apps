@@ -700,6 +700,15 @@
         </div>
         <div id="timeline"></div>
       </section>
+
+      <section class="block" id="expBlock">
+        <div class="sec-head">
+          <span class="num">04</span>
+          <h2>대외활동 · 경험 보고서</h2>
+          <span class="hint">대회·견학·포트폴리오 기록</span>
+        </div>
+        <div id="experiences"></div>
+      </section>
     </div>
 
     <aside class="side">
@@ -766,7 +775,7 @@
    3) 아래 APP_VERSION 을 올린다.
    ═══════════════════════════════════════════════════════════════ */
 
-var APP_VERSION = 'v1.1.1';
+var APP_VERSION = 'v1.2.0';
 var EXPORT_DATE = '2026-12-10';
 
 var PROJECTS = [
@@ -877,9 +886,9 @@ var PROJECTS = [
     id: 'devlog',
     name: '지윤이의 개발일지',
     short: '개발일지',
-    currentVersion: 'v1.1.1',
+    currentVersion: 'v1.2.0',
     period: '2026-12-10',
-    updated: '2026-12-10 15:40',
+    updated: '2026-12-10 15:46',
     stack: ['HTML·CSS·JS', 'Markdown 생성기', 'Clipboard API + 폴백', 'Blob 다운로드', 'localStorage 메모'],
     design: [
       '버전 번호와 시각은 JetBrains Mono로 맞춰 릴리스 노트처럼 정렬되게',
@@ -888,6 +897,9 @@ var PROJECTS = [
       '메모는 항목마다 devlog_notes_v1:<id> 키로 따로 저장해 서로 덮어쓰지 않게'
     ],
     releases: [
+      { v: 'v1.2.0', date: '12/10', time: '15:46', level: 'minor',
+        title: '대외활동 · 경험 보고서 섹션 추가',
+        points: ['04번 「대외활동 · 경험 보고서」 구역을 새로 추가해 견학·대회 기록을 포트폴리오용 보고서 형식으로 보관', '군산대 앵커(RISE)사업단 「AI·SW관련 견학(국제 G-STAR 2026 참관 및 동서대학교 견학)」 보고서 등록', '개별 보고서 복사 · .md 다운로드 및 전체 .md 내보내기 연동'] },
       { v: 'v1.1.1', date: '12/10', time: '15:40', level: 'patch',
         title: '펼치기·접기 버튼 문구 다듬기',
         points: ['타임라인 상단 버튼 문구를 「모두 펼치기 / 모두 접기」에서 「펼치기 / 접기」로 간결하게 수정'] },
@@ -903,6 +915,36 @@ var PROJECTS = [
       { v: 'v1.0.0', date: '12/10', time: '15:20', level: 'major',
         title: '최초 제작',
         points: ['세 미니앱의 릴리스 노트를 한 타임라인에 모음', '프로젝트별 요약 카드 — 현재 버전·기술 스택·설계 포인트', '마크다운 복사와 .md 파일 내려받기 (전체·프로젝트·버전 단위)', '직접 메모 추가·삭제와 내보내기 포함', '라이트·다크 모드, 프로젝트 필터 탭'] }
+    ]
+  }
+];
+
+var EXPERIENCES = [
+  {
+    id: 'gstar-2026',
+    title: 'AI·SW 관련 견학 (국제 G-STAR 2026 참관 및 동서대학교 견학)',
+    org: '국립군산대학교 앵커(RISE)사업단 · 글로컬대학30',
+    period: '2026.11.19 ~ 2026.11.20 (1박 2일)',
+    place: '부산 벡스코(BEXCO) · 동서대학교 AI+X 융합연구센터',
+    tags: ['현장견학', 'AI·SW', 'G-STAR 2026', '인디게임', '산학협력'],
+    sourceUrl: 'https://rise.kunsan.ac.kr/index.do?menuUid=ff8080819a3980b4019a4c382cd202f7&itemUid=f591eee0a0c73de401a12d6d65da3118',
+    sections: [
+      {
+        heading: '1. 참가 개요',
+        body: '국립군산대학교 앵커(RISE)사업단이 주관한 AI·SW 관련 견학 프로그램에 선정되어 2026년 11월 19일부터 20일까지 부산 벡스코와 동서대학교를 방문했다. 이번 견학은 국내 최대 국제 게임 전시회인 G-STAR 2026 현장을 직접 살펴보고 최신 AI·SW 기술 동향과 대학 융합 연구 사례를 익히기 위해 참여했다.'
+      },
+      {
+        heading: '2. 주요 활동 내용',
+        body: '부산 벡스코에서 열린 G-STAR 2026은 41개국 1237개사가 참여한 대규모 전시회였다. 제1전시장에서는 크래프톤·호요버스·웹젠·크랙 등 주요 기업의 대형 부스와 신작 시연을 둘러보았고 제2전시장에서는 글로벌 게임 쇼케이스와 100여 개 개발사가 모인 인디 쇼케이스 2.0(Galaxy)을 참관했다. 또한 AR·VR 기반 체험 콘텐츠와 Unity AI Game Jam 등 AI 기술이 실제 게임 개발에 적용된 사례를 확인했다. 이어 동서대학교 AI+X 융합연구센터를 방문해 학내 연구 환경과 AI 융합 세미나 내용을 듣고 질의응답과 교류 시간을 가졌다.'
+      },
+      {
+        heading: '3. 현장 관찰 및 배운 점',
+        body: '전시 현장을 둘러보며 게임 산업이 단순 그래픽과 연출을 넘어 AI 스토리 창작과 생성형 AI 도구 및 멀티플랫폼 최적화 기술과 빠르게 결합하고 있다는 점을 체감했다. 특히 인디 쇼케이스 부스에서는 소규모 팀이나 개인 개발자도 뚜렷한 기획과 기술적 완성도가 있으면 충분히 경쟁력 있는 결과물을 만들어 낼 수 있다는 점이 인상 깊었다. 동서대학교 세미나에서는 전공 지식을 실제 프로젝트와 융합 연구로 확장하는 과정을 보며 대학 생활 동안 어떤 역량을 쌓아야 할지 방향을 잡을 수 있었다.'
+      },
+      {
+        heading: '4. 전공 및 진로 연계',
+        body: '컴퓨터정보전공 전과와 정보교사 진로를 준비하는 입장에서 최신 SW·AI 산업의 흐름과 실제 개발 환경을 눈으로 확인한 뜻깊은 경험이었다. 이번 견학에서 본 AI 활용 개발 방식과 프로젝트 기획 사례를 바탕으로 앞으로 미니앱 제작과 GitHub 아카이빙 및 교내외 대회 도전을 꾸준히 이어갈 계획이다.'
+      }
     ]
   }
 ];
@@ -946,6 +988,7 @@ function renderStats() {
   var items = [
     ['프로젝트', PROJECTS.length + '개'],
     ['릴리스', totalReleases() + '건'],
+    ['경험', EXPERIENCES.length + '건'],
     ['개발일지', APP_VERSION],
     ['기준일', EXPORT_DATE]
   ];
@@ -1335,8 +1378,83 @@ function fullMarkdown() {
     L.push('');
   });
   L.push('지윤이의 Pickle 미니앱 · 지윤이의 개발일지 ' + APP_VERSION + '에서 내보냄 (' + EXPORT_DATE + ')');
+  if (EXPERIENCES.length) {
+    L.push('');
+    L.push('## 대외활동 · 경험 보고서');
+    L.push('');
+    EXPERIENCES.forEach(function (ex) {
+      L.push(experienceMarkdown(ex));
+      L.push('---');
+      L.push('');
+    });
+  }
   L.push('');
   return L.join('\n').replace(/\n{3,}/g, '\n\n');
+}
+
+function experienceMarkdown(ex) {
+  var L = [];
+  L.push('### ' + ex.title);
+  L.push('');
+  L.push('- 주관: ' + ex.org);
+  L.push('- 기간: ' + ex.period);
+  L.push('- 장소: ' + ex.place);
+  L.push('- 키워드: ' + ex.tags.join(', '));
+  L.push('');
+  ex.sections.forEach(function (s) {
+    L.push('#### ' + s.heading);
+    L.push('');
+    L.push(s.body);
+    L.push('');
+  });
+  return L.join('\n');
+}
+
+function renderExperiences() {
+  var wrap = $('#experiences');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  EXPERIENCES.forEach(function (ex) {
+    var card = el('article', 'card');
+    card.style.marginBottom = '12px';
+
+    var tagRow = el('div', 'chips');
+    tagRow.style.marginTop = '0';
+    ex.tags.forEach(function (t) { tagRow.appendChild(el('span', 'chip', t)); });
+    card.appendChild(tagRow);
+
+    card.appendChild(el('div', 'pname', ex.title));
+
+    var meta = el('div', 'rls-count', ex.org + ' · ' + ex.period);
+    meta.style.marginBottom = '4px';
+    card.appendChild(meta);
+    var place = el('div', 'rls-count', '장소: ' + ex.place);
+    place.style.marginBottom = '12px';
+    card.appendChild(place);
+
+    ex.sections.forEach(function (s) {
+      var h = el('div', null, s.heading);
+      h.style.cssText = 'font-weight:700;font-size:13px;margin:12px 0 4px;color:var(--ink)';
+      card.appendChild(h);
+      var p = el('p', null, s.body);
+      p.style.cssText = 'margin:0;font-size:13px;line-height:1.65;color:var(--ink-2)';
+      card.appendChild(p);
+    });
+
+    var act = el('div', 'card-actions');
+    act.style.marginTop = '14px';
+    var copyBtn = el('button', 'btn', '보고서 복사');
+    copyBtn.type = 'button';
+    copyBtn.addEventListener('click', function () { copyText(experienceMarkdown(ex), '경험 보고서를 복사했어요'); });
+    var dlBtn = el('button', 'btn', '.md');
+    dlBtn.type = 'button';
+    dlBtn.addEventListener('click', function () { downloadMd('# ' + ex.title + '\n\n' + experienceMarkdown(ex), 'jiyun-exp-' + ex.id + '.md'); });
+    act.appendChild(copyBtn);
+    act.appendChild(dlBtn);
+    card.appendChild(act);
+
+    wrap.appendChild(card);
+  });
 }
 
 /* ── 복사 / 다운로드 ────────────────────────── */
@@ -1419,6 +1537,7 @@ function init() {
   renderTabs();
   renderCards();
   renderTimeline();
+  renderExperiences();
   setupNoteForm();
   renderNotes();
   applyFilter();
