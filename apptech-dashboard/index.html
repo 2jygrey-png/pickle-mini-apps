@@ -1537,6 +1537,62 @@
       </div>
     </article>
 
+    <!-- 오늘 참여 완료한 인스타그램 댓글 이벤트 5건 -->
+    <article class="card ev-mini" data-cat="event" data-platform="인스타그램" data-reward="페이·상품권" data-date="2026-12-16">
+      <div class="card-head">
+        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
+        <div class="card-title">
+          <h3>국민체력100 건강목표</h3>
+          <p>올리브영 1만원 · 12.16 발표</p>
+        </div>
+        <span class="badge grey js-dday-badge">D-6</span>
+      </div>
+    </article>
+
+    <article class="card ev-mini" data-cat="event" data-platform="인스타그램" data-reward="패션·신발" data-date="2026-12-16">
+      <div class="card-head">
+        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
+        <div class="card-title">
+          <h3>노엘리 팔로우&amp;댓글</h3>
+          <p>니트 집업·메가커피 · 12.16 발표</p>
+        </div>
+        <span class="badge grey js-dday-badge">D-6</span>
+      </div>
+    </article>
+
+    <article class="card ev-mini" data-cat="event" data-platform="인스타그램" data-reward="페이·상품권" data-date="2026-12-18">
+      <div class="card-head">
+        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
+        <div class="card-title">
+          <h3>렌탈페이 난방비 절약팁</h3>
+          <p>신세계 5만·배민 1만 · ~12.18 마감</p>
+        </div>
+        <span class="badge grey js-dday-badge">D-8</span>
+      </div>
+    </article>
+
+    <article class="card ev-mini" data-cat="event" data-platform="인스타그램" data-reward="식품·간식" data-date="2026-12-21">
+      <div class="card-head">
+        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
+        <div class="card-title">
+          <h3>비발디파크 연말계획</h3>
+          <p>뚜레쥬르 순우유 케이크 · 12.21 발표</p>
+        </div>
+        <span class="badge grey js-dday-badge">D-11</span>
+      </div>
+    </article>
+
+    <article class="card ev-mini" data-cat="event" data-platform="인스타그램" data-reward="뷰티·화장품" data-date="2026-12-31">
+      <div class="card-head">
+        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
+        <div class="card-title">
+          <h3>29CM 홀리데이 뷰티</h3>
+          <p>러쉬·설화수·정샘물 · 12.31 발표</p>
+        </div>
+        <span class="badge grey js-dday-badge">D-21</span>
+      </div>
+    </article>
+
     <!-- 헤이폴 -->
     <article class="card ev-mini" data-cat="event" data-platform="헤이폴" data-reward="페이·상품권" data-nocount>
       <div class="card-head">
@@ -2815,8 +2871,8 @@
   var EV_VIEW_KEY = 'apptech_ev_view';
   var evView = ssGet(EV_VIEW_KEY) || 'date';
   if (['date', 'platform', 'reward'].indexOf(evView) === -1) evView = 'date';
-  var EV_PLATFORM_ORDER = ['공공기관', '유튜브', 'INGRAM', '헤이폴'];
-  var EV_REWARD_ORDER = ['페이·상품권', '커피·음료', '식품·간식', '디지털·가전', '패션·신발', '문화·여가'];
+  var EV_PLATFORM_ORDER = ['공공기관', '유튜브', '인스타그램', 'INGRAM', '헤이폴'];
+  var EV_REWARD_ORDER = ['페이·상품권', '커피·음료', '식품·간식', '뷰티·화장품', '디지털·가전', '패션·신발', '문화·여가'];
   var evAnchor = $('#pastCard');
   var evCards = $$('.card[data-cat="event"]').filter(function(c){
     return !c.hasAttribute('data-nogroup');
