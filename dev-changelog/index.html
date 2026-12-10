@@ -691,7 +691,7 @@
         <div class="sec-head">
           <span class="num">03</span>
           <h2>패치노트 타임라인</h2>
-          <button class="mini-btn" id="toggleAllRel" type="button" style="margin-left:auto">모두 펼치기</button>
+          <button class="mini-btn" id="toggleAllRel" type="button" style="margin-left:auto">펼치기</button>
         </div>
         <div class="tabs" id="tlSortTabs" role="group" aria-label="타임라인 정렬" style="margin-bottom:14px">
           <button class="tab" type="button" data-sort="newest" aria-pressed="true">최신순</button>
@@ -766,7 +766,7 @@
    3) 아래 APP_VERSION 을 올린다.
    ═══════════════════════════════════════════════════════════════ */
 
-var APP_VERSION = 'v1.1.0';
+var APP_VERSION = 'v1.1.1';
 var EXPORT_DATE = '2026-12-10';
 
 var PROJECTS = [
@@ -877,9 +877,9 @@ var PROJECTS = [
     id: 'devlog',
     name: '지윤이의 개발일지',
     short: '개발일지',
-    currentVersion: 'v1.1.0',
+    currentVersion: 'v1.1.1',
     period: '2026-12-10',
-    updated: '2026-12-10 15:33',
+    updated: '2026-12-10 15:40',
     stack: ['HTML·CSS·JS', 'Markdown 생성기', 'Clipboard API + 폴백', 'Blob 다운로드', 'localStorage 메모'],
     design: [
       '버전 번호와 시각은 JetBrains Mono로 맞춰 릴리스 노트처럼 정렬되게',
@@ -888,6 +888,9 @@ var PROJECTS = [
       '메모는 항목마다 devlog_notes_v1:<id> 키로 따로 저장해 서로 덮어쓰지 않게'
     ],
     releases: [
+      { v: 'v1.1.1', date: '12/10', time: '15:40', level: 'patch',
+        title: '펼치기·접기 버튼 문구 다듬기',
+        points: ['타임라인 상단 버튼 문구를 「모두 펼치기 / 모두 접기」에서 「펼치기 / 접기」로 간결하게 수정'] },
       { v: 'v1.1.0', date: '12/10', time: '15:33', level: 'minor',
         title: '타임라인 정렬·모두 펼치기·카드 요약 라벨',
         points: ['패치노트 타임라인 정렬 칩(최신순·시간순·변화순) 추가', '「모두 펼치기 / 모두 접기」 버튼이 실제로 동작하도록 구현', '프로젝트 카드 내 불릿 목록 위에 「핵심 설계 요약」 라벨 추가'] },
@@ -1455,7 +1458,7 @@ function init() {
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener('click', function () {
       allExpanded = !allExpanded;
-      toggleAllBtn.textContent = allExpanded ? '모두 접기' : '모두 펼치기';
+      toggleAllBtn.textContent = allExpanded ? '접기' : '펼치기';
       renderTimeline();
       applyFilter();
     });
