@@ -1214,18 +1214,18 @@
           <h3>패널나우</h3>
           <p>출금 목표 2,000P</p>
         </div>
-        <span class="badge js-badge">46%</span>
+        <span class="badge js-badge">62%</span>
       </div>
       <div class="stepper">
         <button class="step" data-delta="-1" aria-label="50P 줄이기">−</button>
         <div class="amount">
-          <input class="num" type="text" inputmode="numeric" value="928" aria-label="패널나우 포인트">
+          <input class="num" type="text" inputmode="numeric" value="1238" aria-label="패널나우 포인트">
           <span class="unit">P</span>
         </div>
         <button class="step" data-delta="1" aria-label="50P 더하기">＋</button>
       </div>
       <div class="bar"><div class="fill"></div></div>
-      <div class="bar-foot"><span>출금까지 <b class="left">1072</b>P</span><span class="pct">46%</span></div>
+      <div class="bar-foot"><span>출금까지 <b class="left">762</b>P</span><span class="pct">62%</span></div>
       <ul class="facts">
         <li>15분마다 메일 감시</li>
         <li class="hot">매일 21:15 자동</li>
@@ -1245,13 +1245,13 @@
       <div class="stepper">
         <button class="step" data-delta="-1" aria-label="50P 줄이기">−</button>
         <div class="amount">
-          <input class="num" type="text" inputmode="numeric" value="656" aria-label="위즈패널 포인트">
+          <input class="num" type="text" inputmode="numeric" value="658" aria-label="위즈패널 포인트">
           <span class="unit">P</span>
         </div>
         <button class="step" data-delta="1" aria-label="50P 더하기">＋</button>
       </div>
       <div class="bar"><div class="fill"></div></div>
-      <div class="bar-foot"><span>상품권까지 <b class="left">4344</b>P</span><span class="pct">13%</span></div>
+      <div class="bar-foot"><span>상품권까지 <b class="left">4342</b>P</span><span class="pct">13%</span></div>
       <ul class="facts">
         <li>국내 출석 · 10초 설문</li>
         <li>룰렛 돌리기</li>
@@ -1363,10 +1363,10 @@
         <span class="badge mint">신청됨</span>
       </div>
       <div class="dday">
-        <span class="dday-num soon">확인 중</span>
+        <span class="dday-num soon">신청됨 유지</span>
         <span class="dday-when"><b>매일 18:30</b>선정 결과 확인 중</span>
       </div>
-      <p class="event-note">배송지는 나래관 211호로 넣어 뒀어. 오늘 18:30에도 한 번 열어 볼까?</p>
+      <p class="event-note">12.11 확인 · 상시 모집 중이고 정원 3명에 45명이 신청했어. 발표일은 아직 공지에 없어.</p>
     </article>
 
     <!-- 식품이력퀴즈 -->
@@ -1681,15 +1681,15 @@
   </div>
 
   <footer class="foot">
-    <a class="ask" href="prompt:앱테크 저금통에서 최신 포인트 현황 다시 점검해 줘">
+    <a class="ask" href="prompt:앱테크 저금통에서 최신 포인트랑 응모 이벤트·체험단 현황 다시 점검해 줘">
       <svg><use href="#i-spark"/></svg>
       연두에게 최신 현황 점검 요청하기
     </a>
     <p class="tiny">
-      <b>2026.12.10</b> 기준 · 출금 내역 · 받은 물건 · 직접 고친 숫자는 이 앱에 저장돼<br>
+      <b>2026.12.11</b> 기준 · 출금 내역 · 받은 물건 · 직접 고친 숫자는 이 앱에 저장돼<br>
       출금 게이지는 이번 달이 기본이고 매달 1일에 새로 시작해
     </p>
-    <p class="ver"><span id="appVer">v1.2.3</span></p>
+    <p class="ver"><span id="appVer">v1.2.4</span></p>
   </footer>
 
 </div>
@@ -1699,8 +1699,8 @@
   'use strict';
 
   var MONEY = {
-    pannelnow: {key:'apptech_pts_pannelnow', def:928},
-    wizpanel:  {key:'apptech_pts_wizpanel',  def:656},
+    pannelnow: {key:'apptech_pts_pannelnow', def:1238},
+    wizpanel:  {key:'apptech_pts_wizpanel',  def:658},
     rakuten:   {key:'apptech_pts_rakuten',   def:1147},
     naverpay:  {key:'apptech_pts_naverpay',  def:907},
     coupang:   {key:'apptech_pts_coupang',   def:318}
@@ -2447,6 +2447,15 @@
   function prizeIndexRemove(id){
     lsSet(PRIZE_INDEX_KEY, prizeIds().filter(function(x){ return x !== id; }).join(','));
   }
+  function isPrizeImg(v){
+    if (typeof v !== 'string' || !v) return '';
+    if (v.indexOf('data:image/') === 0) return v;
+    if (v.indexOf('://') !== -1) return '';
+    var lv = v.toLowerCase();
+    var tail = lv.slice(-5);
+    if (tail.slice(1) === '.jpg' || tail.slice(1) === '.png' || tail.slice(1) === '.gif' || lv.slice(-5) === '.webp' || tail === '.jpeg') return v;
+    return '';
+  }
   function prizeList(){
     var keys = [];
     try {
@@ -2471,7 +2480,7 @@
         source: (o.source === '이벤트' ? '이벤트' : '체험단'),
         date: String(o.date || '').slice(0, 10),
         value: Math.max(0, Number(o.value) || 0),
-        img: (typeof o.img === 'string' && o.img.indexOf('data:image/') === 0) ? o.img : '',
+        img: isPrizeImg(o.img),
         ts: Number(o.ts) || 0
       });
     });
