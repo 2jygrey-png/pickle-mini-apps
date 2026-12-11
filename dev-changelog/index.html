@@ -168,6 +168,21 @@
   .head-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; max-width: 430px; }
   .head-actions .primary { grid-column: 1 / -1; justify-content: center; }
   .head-actions .btn { justify-content: center; }
+  .head-actions .sync {
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 9px;
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: none;
+    text-decoration: none;
+  }
+  .head-actions .sync .ico { font-size: 15px; line-height: 1; }
+  .head-actions .sync .lbl { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+  .head-actions .sync .lbl b { font-size: 13.5px; font-weight: 700; }
+  .head-actions .sync .lbl small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .head-actions .sync:active { background: var(--accent-soft); }
   @media (min-width: 760px) {
     .head-actions { display: flex; flex-wrap: wrap; max-width: none; }
     .head-actions .primary { grid-column: auto; }
@@ -611,6 +626,10 @@
     <p class="lead">직접 만든 미니앱의 패치노트와 그때의 판단을 한곳에 모았습니다. 버전별로 접어 보고, 마크다운으로 복사하거나 .md 파일로 내려받아 다른 AI에게 넘기거나 포트폴리오로 쓸 수 있습니다.</p>
     <div class="stats" id="stats"></div>
     <div class="head-actions">
+      <a class="btn sync" href="prompt:최근 미니앱 수정사항 개발일지에 반영해 줘">
+        <span class="ico" aria-hidden="true">🔄</span>
+        <span class="lbl"><b>최근 수정사항 반영 요청</b><small>누르면 채팅으로 바로 요청이 전송돼요</small></span>
+      </a>
       <button class="btn primary" id="dlAll" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
         전체 .md 내려받기
@@ -775,7 +794,7 @@
    3) 아래 APP_VERSION 을 올린다.
    ═══════════════════════════════════════════════════════════════ */
 
-var APP_VERSION = 'v1.3.1';
+var APP_VERSION = 'v1.4.0';
 var EXPORT_DATE = '2026-12-11';
 
 var PROJECTS = [
@@ -899,9 +918,9 @@ var PROJECTS = [
     id: 'devlog',
     name: '지윤이의 개발일지',
     short: '개발일지',
-    currentVersion: 'v1.3.1',
+    currentVersion: 'v1.4.0',
     period: '2026-12-10 ~ 2026-12-11',
-    updated: '2026-12-11 19:05',
+    updated: '2026-12-11 19:07',
     stack: ['HTML·CSS·JS', 'Markdown 생성기', 'Clipboard API + 폴백', 'Blob 다운로드', 'localStorage 메모'],
     design: [
       '버전 번호와 시각은 JetBrains Mono로 맞춰 릴리스 노트처럼 정렬되게',
@@ -910,6 +929,9 @@ var PROJECTS = [
       '메모는 항목마다 devlog_notes_v1:<id> 키로 따로 저장해 서로 덮어쓰지 않게'
     ],
     releases: [
+      { v: 'v1.4.0', date: '12/11', time: '19:07', level: 'minor',
+        title: '채팅으로 반영 요청하는 버튼 추가',
+        points: ['헤더 액션 바 맨 위에 「🔄 최근 수정사항 반영 요청」 버튼 추가 — 누르면 「최근 미니앱 수정사항 개발일지에 반영해 줘」가 채팅으로 바로 전송', 'prompt: 링크라서 개발일지를 벗어나지 않고 문구만 확인한 뒤 보낼 수 있음', '개발일지 버전을 v1.4.0으로'] },
       { v: 'v1.3.1', date: '12/11', time: '19:05', level: 'patch',
         title: '12/11 미니앱 업데이트 반영',
         points: ['지윤이의 앱테크 저금통 v1.2.4·v1.2.5·v1.3.0과 진형 ♡ 지윤 공유 캘린더 v2.4.3 릴리스 노트 추가', '기준일을 2026-12-11로 갱신'] },
