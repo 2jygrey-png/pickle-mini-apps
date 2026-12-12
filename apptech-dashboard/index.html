@@ -1115,8 +1115,8 @@
       <div class="hero-main">
         <p class="hero-kicker">저금통 잔액</p>
         <p class="hero-label">지갑 · 받을 돈</p>
-        <div class="stat-value"><span id="cashTotal">1,725</span><span class="unit">원</span></div>
-        <span class="stat-sub" id="cashBreak">네이버페이 907 · 쿠팡캐시 318 · 입금 예정 500</span>
+        <div class="stat-value"><span id="cashTotal">818</span><span class="unit">원</span></div>
+        <span class="stat-sub" id="cashBreak">쿠팡캐시 318 · 입금 예정 500</span>
       </div>
 
       <!-- 성장형 금화 (사진으로 바꿀 수 있음) -->
@@ -1828,26 +1828,6 @@
 
     <h2 class="group" data-cat="wallet">지갑에 있는 돈</h2>
 
-    <!-- 네이버페이 -->
-    <article class="card" data-cat="wallet" data-money="naverpay" data-step="100" data-unit="원">
-      <div class="card-head">
-        <span class="mark m-wallet"><svg><use href="#i-wallet"/></svg></span>
-        <div class="card-title">
-          <h3>네이버페이</h3>
-          <p>클릭 · 방문 적립</p>
-        </div>
-      </div>
-      <div class="stepper">
-        <button class="step" data-delta="-1" aria-label="100원 줄이기">−</button>
-        <div class="amount">
-          <input class="num" type="text" inputmode="numeric" value="907" aria-label="네이버페이 잔액">
-          <span class="unit">원</span>
-        </div>
-        <button class="step" data-delta="1" aria-label="100원 더하기">＋</button>
-      </div>
-      <p class="hint">숫자를 눌러 직접 고쳐도 돼</p>
-    </article>
-
     <!-- 쿠팡캐시 -->
     <article class="card" data-cat="wallet" data-money="coupang" data-step="100" data-unit="원">
       <div class="card-head">
@@ -2326,7 +2306,7 @@
       출금 게이지는 이번 달이 기본이고 매달 1일에 새로 시작해<br>
       금화 단계는 지금까지의 출금 전체 + 받은 물건 가치로 자라
     </p>
-    <p class="ver"><span id="appVer">v1.3.4</span></p>
+    <p class="ver"><span id="appVer">v1.3.5</span></p>
   </footer>
 
 </div>
@@ -2341,7 +2321,6 @@
     rakuten:   {key:'apptech_pts_rakuten',   def:1147},
     randr:     {key:'apptech_pts_randr',     def:500},
     dooit:     {key:'apptech_pts_dooit',     def:0},
-    naverpay:  {key:'apptech_pts_naverpay',  def:907},
     coupang:   {key:'apptech_pts_coupang',   def:318}
   };
   var PENDING_CASH = 500;  // 한국리서치 지급 예정
@@ -2447,13 +2426,12 @@
   }
 
   function paintHero(){
-    var cash = state.naverpay + state.coupang + PENDING_CASH;
+    var cash = state.coupang + PENDING_CASH;
     var cashEl = $('#cashTotal');
     if (cashEl) cashEl.textContent = fmt(cash);
     var br = $('#cashBreak');
     if (br){
-      br.textContent = '네이버페이 ' + fmt(state.naverpay) +
-        ' · 쿠팡캐시 ' + fmt(state.coupang) +
+      br.textContent = '쿠팡캐시 ' + fmt(state.coupang) +
         ' · 입금 예정 ' + fmt(PENDING_CASH);
     }
   }
