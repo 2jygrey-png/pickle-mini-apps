@@ -209,6 +209,29 @@
     display:block;margin-top:6px;line-height:1.55;
     overflow-wrap:anywhere;
   }
+  /* 현금성 · 받을 돈 구분 배지 */
+  .hero-tag{
+    font-family:var(--body);font-size:9.5px;font-weight:700;line-height:1;letter-spacing:0;
+    padding:3px 6px;border-radius:99px;
+    background:rgba(120,80,30,.08);color:var(--ink-2);
+    border:1px solid rgba(180,130,70,.28);
+  }
+  .hero-tag.mint{background:rgba(63,143,110,.12);color:#2E6E52;border-color:rgba(63,143,110,.3)}
+  @media (prefers-color-scheme: dark){
+    .hero-tag{background:rgba(255,220,180,.08);color:var(--ink-2);border-color:rgba(255,200,140,.2)}
+    .hero-tag.mint{background:rgba(122,204,162,.14);color:#9BD9BA;border-color:rgba(122,204,162,.3)}
+  }
+  /* 받을 돈(입금 대기) 줄 — 보유 현금과 구분해서 아래에 */
+  .due-line{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;
+    margin-top:11px;padding-top:8px;
+    border-top:1px dashed rgba(180,130,70,.4);
+  }
+  @media (prefers-color-scheme: dark){.due-line{border-top-color:rgba(255,200,140,.24)}}
+  .due-k{font-size:11px;font-weight:600;color:var(--ink-2)}
+  .due-v{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--accent);letter-spacing:-.02em}
+  .due-v b{font-weight:700}
+  .due-n{font-size:10.5px;color:var(--ink-3)}
 
   /* ---------- 성장형 금화 ---------- */
   .coin-art{
@@ -1114,9 +1137,14 @@
     <div class="hero-grid">
       <div class="hero-main">
         <p class="hero-kicker">저금통 잔액</p>
-        <p class="hero-label">지갑 · 받을 돈</p>
-        <div class="stat-value"><span id="cashTotal">818</span><span class="unit">원</span></div>
-        <span class="stat-sub" id="cashBreak">쿠팡캐시 318 · 입금 예정 500</span>
+        <p class="hero-label">지금 쓸 수 있는 돈<span class="hero-tag mint">현금성</span></p>
+        <div class="stat-value"><span id="cashTotal">318</span><span class="unit">원</span></div>
+        <span class="stat-sub" id="cashBreak">쿠팡캐시 318 · 쿠페이 결제에 바로 써</span>
+        <div class="due-line">
+          <span class="due-k">받을 돈</span>
+          <span class="due-v"><b id="dueTotal">500</b>원</span>
+          <span class="due-n" id="dueBreak">한국리서치 사례금 · 입금 확인 중</span>
+        </div>
       </div>
 
       <!-- 성장형 금화 (사진으로 바꿀 수 있음) -->
@@ -1826,7 +1854,7 @@
       </ul>
     </article>
 
-    <h2 class="group" data-cat="wallet">지갑에 있는 돈</h2>
+    <h2 class="group" data-cat="wallet">지갑에 있는 돈 · 현금성</h2>
 
     <!-- 쿠팡캐시 -->
     <article class="card" data-cat="wallet" data-money="coupang" data-step="100" data-unit="원">
@@ -1834,8 +1862,9 @@
         <span class="mark m-wallet"><svg><use href="#i-wallet"/></svg></span>
         <div class="card-title">
           <h3>쿠팡캐시</h3>
-          <p>리뷰 · 캐시 적립</p>
+          <p>리뷰 적립 · 이미 받은 돈</p>
         </div>
+        <span class="badge mint">보유 · 현금성</span>
       </div>
       <div class="stepper">
         <button class="step" data-delta="-1" aria-label="100원 줄이기">−</button>
@@ -1845,7 +1874,7 @@
         </div>
         <button class="step" data-delta="1" aria-label="100원 더하기">＋</button>
       </div>
-      <p class="hint">숫자를 눌러 직접 고쳐도 돼</p>
+      <p class="hint">쿠페이 머니처럼 쿠팡에서 결제할 때 현금처럼 바로 쓸 수 있어 · 숫자를 눌러 직접 고쳐도 돼</p>
     </article>
 
     <h2 class="group" data-cat="event">체험단 · 경품</h2>
@@ -2303,10 +2332,11 @@
     </a>
     <p class="tiny">
       <b>2026.12.12</b> 기준 · 출금 내역 · 받은 물건 · 직접 고친 숫자는 이 앱에 저장돼<br>
+      지갑 칸은 쿠팡캐시처럼 바로 쓸 수 있는 현금성 돈, 받을 돈은 아직 입금되지 않은 금액만 보여<br>
       출금 게이지는 이번 달이 기본이고 매달 1일에 새로 시작해<br>
       금화 단계는 지금까지의 출금 전체 + 받은 물건 가치로 자라
     </p>
-    <p class="ver"><span id="appVer">v1.3.5</span></p>
+    <p class="ver"><span id="appVer">v1.3.6</span></p>
   </footer>
 
 </div>
@@ -2321,9 +2351,10 @@
     rakuten:   {key:'apptech_pts_rakuten',   def:1147},
     randr:     {key:'apptech_pts_randr',     def:500},
     dooit:     {key:'apptech_pts_dooit',     def:0},
-    coupang:   {key:'apptech_pts_coupang',   def:318}
+    coupang:   {key:'apptech_cash_coupang',  def:318, alt:['apptech_pts_coupang']}
   };
   var PENDING_CASH = 500;  // 한국리서치 지급 예정
+  var PENDING_SRC = '한국리서치';
 
   var state = {};
 
@@ -2341,6 +2372,15 @@
     if (raw === null || raw === undefined) return def;
     var n = parseInt(String(raw).replace(/[^0-9]/g, ''), 10);
     return isNaN(n) ? def : n;
+  }
+  function readNumAny(keys, def){
+    for (var i = 0; i < keys.length; i++){
+      var raw = lsGet(keys[i]);
+      if (raw === null || raw === undefined) continue;
+      var n = parseInt(String(raw).replace(/[^0-9]/g, ''), 10);
+      if (!isNaN(n)) return n;
+    }
+    return def;
   }
   function saveNum(key, n){
     try { localStorage.setItem(key, String(n)); } catch(e){}
@@ -2402,7 +2442,7 @@
     var id = card.getAttribute('data-money');
     var item = MONEY[id];
     if (!item) return;
-    state[id] = readNum(item.key, item.def);
+    state[id] = item.alt ? readNumAny([item.key].concat(item.alt), item.def) : readNum(item.key, item.def);
   });
 
   function paintCard(card){
@@ -2425,15 +2465,19 @@
     }
   }
 
+  /* 상단 잔액은 성격이 다른 두 덩어리로 나눠 보여 준다
+     - 지금 쓸 수 있는 돈(현금성): 쿠팡캐시처럼 결제에 바로 쓰는 돈
+     - 받을 돈: 아직 입금되지 않은 대기 금액만 */
   function paintHero(){
-    var cash = state.coupang + PENDING_CASH;
+    var held = state.coupang;
     var cashEl = $('#cashTotal');
-    if (cashEl) cashEl.textContent = fmt(cash);
+    if (cashEl) cashEl.textContent = fmt(held);
     var br = $('#cashBreak');
-    if (br){
-      br.textContent = '쿠팡캐시 ' + fmt(state.coupang) +
-        ' · 입금 예정 ' + fmt(PENDING_CASH);
-    }
+    if (br) br.textContent = '쿠팡캐시 ' + fmt(held) + ' · 쿠페이 결제에 바로 써';
+    var dueEl = $('#dueTotal');
+    if (dueEl) dueEl.textContent = fmt(PENDING_CASH);
+    var due = $('#dueBreak');
+    if (due) due.textContent = PENDING_SRC + ' 사례금 · 입금 확인 중';
   }
 
   function coinDrop(){
