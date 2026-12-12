@@ -351,6 +351,7 @@
   .pg-mark { width: 8px; height: 8px; border-radius: 2px; background: var(--major); }
   .pg-mark.p-apptech { background: var(--minor); }
   .pg-mark.p-devlog { background: var(--accent); }
+  .pg-mark.p-pylingo { background: #4C9A2A; }
 
   .releases { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
   .releases::before {
@@ -996,6 +997,58 @@ var PROJECTS = [
     ]
   },
   {
+    id: 'pylingo',
+    name: 'PyLingo — 시험 대비 학습 앱',
+    short: 'PyLingo',
+    currentVersion: 'v1.0.0',
+    period: '2026-12-07 ~ 2026-12-12',
+    updated: '2026-12-12 21:11',
+    stack: ['HTML·CSS·JS 단일 파일', 'localStorage 키 분리', 'Web Audio API 합성음', 'SHA-256 로컬 계정', '백엔드 없음'],
+    design: [
+      '외부 서버·CDN·음원 없이 index.html 한 파일로 돌아가서 Google Sites 전체 페이지 삽입만으로 아이폰에서 열리게',
+      '문항 5유형(객관식·빈칸·블록 조립·짝 맞추기·O/X)을 한 엔진에서 채점하고 손 코딩은 빈칸·한 줄 작성으로 따로',
+      '진도·계정은 pylingo_state_v2 · pylingo_accounts_v1 · pylingo_user_<id> 세 키로 나눠 업데이트 때 지우지 않고 안전 병합',
+      '과목마다 배정색과 두 번째 탭을 달리해 3과목이 섞여도 지금 어느 과목을 하는지 보이게',
+      '수정은 template.html과 원본 JSON·MD에 넣고 rebuild_bundle.py로 다시 묶은 뒤 390×844 오버플로 0·콘솔 0으로 확인',
+      '장식용 이모지는 빼고 아이콘 컨트롤만 남겨 시험 직전 화면이 산만해지지 않게'
+    ],
+    releases: [
+      { v: 'v1.0.0', date: '12/12', time: '', level: 'major',
+        title: '웹프로그래밍 합류 · 3과목 4탭 최종본 (915,635B)',
+        points: ['웹프로그래밍 12단원·50레슨·200문항과 손 코딩 40문항(빈칸 28·한 줄 작성 12)을 더해 기초글쓰기·확률과통계·웹프로그래밍 3과목 체제로 완성', '탭을 학습 / 손 코딩·글쓰기 / 요약·노트 / 상점·티어 네 개로 나누고 과목에 따라 두 번째 탭이 손 코딩(웹프로그래밍)이나 글쓰기(기초글쓰기)로 바뀌게', '과목별 배정색(웹프로그래밍 블루·확률과통계 에메랄드·기초글쓰기 앰버)을 CSS 변수로 두고 python-2026 프리셋까지 미리 넣어 파이썬 과목을 넣으면 색과 탭이 자동으로 붙게', '기초글쓰기 전용 글쓰기 창에 교재 개요 4유형에 맞춘 주제 24선·주제문·본문 에디터·글자 수·6항목 자가 점검표·150자 이상 +15 XP 저장을 담음', '경험치로 학습을 변조하는 티켓 3종(타임어택 15초 40XP·선지 가림 주관식 50XP·랜덤 믹스 서바이벌 60XP)과 콤보 보너스·승급 알림', '최종 빌드 915,635바이트'] },
+      { v: 'v0.9.0', date: '12/12', time: '', level: 'minor',
+        title: '헤더 초간소화 · 과목별 색 · 단원 집중 뷰 (865,156B)',
+        points: ['헤더를 과목·XP·계정·설정 네 요소로 줄이고 테마·글자 크기·음소거는 설정 모달(화면·오디오·이펙트 3섹션)로 옮김', '계절 파티클 캔버스를 배경 레이어로 내려 문제를 가리지 않게 하고 내리는 속도를 0.5~2.0배 슬라이더로 조절', '비는 바닥에서 튀고 눈·벚꽃·낙엽은 최대 30px까지 쌓였다가 사라지게', '단원 간격이 좁아 산만하던 학습 화면을 현재 단원 하나만 보이는 집중 뷰로 바꾸고 단원 이동 바는 도달한 단원까지만 노출', '과목 팔레트 4종 테마에서 대비 5.02:1~10.36:1 유지'] },
+      { v: 'v0.8.0', date: '12/12', time: '', level: 'minor',
+        title: '통합 설정 창 · BGM · 계절·날씨 이펙트 · 로컬 계정 (852,848B)',
+        points: ['효과음 슬라이더와 미리듣기, Web Audio로 만든 로파이 BGM(Cmaj9→Am9→Fmaj9→G6)과 mp3·wav 파일 첨부, 음소거 양방향 연동', '계절 이펙트 캔버스(데스크톱 26·모바일 16개)와 Open-Meteo 무키 API로 눈이면 겨울·비면 여름·맑으면 현재 월로 폴백하는 날씨 연동', 'SHA-256 로컬 계정(pylingo_accounts_v1)과 사용자별 pylingo_user_<id> 분리 저장·게스트 기록 가져오기·JSON 백업과 복원', '서버 없이는 기기 간 자동 동기화가 안 된다는 점을 화면에 명시'] },
+      { v: 'v0.7.0', date: '12/12', time: '', level: 'minor',
+        title: '데이터 관리 — 과목 진도·전체 기록 초기화 (805,337B)',
+        points: ['상점·티어 탭 하단 데이터 관리에 현재 과목 진도 초기화와 전체 기록 초기화를 추가', '인앱 확인 모달(#confirmModal)로 지워지는 항목과 남는 항목·개수를 먼저 보여 주고 확인을 받게', '테스트로 푼 진도를 되돌릴 방법이 없어 브라우저 저장소를 직접 지워야 하던 문제 해결'] },
+      { v: 'v0.6.1', date: '12/12', time: '', level: 'patch',
+        title: '최적화·전수 QA — 830,065B → 798,365B',
+        points: ['JSON 압축과 노트 개행 정규화, CSS·HTML·JS 압축으로 830,065바이트에서 798,365바이트로 31.7KB 감소', '손 코딩 안 푼 문제만 필터에서 상태가 어긋나던 문제(hcSessionKeepId)·짝 맞추기 레이스 컨디션 잠금·Escape 모달 닫기·overflow-x: clip·100dvh 수정', '4종 테마 60조합 WCAG 대비 측정 최저 4.80:1(이전 최저 2.09:1)과 Windows 다크모드 select 흰 배경 수정', '432문항(200+128+104)·요약 29카드·손 코딩 40·노트 3종 무결성 검사와 360×640 좁은 iframe까지 확인'] },
+      { v: 'v0.6.0', date: '12/12', time: '', level: 'minor',
+        title: '4탭 구조 · 손 코딩 탭 · 장식 이모지 제거 (830,065B)',
+        points: ['배치가 답답하다는 요청으로 학습 / 손 코딩 / 요약·노트 / 상점·티어 4탭 구조로 재편', 'web_handcoding.json 40문항(HTML 10·CSS 10·JS·DOM·이벤트 14·Canvas 6) — 빈칸 28과 한 줄 작성 12', '공백·세미콜론·따옴표·속성 따옴표 생략을 허용하는 유연 채점과 짝 닫는 태그 실시간 미러링, 힌트·모범답안 토글, 최초 정답 +10 XP', '장식용 이모지를 전면 제거하고 음소거 같은 아이콘 컨트롤만 남김'] },
+      { v: 'v0.5.0', date: '12/12', time: '', level: 'minor',
+        title: '교재 예제 코드 반영 — 12단원·50레슨·200문항 (770,427B)',
+        points: ['개정판 학생용 실습 68개 파일과 홀수 이론 정답을 분석해 web_notes.md를 30,931자에서 46,818자로 확장', '단원마다 [교재 예제 실전] 레슨을 하나씩 넣어 웹프로그래밍을 152문항에서 200문항으로', '요약 카드도 10장에서 12장으로 늘림'] },
+      { v: 'v0.4.0', date: '12/12', time: '', level: 'minor',
+        title: '효과음·학점 티어·XP 상점 (700,881B)',
+        points: ['경험치를 얻어도 쓸 데가 없고 효과음이 없다는 요청으로 Web Audio 합성음 도입(정답 2음 화음·콤보마다 반음 상승 최대 +7·오답 저음·완료 4음 팡파레)', 'iOS 첫 터치에서 AudioContext를 다시 켜고 헤더에 음소거 토글 추가', '학점 티어 7단계(새내기 0 / C+ 100 / B0 250 / B+ 450 / A0 750 / A+ 1150 / 과탑 1650)와 3연속 +5·5연속 +10 콤보 보너스', 'XP 상점 — 오답 지우개 50:50 25XP·힌트권 20XP·테마 해금(미드나잇 다크 60XP·파스텔 민트 80XP·코지 크림 100XP)'] },
+      { v: 'v0.3.0', date: '12/12', time: '', level: 'minor',
+        title: '웹프로그래밍 합류 — 12단원·38레슨·152문항 (663KB)',
+        points: ['웹프로그래밍 강의 PDF 18건과 실습 화면 이미지를 읽어 web_notes.md를 작성', 'web_subject.json 12단원·38레슨·152문항을 정답 분포를 맞춰 만들고 요약 카드 10장을 더함', 'HTML <·> 이스케이프와 마크다운 표 깨짐을 수정'] },
+      { v: 'v0.2.0', date: '12/11', time: '', level: 'major',
+        title: '단독 실행형(pylingo-app) 전환 · 기초글쓰기·수학 내장 (470,471B)',
+        points: ['Gemini Canvas와 Google Sites 임베드에만 있던 앱을 template.html + rebuild_bundle.py + index.html 단독 파일 구조로 옮겨 빌드와 검증을 반복할 수 있게', '기초글쓰기 8단원·32레슨·128문항·노트 39,006자·요약 10카드와 확률과통계 7단원·26레슨·104문항·노트 33,361자·요약 7카드를 BUILTIN_SUBJECTS·BUILTIN_NOTES로 내장', 'localStorage에는 사용자가 더한 과목(customSubjects·customNotes)만 저장해 기본 과목이 사라지지 않게', '지문 없이 문제만 나오던 128문항에 실제 작품 구절·예문을 넣어 지문 평균 149.5자로 보강하고 글자 크기 3단·모바일 가독성 정리'] },
+      { v: 'v0.1.0', date: '12/07', time: '15:04', level: 'major',
+        title: 'Gemini Canvas 최초 버전 — 파이썬 7단원·21레슨·71문항',
+        points: ['2학기 파이썬 시험 범위 강의자료 10개를 7단원·21레슨·71문항으로 재구성', '객관식·빈칸·블록 조립·짝 맞추기·함정 O/X 다섯 유형과 모의고사 10문제·오답 복습·단원 잠금해제', 'PDF·Word·전사본·CSV·JSON·HWP/HWPX를 브라우저에서 읽어 과목을 만들고 문제 오류 신고·월반 테스트를 붙임', 'Google Sites 전체 페이지 삽입으로 아이폰에서 열리게 배포'] }
+    ]
+  },
+  {
     id: 'devlog',
     name: '지윤이의 개발일지',
     short: '개발일지',
@@ -1291,7 +1344,7 @@ function renderTimeline() {
     group.setAttribute('data-project', p.id);
 
     var head = el('div', 'pg-head');
-    var mark = el('span', 'pg-mark' + (p.id === 'apptech' ? ' p-apptech' : p.id === 'devlog' ? ' p-devlog' : ''));
+    var mark = el('span', 'pg-mark' + (p.id === 'apptech' ? ' p-apptech' : p.id === 'devlog' ? ' p-devlog' : p.id === 'pylingo' ? ' p-pylingo' : ''));
     head.appendChild(mark);
     head.appendChild(el('span', 'pg-name', p.name));
     head.appendChild(el('span', 'pg-ver', p.currentVersion + ' · ' + p.releases.length + '건'));
