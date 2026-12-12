@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF6E9">
+<meta name="theme-color" content="#FFF6E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1613" media="(prefers-color-scheme: dark)">
 <title>지윤이의 앱테크 저금통</title>
 <style>
   :root{
@@ -2325,7 +2326,7 @@
       출금 게이지는 이번 달이 기본이고 매달 1일에 새로 시작해<br>
       금화 단계는 지금까지의 출금 전체 + 받은 물건 가치로 자라
     </p>
-    <p class="ver"><span id="appVer">v1.3.3</span></p>
+    <p class="ver"><span id="appVer">v1.3.4</span></p>
   </footer>
 
 </div>
@@ -2368,6 +2369,12 @@
   function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
   function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+  /* 목표에 닿기 전에는 100%로 보이지 않게 한다 (반올림으로 100%가 되던 문제) */
+  function pctLabel(n, goal){
+    if (!(goal > 0)) return 0;
+    if (n >= goal) return 100;
+    return Math.min(99, Math.floor(n / goal * 100));
+  }
   function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
   function ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
 
@@ -2427,14 +2434,15 @@
     if (input && document.activeElement !== input) input.value = fmt(n);
     if (goal > 0) {
       var pct = Math.max(0, Math.min(100, n / goal * 100));
+      var pctText = pctLabel(n, goal) + '%';
       var fill = $('.bar .fill', card);
       var left = $('.left', card);
       var pctEl = $('.pct', card);
       var badge = $('.js-badge', card);
       if (fill) fill.style.width = pct.toFixed(1) + '%';
       if (left) left.textContent = fmt(Math.max(0, goal - n));
-      if (pctEl) pctEl.textContent = Math.round(pct) + '%';
-      if (badge) badge.textContent = Math.round(pct) + '%';
+      if (pctEl) pctEl.textContent = pctText;
+      if (badge) badge.textContent = pctText;
     }
   }
 
@@ -2466,9 +2474,10 @@
 
     function commit(n, persist){
       n = Math.max(0, Math.round(n));
+      var changed = (state[id] !== n);
       state[id] = n;
       if (input) input.value = fmt(n);
-      if (persist) saveNum(item.key, n);
+      if (persist && changed) saveNum(item.key, n);
       paintCard(card);
       paintHero();
     }
@@ -2556,12 +2565,16 @@
     lsSet(WD_INDEX_KEY, ids.join(','));
   }
 
+  var WD_META = {'apptech_wd_ids':1, 'apptech_wd_goal':1, 'apptech_wd_period':1, 'apptech_wd_mode':1, 'apptech_wd_range':1};
+  var wdCache = null;
+  function wdInvalidate(){ wdCache = null; }
   function wdList(){
+    if (wdCache) return wdCache;
     var keys = [];
     try {
       for (var i = 0; i < localStorage.length; i++){
         var k = localStorage.key(i);
-        if (k && k.indexOf(WD_PREFIX) === 0 && keys.indexOf(k) === -1) keys.push(k);
+        if (k && k.indexOf(WD_PREFIX) === 0 && !WD_META[k] && keys.indexOf(k) === -1) keys.push(k);
       }
     } catch(e){}
     wdIndexIds().forEach(function(id){
@@ -2590,6 +2603,7 @@
       if (a.ts !== b.ts) return b.ts - a.ts;
       return a.key < b.key ? 1 : -1;
     });
+    wdCache = out;
     return out;
   }
 
@@ -2600,6 +2614,7 @@
     };
     lsSet(WD_PREFIX + rec.id, JSON.stringify(obj));
     wdIndexAdd(rec.id);
+    wdInvalidate();
   }
 
   function periodRange(){
@@ -2657,9 +2672,12 @@
 
     var label = $('#wdLabel'), count = $('#wdCountNum'), sumEl = $('#wdSum');
     var fill = $('#wdFill'), split = $('#wdSplit'), goalEl = $('#wdGoal');
+    var shownCount = (mode === 'done')
+      ? items.filter(function(w){ return w.status === 'done'; }).length
+      : items.length;
 
     if (label) label.textContent = r.label;
-    if (count) count.textContent = items.length + '건';
+    if (count) count.textContent = shownCount + '건';
     if (sumEl) sumEl.textContent = fmt(sum);
     if (fill) fill.style.width = barPct.toFixed(1) + '%';
 
@@ -2693,7 +2711,7 @@
 
     if (goalEl){
       var gName = (r.months === 1) ? '목표' : (r.months + '개월 목표');
-      goalEl.textContent = gName + ' ' + fmt(target) + '원 · ' + Math.round(pct) + '%';
+      goalEl.textContent = gName + ' ' + fmt(target) + '원 · ' + pctLabel(sum, target) + '%';
     }
 
     $$('.pchip').forEach(function(b){
@@ -3048,6 +3066,7 @@
       if (act === 'done'){
         rec.status = 'done';
         wdSave(rec);
+        wdInvalidate();
         disarm();
         renderAll();
         return;
@@ -3058,6 +3077,7 @@
           disarm();
           lsDel(WD_PREFIX + id);
           wdIndexRemove(id);
+          wdInvalidate();
           renderAll();
           return;
         }
@@ -3095,12 +3115,15 @@
     if (tail.slice(1) === '.jpg' || tail.slice(1) === '.png' || tail.slice(1) === '.gif' || lv.slice(-5) === '.webp' || tail === '.jpeg') return v;
     return '';
   }
+  var prizeCache = null;
+  function prizeInvalidate(){ prizeCache = null; }
   function prizeList(){
+    if (prizeCache) return prizeCache;
     var keys = [];
     try {
       for (var i = 0; i < localStorage.length; i++){
         var k = localStorage.key(i);
-        if (k && k.indexOf(PRIZE_PREFIX) === 0 && keys.indexOf(k) === -1) keys.push(k);
+        if (k && k.indexOf(PRIZE_PREFIX) === 0 && k !== PRIZE_INDEX_KEY && keys.indexOf(k) === -1) keys.push(k);
       }
     } catch(e){}
     prizeIds().forEach(function(id){
@@ -3128,6 +3151,7 @@
       if (a.ts !== b.ts) return b.ts - a.ts;
       return a.key < b.key ? 1 : -1;
     });
+    prizeCache = out;
     return out;
   }
 
@@ -3202,6 +3226,9 @@
         im.src = p.img;
         im.alt = p.name;
         im.loading = 'lazy';
+        im.addEventListener('error', function(){
+          if (im.parentNode) im.parentNode.innerHTML = '<svg><use href="#i-gift"/></svg>';
+        });
         thumb.appendChild(im);
       } else {
         thumb.innerHTML = '<svg><use href="#i-gift"/></svg>';
@@ -3351,6 +3378,7 @@
       }
       if (!ok){ prizeNote('저장이 안 됐어. 사진을 빼고 한 번 더 해 볼래?'); return; }
       prizeIndexAdd(rec.id);
+      prizeInvalidate();
 
       if (nameEl) nameEl.value = '';
       if (valEl) valEl.value = '';
@@ -3385,6 +3413,7 @@
         prizeDisarm();
         lsDel(PRIZE_PREFIX + id);
         prizeIndexRemove(id);
+        prizeInvalidate();
         renderPrizes();
         updateTabCounts();
         return;
@@ -3424,8 +3453,12 @@
     return COIN_LEVELS[idx];
   }
 
+  var coinSig = '';
   function paintCoinLevel(){
     var t = coinTotals();
+    var sig = t.wd + '|' + t.prize + '|' + t.total;
+    if (sig === coinSig) return;
+    coinSig = sig;
     var lv = coinLevelFor(t.total);
     $$('#coinArt .coin-art').forEach(function(svg){
       if (Number(svg.getAttribute('data-lv')) === lv.lv) svg.removeAttribute('hidden');

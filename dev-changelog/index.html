@@ -17,6 +17,7 @@
 </script>
 <style>
   :root {
+    color-scheme: light;
     --paper: #FBFAF6;
     --paper-2: #F3F1E9;
     --surface: #FFFFFF;
@@ -39,6 +40,7 @@
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   html[data-theme="dark"] {
+    color-scheme: dark;
     --paper: #0D0F12;
     --paper-2: #12151A;
     --surface: #15181D;
@@ -60,6 +62,7 @@
   }
   @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) {
+      color-scheme: dark;
       --paper: #0D0F12;
       --paper-2: #12151A;
       --surface: #15181D;
@@ -117,7 +120,7 @@
     background: linear-gradient(180deg, transparent 0%, var(--paper) 78%);
     pointer-events: none;
   }
-  .top-inner { position: relative; z-index: 1; padding: 22px 18px 26px; }
+  .top-inner { position: relative; z-index: 1; padding: calc(22px + env(safe-area-inset-top)) 18px 26px; }
   .eyebrow {
     display: flex;
     align-items: center;
@@ -212,7 +215,7 @@
   /* ── 필터 탭 ─────────────────────────────── */
   .filter-bar {
     position: sticky;
-    top: 0;
+    top: env(safe-area-inset-top);
     z-index: 20;
     background: var(--paper);
     background: color-mix(in srgb, var(--paper) 93%, transparent);
@@ -601,7 +604,7 @@
   }
   @media (min-width: 980px) {
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 30px; align-items: start; }
-    .side { position: sticky; top: 62px; }
+    .side { position: sticky; top: calc(env(safe-area-inset-top) + 62px); }
   }
   @media (max-width: 979px) {
     .side .side-export { display: none; }
@@ -700,7 +703,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               메모 추가
             </button>
-            <span class="tip" id="noteTip">이 기기에 저장됩니다</span>
+            <span class="tip" id="noteTip">개발일지 앱에 저장돼요</span>
           </div>
         </form>
         <div class="notes" id="notes"></div>
@@ -794,7 +797,7 @@
    3) 아래 APP_VERSION 을 올린다.
    ═══════════════════════════════════════════════════════════════ */
 
-var APP_VERSION = 'v1.4.5';
+var APP_VERSION = 'v1.4.6';
 var EXPORT_DATE = '2026-12-12';
 
 var PROJECTS = [
@@ -876,9 +879,9 @@ var PROJECTS = [
     id: 'apptech',
     name: '지윤이의 앱테크 저금통',
     short: '앱테크 저금통',
-    currentVersion: 'v1.3.3',
+    currentVersion: 'v1.3.4',
     period: '2026-12-09 ~ 2026-12-12',
-    updated: '2026-12-12 00:29',
+    updated: '2026-12-12 19:49',
     stack: ['HTML·CSS·JS', 'localStorage 키 분리', 'Canvas 이미지 압축', '백엔드 없음'],
     design: [
       '요약 숫자(총P)보다 "지금 실제로 출금할 수 있는 금액"이 궁금해서 게이지를 기간별로 계산',
@@ -888,6 +891,9 @@ var PROJECTS = [
       '캐릭터는 외부 이미지 대신 페이지 안 인라인 SVG로 그려 금액에 따라 5단계로 진화하게'
     ],
     releases: [
+      { v: 'v1.3.4', date: '12/12', time: '19:49', level: 'patch',
+        title: '목표 미만인데 100%로 보이던 퍼센트 수정 · 전체 점검',
+        points: ['라쿠텐 2,995P/3,000P처럼 5P가 남았는데 카드 배지가 100%로 보이던 반올림 문제를 고쳐 목표에 닿기 전에는 99%까지만 표시', '상단 실제 출금 게이지의 목표 퍼센트도 같은 기준으로 바꿔 목표 미만에서 100%가 나오지 않게', '「입금완료만」으로 볼 때 내역 건수가 전체 건수로 나오던 것을 그 기간의 입금완료 건수로 맞춤', '출금 내역·받은 물건 목록을 한 번만 읽어 재사용하게 해 기간 칩을 눌러도 저장소를 여러 번 훑지 않게 정리', '금액이 그대로면 저장소에 다시 쓰지 않고, 받은 물건 사진이 안 열리면 기본 상자 그림으로 대체', '기준일은 2026.12.12 그대로, 버전을 v1.3.4로'] },
       { v: 'v1.3.3', date: '12/12', time: '00:29', level: 'patch',
         title: 'R패널 가입 반영',
         points: ['설문·포인트에 R패널 카드 추가 — 잔여 500P, 출금 목표 10,000P, 50P 단위 조절', '500P는 12.12 기초조사(가족구성원) 완료분이고, 출금은 누적 10,000P부터·익월 10일 계좌 입금', '설문은 사이트 목록이 아니라 초대 메일로 오는 구조라 카드에 「출금 1만P부터 · 익월 10일 입금」 조건만 함께 적음'] },
@@ -933,9 +939,9 @@ var PROJECTS = [
     id: 'devlog',
     name: '지윤이의 개발일지',
     short: '개발일지',
-    currentVersion: 'v1.4.5',
+    currentVersion: 'v1.4.6',
     period: '2026-12-10 ~ 2026-12-12',
-    updated: '2026-12-12 00:29',
+    updated: '2026-12-12 19:49',
     stack: ['HTML·CSS·JS', 'Markdown 생성기', 'Clipboard API + 폴백', 'Blob 다운로드', 'localStorage 메모'],
     design: [
       '버전 번호와 시각은 JetBrains Mono로 맞춰 릴리스 노트처럼 정렬되게',
@@ -944,6 +950,9 @@ var PROJECTS = [
       '메모는 항목마다 devlog_notes_v1:<id> 키로 따로 저장해 서로 덮어쓰지 않게'
     ],
     releases: [
+      { v: 'v1.4.6', date: '12/12', time: '19:49', level: 'patch',
+        title: '저금통 v1.3.4 반영 · 타임라인 정렬 보정',
+        points: ['지윤이의 앱테크 저금통 v1.3.4(목표 미만 100% 오표시 수정, 게이지·내역 건수 정리, 전체 점검) 릴리스 노트 추가', '타임라인 최신순·시간순을 버전 번호 기준으로 정렬해 데이터 순서가 달라도 순서가 어긋나지 않게', '아이폰 상단 안전 영역과 다크 모드의 시스템 컨트롤 색을 보정', '개발일지 버전을 v1.4.6으로'] },
       { v: 'v1.4.5', date: '12/12', time: '00:29', level: 'patch',
         title: 'R패널 가입 반영',
         points: ['지윤이의 앱테크 저금통 v1.3.3(R패널 카드 추가 — 500P, 출금 목표 10,000P) 릴리스 노트 추가', '개발일지 버전을 v1.4.5로'] },
@@ -1040,16 +1049,6 @@ function totalReleases() {
   var n = 0;
   PROJECTS.forEach(function (p) { n += p.releases.length; });
   return n;
-}
-function latestVersion() {
-  // 캘린더가 v2.4.2로 가장 높으므로 명시적으로 계산
-  var best = PROJECTS[0];
-  PROJECTS.forEach(function (p) {
-    var a = parseInt(p.currentVersion.replace(/^v/, '').split('.')[0], 10);
-    var b = parseInt(best.currentVersion.replace(/^v/, '').split('.')[0], 10);
-    if (a > b || (a === b && p.releases.length > best.releases.length)) best = p;
-  });
-  return best.currentVersion;
 }
 
 /* ── 헤더 통계 ──────────────────────────────── */
@@ -1170,11 +1169,21 @@ function renderCards() {
 var currentSort = 'newest';
 var allExpanded = false;
 
+function versionParts(v) {
+  return String(v || '').replace(/^v/i, '').split('.').map(function (x) { return parseInt(x, 10) || 0; });
+}
+function compareVersion(a, b) {
+  var pa = versionParts(a), pb = versionParts(b);
+  var len = Math.max(pa.length, pb.length);
+  for (var i = 0; i < len; i++) {
+    var d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+
 function sortReleases(arr) {
   var list = arr.slice();
-  if (currentSort === 'oldest') {
-    return list.reverse();
-  }
   if (currentSort === 'impact') {
     var rank = { major: 3, minor: 2, patch: 1 };
     list.sort(function (a, b) {
@@ -1182,7 +1191,16 @@ function sortReleases(arr) {
       if (rb !== ra) return rb - ra;
       return (b.points ? b.points.length : 0) - (a.points ? a.points.length : 0);
     });
+    return list;
   }
+  var dir = (currentSort === 'oldest') ? 1 : -1;
+  list.sort(function (a, b) {
+    var d = compareVersion(a.v, b.v);
+    if (d) return d * dir;
+    var ka = a.date + ' ' + a.time, kb = b.date + ' ' + b.time;
+    if (ka === kb) return 0;
+    return (ka < kb ? -1 : 1) * dir;
+  });
   return list;
 }
 
