@@ -2467,17 +2467,43 @@
 
   /* 상단 잔액은 성격이 다른 두 덩어리로 나눠 보여 준다
      - 지금 쓸 수 있는 돈(현금성): 쿠팡캐시처럼 결제에 바로 쓰는 돈
-     - 받을 돈: 아직 입금되지 않은 대기 금액만 */
+     - 받을 돈: 아직 입금되지 않은 대기 금액만 (출금 신청해 둔 돈 + 한국리서치 사례금) */
+  function dueParts(){
+    var parts = [], bySrc = {};
+    wdList().forEach(function(w){
+      if (w.status === 'done') return;
+      var s = w.source || '출금 신청';
+      bySrc[s] = (bySrc[s] || 0) + w.amount;
+    });
+    for (var s in bySrc){
+      if (bySrc.hasOwnProperty(s)) parts.push({ name: s, amount: bySrc[s] });
+    }
+    if (PENDING_CASH > 0) parts.push({ name: PENDING_SRC, amount: PENDING_CASH, note: '확인 중' });
+    return parts;
+  }
+
   function paintHero(){
     var held = state.coupang;
     var cashEl = $('#cashTotal');
     if (cashEl) cashEl.textContent = fmt(held);
     var br = $('#cashBreak');
     if (br) br.textContent = '쿠팡캐시 ' + fmt(held) + ' · 쿠페이 결제에 바로 써';
+
+    var parts = dueParts();
+    var due = 0;
+    var names = [];
+    parts.forEach(function(p){
+      due += p.amount;
+      names.push(p.name + ' ' + fmt(p.amount) + (p.note ? ' ' + p.note : ''));
+    });
     var dueEl = $('#dueTotal');
-    if (dueEl) dueEl.textContent = fmt(PENDING_CASH);
-    var due = $('#dueBreak');
-    if (due) due.textContent = PENDING_SRC + ' 사례금 · 입금 확인 중';
+    if (dueEl) dueEl.textContent = fmt(due);
+    var dueNote = $('#dueBreak');
+    if (dueNote){
+      dueNote.textContent = names.length
+        ? names.join(' · ')
+        : '지금은 입금 기다리는 돈이 없어';
+    }
   }
 
   function coinDrop(){
@@ -2898,6 +2924,7 @@
     renderGauge();
     renderLedger();
     paintCoinLevel();
+    paintHero();
   }
 
   /* 기간 칩 */
