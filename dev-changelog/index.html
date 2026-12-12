@@ -491,6 +491,52 @@
   .note-del:hover { color: var(--major); background: var(--major-soft); }
   .empty-note { font-size: 12.5px; color: var(--muted); padding: 10px 2px; }
 
+  /* ── 메모 입력 칸 접기/펼치기 ─────────────── */
+  #noteBlock { scroll-margin-top: calc(env(safe-area-inset-top) + 72px); }
+  .sec-head.note-head-row { align-items: center; }
+  .note-toggle[hidden], .note-write[hidden], .note-form[hidden] { display: none; }
+  .note-toggle {
+    flex: none;
+    padding: 4px 9px;
+    color: var(--ink-2);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+  .note-toggle:active { background: var(--paper-2); }
+  .note-form[hidden] + .notes { margin-top: 0; }
+  .note-form.is-open { animation: noteIn .18s ease; }
+  @keyframes noteIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .note-write {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .note-write svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .note-write:active { background: var(--paper-2); color: var(--ink-2); }
+  .note.is-new { animation: noteFlash 1.4s ease; }
+  @keyframes noteFlash {
+    0% { background: var(--accent-soft); border-left-color: var(--accent); }
+    100% { background: var(--surface); }
+  }
+  @media (max-width: 430px) {
+    #noteHint { display: none; }
+    .note-toggle { margin-left: auto; }
+  }
+
   /* ── 내보내기 안내 ───────────────────────── */
   .export-box {
     border: 1px dashed var(--line);
@@ -669,12 +715,13 @@
   <div class="layout">
     <div>
       <section class="block" id="noteBlock">
-        <div class="sec-head">
+        <div class="sec-head note-head-row">
           <span class="num">02</span>
           <h2>직접 남긴 메모</h2>
-          <span class="hint">내보내기에도 포함</span>
+          <span class="hint" id="noteHint">내보내기에도 포함</span>
+          <button class="mini-btn note-toggle" id="noteToggle" type="button" aria-expanded="false" aria-controls="noteForm">메모 쓰기</button>
         </div>
-        <form class="note-form" id="noteForm">
+        <form class="note-form" id="noteForm" hidden>
           <div class="two-col">
             <div class="field">
               <label for="nProject">프로젝트</label>
@@ -707,6 +754,10 @@
           </div>
         </form>
         <div class="notes" id="notes"></div>
+        <button class="note-write" id="noteWrite" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          새 메모 쓰기
+        </button>
       </section>
 
       <section class="block" id="timelineBlock">
@@ -797,7 +848,7 @@
    3) 아래 APP_VERSION 을 올린다.
    ═══════════════════════════════════════════════════════════════ */
 
-var APP_VERSION = 'v1.4.9';
+var APP_VERSION = 'v1.5.0';
 var EXPORT_DATE = '2026-12-12';
 
 var PROJECTS = [
@@ -948,9 +999,9 @@ var PROJECTS = [
     id: 'devlog',
     name: '지윤이의 개발일지',
     short: '개발일지',
-    currentVersion: 'v1.4.9',
+    currentVersion: 'v1.5.0',
     period: '2026-12-10 ~ 2026-12-12',
-    updated: '2026-12-12 20:05',
+    updated: '2026-12-12 20:15',
     stack: ['HTML·CSS·JS', 'Markdown 생성기', 'Clipboard API + 폴백', 'Blob 다운로드', 'localStorage 메모'],
     design: [
       '버전 번호와 시각은 JetBrains Mono로 맞춰 릴리스 노트처럼 정렬되게',
@@ -959,6 +1010,9 @@ var PROJECTS = [
       '메모는 항목마다 devlog_notes_v1:<id> 키로 따로 저장해 서로 덮어쓰지 않게'
     ],
     releases: [
+      { v: 'v1.5.0', date: '12/12', time: '20:15', level: 'minor',
+        title: '메모 입력 칸 접기 — 적은 메모만 보이게',
+        points: ['02 메모 구역에 메모가 있으면 적는 칸(프로젝트·종류·제목·내영 폼)은 기본으로 접히고 저장된 메모만 보임', '구역 제목 오른쪽 「메모 쓰기」/「접기」 버튼과 목록 아래 「새 메모 쓰기」 버튼으로 입력 칸을 펴고 접을 수 있음', '메모가 하나도 없거나 필터 때문에 보이는 메모가 없으면 입력 칸이 자동으로 열려 바로 쓸 수 있음', '메모를 저장하면 입력 칸이 저절로 접히고 방금 적은 메모가 잠깐 강조된 뒤 보임', '메모를 지워 남은 메모가 없어지면 입력 칸이 다시 열림', '상단 「메모 추가」를 누르면 02 구역으로 이동해 입력 칸을 펴고 제목 칸에 커서', '제목 오른쪽에 「메모 N건」 표기, 기존에 저장한 메모(localStorage devlog_notes_v1:*)는 그대로 유지'] },
       { v: 'v1.4.9', date: '12/12', time: '20:05', level: 'patch',
         title: '저금통 v1.3.6 반영',
         points: ['지윤이의 앱테크 저금통 v1.3.6(쿠팡캐시 318원을 받을 돈에서 빼고 현금성 보유로 분류, 받을 돈은 출금 신청 2,000원 + 한국리서치 500원 = 2,500원으로 표시) 릴리스 노트 추가', '개발일지 버전을 v1.4.9로'] },
@@ -1108,6 +1162,9 @@ function renderTabs() {
       Array.prototype.forEach.call(box.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
       applyFilter();
+      var tt = $('#nTitle'), bb = $('#nBody');
+      var writing = (tt && tt.value.trim()) || (bb && bb.value.trim());
+      if (!writing && visibleNoteCount() > 0) setNoteFormOpen(false);
     });
     box.appendChild(b);
   });
@@ -1133,6 +1190,10 @@ function applyFilter() {
   var sel = $('#nProject');
   if (sel && currentFilter !== 'all' && currentFilter !== 'exp') {
     sel.value = currentFilter;
+  }
+  if (!isExp) {
+    if (visibleNoteCount() === 0) setNoteFormOpen(true);
+    else setNoteFormOpen(noteFormOpen);
   }
 }
 
@@ -1312,16 +1373,55 @@ function saveNote(note) {
 function deleteNote(key) {
   try { localStorage.removeItem(key); return true; } catch (e) { return false; }
 }
+
+/* 메모 입력 칸은 메모가 있으면 접어 두고, 필요할 때만 펴서 쓴다 */
+var noteFormOpen = false;
+var lastSavedKey = null;
+
+function updateNoteHint() {
+  var hint = $('#noteHint');
+  if (!hint) return;
+  var n = loadNotes().length;
+  hint.textContent = n ? '메모 ' + n + '건' : '내보내기에도 포함';
+}
+function visibleNoteCount() {
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('#notes .note'), function (c) {
+    if (!c.hidden) n++;
+  });
+  return n;
+}
+function setNoteFormOpen(open, focus) {
+  var form = $('#noteForm');
+  if (!form) return;
+  noteFormOpen = !!open;
+  form.hidden = !noteFormOpen;
+  form.classList.toggle('is-open', noteFormOpen);
+  var btn = $('#noteToggle');
+  if (btn) {
+    btn.textContent = noteFormOpen ? '접기' : '메모 쓰기';
+    btn.setAttribute('aria-expanded', noteFormOpen ? 'true' : 'false');
+  }
+  var w = $('#noteWrite');
+  if (w) w.hidden = noteFormOpen || visibleNoteCount() === 0;
+  updateNoteHint();
+  if (noteFormOpen && focus) {
+    try { $('#nTitle').focus({ preventScroll: true }); } catch (e) { try { $('#nTitle').focus(); } catch (e2) {} }
+  }
+}
+
 function renderNotes() {
   var box = $('#notes');
   box.innerHTML = '';
   var notes = loadNotes();
   if (!notes.length) {
     box.appendChild(el('div', 'empty-note', '아직 남긴 메모가 없어요. 위에서 한 줄씩 쌓아 보세요.'));
+    updateNoteHint();
     return;
   }
   notes.forEach(function (n) {
     var card = el('div', 'note');
+    if (lastSavedKey && n._key === lastSavedKey) card.classList.add('is-new');
     card.setAttribute('data-project', n.project || 'devlog');
     var head = el('div', 'note-head');
     head.appendChild(el('span', 'note-kind', n.kind || '메모'));
@@ -1344,6 +1444,7 @@ function renderNotes() {
     card.appendChild(del);
     box.appendChild(card);
   });
+  updateNoteHint();
 }
 
 function setupNoteForm() {
@@ -1371,9 +1472,15 @@ function setupNoteForm() {
     if (saveNote(note)) {
       $('#nTitle').value = '';
       $('#nBody').value = '';
+      lastSavedKey = NOTE_PREFIX + note.id;
       toast('메모를 저장했어요');
       renderNotes();
       applyFilter();
+      setNoteFormOpen(false);
+      var fresh = document.querySelector('#notes .note.is-new');
+      if (fresh && fresh.scrollIntoView) {
+        try { fresh.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }
     } else {
       toast('저장 공간이 부족해 저장하지 못했어요');
     }
@@ -1657,6 +1764,7 @@ function init() {
   setupNoteForm();
   renderNotes();
   applyFilter();
+  setNoteFormOpen(loadNotes().length === 0);
   setupTheme();
 
   var exportAll = function () { copyText(fullMarkdown(), '전체 마크다운을 복사했어요'); };
@@ -1667,9 +1775,22 @@ function init() {
   $('#dlAll2').addEventListener('click', dlAll);
   $('#goNote').addEventListener('click', function () {
     var target = $('#noteBlock');
+    setNoteFormOpen(true);
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { $('#nTitle').focus({ preventScroll: true }); }, 380);
   });
+
+  var noteToggleBtn = $('#noteToggle');
+  if (noteToggleBtn) {
+    noteToggleBtn.addEventListener('click', function () {
+      setNoteFormOpen(!noteFormOpen, !noteFormOpen);
+      if (noteFormOpen) $('#noteBlock').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  var noteWriteBtn = $('#noteWrite');
+  if (noteWriteBtn) {
+    noteWriteBtn.addEventListener('click', function () { setNoteFormOpen(true, true); });
+  }
 
   $('#sheetClose').addEventListener('click', function () { $('#copySheet').hidden = true; });
   $('#copySheet').addEventListener('click', function (e) {
