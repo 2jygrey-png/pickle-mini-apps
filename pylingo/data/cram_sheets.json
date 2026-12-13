@@ -1,0 +1,1930 @@
+{
+  "writing-basics-2026": {
+    "subtitle": "『대학인과 글쓰기』 1~11장 + 강의 녹음(5·6·9) 핵심 공식·비교표·출제 함정 5분 압축본",
+    "cards": [
+      {
+        "id": "wc-quote",
+        "unit": "Unit 8 · 인용 특강",
+        "kind": "table",
+        "title": "직접 인용(3줄 vs 4줄) & 간접 인용 핵심 비교",
+        "summary": "인용 주석의 2대 목적: ① 출처 명시로 표절 방지, ② 독자가 원문을 찾을 좌표 제공 (한글 각주 단축키: Ctrl + N, N)",
+        "table": {
+          "headers": [
+            "인용 유형",
+            "기준",
+            "표기·편집 규칙",
+            "따옴표 / 출처"
+          ],
+          "rows": [
+            [
+              "직접 인용 (짧음)",
+              "3줄 이하",
+              "본문 안에 그대로 이어서 작성",
+              "큰따옴표(\" \") O / 각주 O"
+            ],
+            [
+              "직접 인용 (김)",
+              "4줄 이상",
+              "① 위아래 단락 줄띄움 ② 양쪽 들여쓰기 ③ 글자 크기 축소",
+              "큰따옴표 X / 각주 O"
+            ],
+            [
+              "간접 인용",
+              "길이 무관",
+              "이해한 내용을 내 문장으로 재서술 (줄띄움 불필요)",
+              "큰따옴표 X / 각주 반드시 O"
+            ]
+          ]
+        },
+        "traps": [
+          "일반 단락 사이에 줄띄움을 하지 않는 이유 = 4줄 이상 직접 인용 블록을 본문과 시각적으로 구별하기 위함!",
+          "간접 인용은 큰따옴표는 안 쓰지만 출처(각주 번호)를 빼먹으면 곧바로 표절!"
+        ]
+      },
+      {
+        "id": "wc-shortnote",
+        "unit": "Unit 8 · 약식 주석 & 참고문헌",
+        "kind": "table",
+        "title": "약식 주석 3단계 (같은/위의/앞의 책) & 참고문헌 변환",
+        "summary": "같은 문헌 2회 이상 반복 시 적용. 밑줄(____,)은 바로 직전 각주와 저자가 같을 때만 가능!",
+        "table": {
+          "headers": [
+            "반복 인용 상황",
+            "국문 표기",
+            "서양 표기 (강의 기준)",
+            "핵심 조건"
+          ],
+          "rows": [
+            [
+              "바로 직전 각주와 동일 (각주 1→2)",
+              "____, 같은 책, 15쪽.",
+              "loc. cit.",
+              "중간에 타 문헌 없음 (저자 밑줄 가능)"
+            ],
+            [
+              "다른 자료 후 같은 면 위쪽 재인용 (1→3→4)",
+              "저자명, 위의 책, 20쪽.",
+              "ibid.",
+              "타 문헌 끼어듦 → 저자명 다시 기재!"
+            ],
+            [
+              "앞선 다른 페이지 자료 재인용 (1→…→8)",
+              "저자명, 앞의 책, 35쪽.",
+              "op. cit.",
+              "다른 페이지(면)에서 인용했던 자료"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "각주 → 참고문헌 공식",
+            "value": "맨 끝 '쪽수'만 삭제 + 마지막 항목(연도) 뒤에 마침표(.) 찍기!"
+          },
+          {
+            "label": "국내 vs 외국 서적 기준",
+            "value": "저자 국적 X → 출간된 국가 O! (짐멜 번역서 = 국내 / 한병철 독일 출간 = 외국)"
+          }
+        ],
+        "traps": [
+          "중간에 다른 저자가 1개라도 끼어들면 '____, 같은 책' 절대 금지 → 반드시 저자명 다시 쓰기!",
+          "참고문헌에 '10쪽.'을 그대로 남겨 두거나 연도 뒤 마침표(.)를 빠뜨리는 실수 주의!"
+        ]
+      },
+      {
+        "id": "wc-citation",
+        "unit": "Unit 8 · 각주 서지 규칙",
+        "kind": "table",
+        "title": "국내 vs 서양 각주·공동저자·논문·인터넷 자료 총정리",
+        "summary": "항목 순서: 중요도 순(저자명 최우선) · 항목 끝마다 쉼표(,) + 1칸 띄우기 · 맨 끝 마침표(.)",
+        "table": {
+          "headers": [
+            "구분",
+            "국내 표기",
+            "서양 표기"
+          ],
+          "rows": [
+            [
+              "제목 부호",
+              "글·작품·논문·기사: 낫표 「 」 / 책·학술지·언론사: 겹낫표 『 』",
+              "글·논문: 큰따옴표 \" \" / 책·학술지: 이탤릭체"
+            ],
+            [
+              "공동저자 (공헌도 순!)",
+              "2~3명: 가운데점(·) / 4명+: 제1저자 외",
+              "2명: and / 3명: A, B, and C / 4명+: 제1저자 et al."
+            ],
+            [
+              "학위·학술지 논문",
+              "대학명+학위명 / Vol.=권·집, No.=호만 가능",
+              "학위명(Ph.D.) 먼저! / 권(호) = 35(4) · 복수쪽 pp."
+            ],
+            [
+              "단행본 출판지",
+              "출판사만 (도시명 생략)",
+              "도시명: 출판사 (중세 판본 추적 유래)"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "인터넷 신문 기사",
+            "value": "기자명, 「기사제목」, 『언론사명』, 연·월·일, URL. (매일 발행→월·일 필수, 수정 대비 URL 필수)"
+          },
+          {
+            "label": "웹 문서 (홈페이지)",
+            "value": "기관/회사명, 「글제목」, URL (확인 날짜). (나무위키·위키백과 인용 금지!)"
+          }
+        ],
+        "traps": [
+          "박사논문이 1,000장이어도 책이 아니라 '한 편의 글' → 국내 「 」, 서양 \" \"!",
+          "국내 공동저자 3명 사이는 쉼표(,) 금지 → 반드시 가운데점(·) (번역자 오해 방지) · 배열은 가나다순 X 공헌도 순!",
+          "웹 문서 괄호 안 날짜는 '게시일'이 아니라 '내가 확인한 날짜'!"
+        ]
+      },
+      {
+        "id": "wc-spelling",
+        "unit": "Unit 5 · 어문 규범",
+        "kind": "table",
+        "title": "한글 맞춤법·되/돼·로서/로써·혼동 어휘 초압축 표",
+        "summary": "한글 맞춤법 = 표음주의(소리대로: 목거리) + 표의주의(어법에 맞게: 목걸이) 절충",
+        "table": {
+          "headers": [
+            "틀린 표현 (X)",
+            "바른 표현 (O)",
+            "틀린 표현 (X)",
+            "바른 표현 (O)"
+          ],
+          "rows": [
+            [
+              "알아맞추다 / 얼마에요",
+              "알아맞히다 / 얼마예요",
+              "치루었다 / 치르었다",
+              "치렀다 ('ㅡ' 탈락!)"
+            ],
+            [
+              "사업을 벌리다 / 돐",
+              "벌이다 / 돌",
+              "익숙치 않다 / 아니예요",
+              "익숙지 않다 / 아니에요"
+            ],
+            [
+              "설레이는 / 졸립다",
+              "설레는 / 졸리다",
+              "으례 / 출석율",
+              "으레 / 출석률 (ㄱ뒤 률)"
+            ],
+            [
+              "가던지 / 모자르지",
+              "가든지 / 모자라지",
+              "햇님 / 옛부터 / 베품",
+              "해님 / 예부터 / 베풂"
+            ],
+            [
+              "한참이다(모내기) / 껍질채",
+              "한창이다 / 껍질째",
+              "할려고 / 우뢰 / 십시요",
+              "하려고 / 우레 / 십시오"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "되 vs 돼 / 뵈 vs 봬",
+            "value": "'하/해' 대입! '해'가 자연스러우면 '돼·봬·쐤' ('돼다' 기본형 없음 · 내일 봬요 O)"
+          },
+          {
+            "label": "로서 vs 로써",
+            "value": "-(으)로서 = 자격·지위 (영양음료로서) / -(으)로써 = 수단·도구·재료 (대화로써)"
+          },
+          {
+            "label": "핵심 혼동 어휘",
+            "value": "갈음(대신)↔가름(나눔) · 결재(승인)↔결제(지불) · 띠다(지님)↔띄다(눈·간격) · 여의다(사별)↔여위다(마름)"
+          }
+        ],
+        "traps": [
+          "'치르다 + -었- + -다' → '치르었다'가 아니라 'ㅡ' 탈락한 '치렀다'가 정답!",
+          "문장 교정 함정: '가장 흔한 병의 하나'(최상급 충돌), '항상 늘'(의미 중복), '보다 명백하다'(비교 대상 없는 번역투)!"
+        ]
+      },
+      {
+        "id": "wc-spacing-saisiot",
+        "unit": "Unit 5 · 띄어쓰기 & 사이시옷",
+        "kind": "rules",
+        "title": "띄어쓰기 2대 기준 & 사이시옷 3조건 + 예외 6단어",
+        "summary": "총칙 제2항: 조사를 제외한 각 단어는 띄어 씀 (단, 새로운 의미 형성 시 한 단어 → 붙여 씀)",
+        "table": {
+          "headers": [
+            "구분",
+            "붙여 쓰기 (새 의미·한 단어)",
+            "띄어 쓰기 (원래 뜻·두 단어)"
+          ],
+          "rows": [
+            [
+              "큰집 vs 큰 집",
+              "큰집 (맏이가 사는 집)",
+              "큰 집 (규모가 큰 집)"
+            ],
+            [
+              "안되다 vs 안 되다",
+              "안돼/안됐어 (얼굴 상함·가엾음)",
+              "안 되었대 ('되지 않다' 치환 가능)"
+            ],
+            [
+              "말아먹다 vs 말아 먹다",
+              "말아먹다 (재산 탕진)",
+              "말아 먹다 (밥을 물에 맘)"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "의존명사 필수 띄어쓰기",
+            "value": "'것·바·줄·수·만큼·데·지·대로'는 단어(명사) → 앞말과 반드시 띄어 씀! (아는 것, 알 바)"
+          },
+          {
+            "label": "사이시옷 3조건",
+            "value": "순우리말 포함 + 앞말 모음 끝 + ① 된소리(바닷가·담뱃값·등굣길·횟집·만둣국) ② ㄴ첨가(아랫니·혼잣말) ③ ㄴㄴ첨가(뒷일·깻잎)"
+          },
+          {
+            "label": "한자어+한자어 예외 6개",
+            "value": "곳간 · 셋방 · 숫자 · 찻간 · 툇간 · 횟수 (그 외 치과·피부병·대가 등은 사이시옷 X!)"
+          }
+        ],
+        "traps": [
+          "앞말에 이미 받침이 있으면(문고리·물병) 사이시옷 표기 불가!",
+          "'혼잣말·시쳇말'은 ㄴ첨가로 ㅅ 표기 O, 하지만 '머리말·인사말'은 ㄴ첨가 없어 사이시옷 X!"
+        ]
+      },
+      {
+        "id": "wc-u1-principles",
+        "unit": "Unit 1 · 글쓰기 원리 & 학습윤리",
+        "kind": "rules",
+        "title": "글쓰기 최소 원칙 1~4 · 말 vs 글 · 학습윤리 7유형",
+        "summary": "자동화 시대(지젝 20:80 법칙, 인생 이모작·삼모작)의 핵심 무기 = 대체 불가능한 창조적 개성",
+        "table": {
+          "headers": [
+            "학습윤리 위반 유형",
+            "핵심 구분 기준",
+            "대표 사례"
+          ],
+          "rows": [
+            [
+              "표절",
+              "출처 없이 타인 것을 도용",
+              "글 일부/전체 복사, 여러 글 짜깁기, 아이디어·표·그림 도용"
+            ],
+            [
+              "변조",
+              "기존 자료·데이터를 왜곡·조작",
+              "실험 수치 임의 수정, 인용 문헌 취지 왜곡"
+            ],
+            [
+              "위조",
+              "없는 사실·결과를 허위로 창작",
+              "미실시 실험·설문 꾸밈, 안 읽은 책 완독한 척, 허위 체험"
+            ],
+            [
+              "4~7항 기타 위반",
+              "과제·수강 부정행위",
+              "과제 구매·양도 / 중복 제출 / 무임승차 / 대리출석·부정행위"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "말·행동 vs 글쓰기",
+            "value": "말·행동(대면·상대 중심) < 글쓰기(비대면·자기 대화 → 퍼스나[가면] 너머 실재 내면풍경 표출)"
+          },
+          {
+            "label": "원칙 1~2 핵심",
+            "value": "① 언어 일반성의 이율배반 극복(릴케·공산당선언) ② 특이성(내용·형식·표현·문체 차이, 신경림 「눈」·뻐꾸기 탁란)"
+          },
+          {
+            "label": "원칙 3~4 + 관찰",
+            "value": "③ 세계내적 존재(필요=시대 관심 / 충분=시대 속 '나' 위치 관심) ④ 상처·비굴까지 솔직히(위장 악순환 경계) + 단순 보기 X 관찰 O(계단 17개)"
+          }
+        ],
+        "traps": [
+          "필요조건('내가 사는 시대' 관심)과 충분조건('시대 안 내가 어디쯤 있는지' 관심) 바꿔치기 함정 주의!",
+          "'직접 실험한 수치 조작'은 표절 X → 변조! '실험 자체를 안 하고 수치 창작'은 위조!"
+        ]
+      },
+      {
+        "id": "wc-u23-outline",
+        "unit": "Unit 2~3 · 주제·도입/종결·개요 4유형",
+        "kind": "table",
+        "title": "집필 절차 · 발상법 · 도입/종결 · 구성별 개요 4유형",
+        "summary": "주제 구체화: 가주제 → 구체적 주제 → 참주제(세부·구체) → 주제문(한 문장 평서문)",
+        "table": {
+          "headers": [
+            "개요 유형",
+            "핵심 구조",
+            "대표 사례",
+            "필수 체크 포인트"
+          ],
+          "rows": [
+            [
+              "① 논박형",
+              "상대 견해 논박 → 자기 견해 옹호",
+              "사형제도 폐지",
+              "절대적(수렴X) vs 상대적 논박 / 결론 요약 필수"
+            ],
+            [
+              "② 문제해결형",
+              "원인 분석 → 대책 제시",
+              "환경 문제",
+              "원인 ↔ 해결 방안 1:1 대응이 최소 조건!"
+            ],
+            [
+              "③ 비판형",
+              "올바른 준거(기준) 제시 → 현상 비판",
+              "동물실험 폐지",
+              "타당·합리적 준거(생명윤리) 먼저 제시"
+            ],
+            [
+              "④ 영향분석형",
+              "긍정적 영향(a·b) / 부정적 영향(a·b)",
+              "SNS 영향력",
+              "공정한 입장 + 체계적 분석 차원(지적·정서적)"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "절차 4단계 vs 5단계",
+            "value": "4단계: 초안 구상→계획→초고→수정·퇴고 / 5단계: 주제선정→자료조사→개요작성→집필→퇴고"
+          },
+          {
+            "label": "마인드맵 vs 브레인스토밍",
+            "value": "마인드맵(토니 부잔, 개인·체계화·위계/분류) vs 브레인스토밍(팀·무질서·양>질·5원칙: 전원 기록·서열 배제·비난 금지)"
+          },
+          {
+            "label": "도입 6 vs 종결 5",
+            "value": "공통: 인용·질문(의문) / 도입만: 일화·정의·시사·책/영화 / 종결만: 여운·문제 환기·제언/전망/대안"
+          }
+        ],
+        "traps": [
+          "항목번호 5대 원칙: ① 하위 항목 2개 이상일 때만 번호 부여 ② 숫자·문자 뒤 온점(.) ③ 장절·혼합·십진법식 혼용 금지 ④ 층위(동위요소+상하종속) ⑤ 화제/문장 형식 통일!"
+        ]
+      },
+      {
+        "id": "wc-u4-para",
+        "unit": "Unit 4 · 단락 구성",
+        "kind": "table",
+        "title": "단락 5유형 · 뒷받침 9유형 · 3대 구성 원리",
+        "summary": "논리적 글의 대원칙 = 두괄식! 단락 나누기 3기준: ① 내용 전환 ② 시간 변화 ③ 핵심 키워드 전환",
+        "table": {
+          "headers": [
+            "단락 유형",
+            "구조",
+            "특징 / 필기 포인트"
+          ],
+          "rows": [
+            [
+              "두괄식 (권장)",
+              "소주제문 + 뒷받침 (피라미드식)",
+              "연역·설명 / 논지 유지·독자 이해 능률·기본형"
+            ],
+            [
+              "미괄식",
+              "뒷받침 + 소주제문 (기승전결)",
+              "귀납·논리적 주제 / 마지막 소주제 강조"
+            ],
+            [
+              "양괄식 (쌍괄식)",
+              "소주제문 + 뒷받침 + 소주제문",
+              "소주제 반복 제시로 강한 강조 효과"
+            ],
+            [
+              "중괄식 / 무괄식",
+              "중간 소주제문 / 뒷받침만 존재",
+              "논리적 글에서 얻는 효과 X (중괄식=서양원서)"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "단락 3대 원리",
+            "value": "통일성(1소주제 집중) · 완결성(충분한 근거로 완결) · 긴밀성(접속어·지시어·동일 어구 반복 / 용어·표기 통일)"
+          },
+          {
+            "label": "뒷받침 헷갈리는 쌍",
+            "value": "원인(사건·객관)↔이유(논리·주관) / 비교(공통점)↔대조(차이점) / 분류(작→큰)↔구분(큰→작)"
+          }
+        ],
+        "traps": [
+          "독일의 도서관 예문('접근성' + 갑자기 '소음 없음') = 두 화제 혼재로 통일성 위반!",
+          "안락사 예문('정신적·경제적 고통' 중 정신적 측면 누락) = 완결성 결여 / 야구 너클커브 순서 뒤섞임 = 긴밀성 결여!"
+        ]
+      },
+      {
+        "id": "wc-u6-logic",
+        "unit": "Unit 6 · 설명·논증·오류",
+        "kind": "trap",
+        "title": "설명의 방법 · 추론·접속어 · 논리적 오류 5종",
+        "summary": "정의 공식: 피정의항(대상) = 종차(고유 속성) + 유개념(상위 개념)  예: 김치 = 양념 발효(종차) + 한국 고유 음식(유개념)",
+        "table": {
+          "headers": [
+            "논리적 오류",
+            "핵심 메커니즘",
+            "교재 대표 사례"
+          ],
+          "rows": [
+            [
+              "강조의 오류",
+              "맥락 무시하고 일부 어구만 과잉 강조",
+              "'7시간 이상 자라' → 잠만 자도 됨 / '주말'만 강조"
+            ],
+            [
+              "성급한 일반화",
+              "제한된 소수 사례로 전체 단정",
+              "잡식 사례 하나 보고 전체 단정 / 한국인 모두 보신탕 선호"
+            ],
+            [
+              "논점 일탈",
+              "본질 쟁점에서 벗어나 감정·지엽 호소",
+              "불법 기부금품 쟁점에 가난한 아이 형편만 호소"
+            ],
+            [
+              "극단적 일반화(비약)",
+              "상대적 장점을 예외 없는 절대 규칙화",
+              "칭찬이 좋다 → 어떤 경우에도 절대 나무라지 말라"
+            ],
+            [
+              "순환 논증(선결문제)",
+              "주장과 근거가 동어반복으로 순환",
+              "친일 외교는 국익에 무익 → 왜? 국가적 이점이 없기 때문"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "연역 vs 귀납",
+            "value": "연역 = 선주장/후근거 ('답정너'·편협 근거 위험) / 귀납 = 선근거/후주장 (보통 논문 활용)"
+          },
+          {
+            "label": "논거 & 접속어",
+            "value": "사실 논거(객관 수치·사실) vs 소견 논거(판단·추정) / 역접(그러나·하지만) 뒤에 핵심 반전(히브리어 추론)!"
+          },
+          {
+            "label": "설득 글 핵심 구조",
+            "value": "주장 → 반대의견 제시 및 비판 → 주장 확인 (홍세화 똘레랑스: 주장 반박 ≠ 사람 미움)"
+          }
+        ],
+        "traps": [
+          "구분(상위→하위, 큰→작)과 분류(개별→상위, 작→큰) 방향 뒤바뀜 함정 단골 출제!"
+        ]
+      },
+      {
+        "id": "wc-u78-practical",
+        "unit": "Unit 7~8 · 자기소개서 & 비평문",
+        "kind": "rules",
+        "title": "자기소개서 작성 공식 & 비평문(서평) 핵심 질문",
+        "summary": "비평문(서평) = 논리적 이유·근거로 평가하는 글 ≠ 감상문(독후감: 주관적 느낌·호불호까지)",
+        "rules": [
+          {
+            "label": "비평 대상 3가지",
+            "value": "① 작품(영화·문학) ② 사회적 현상(신문 논평 ≠ 객관 기사문) ③ 학문적인 것(논문)"
+          },
+          {
+            "label": "비평 유의사항 핵심",
+            "value": "줄거리 요약 금지(나무위키·AI 대체) · 단편적 단정 금지(『파묘』 사례) · 시대 배경(80년대 E.T. vs 불황기) · 매체 차이(공포영화 청각 점프스케어)"
+          },
+          {
+            "label": "자소서 필수 4항목",
+            "value": "① 성장 과정(개성 체험) ② 장점(단점은 반드시 극복 노력 병기) ③ 지원 동기(기업 사전 연구+전공 연결) ④ 포부('열심히' 금지→구체 목표)"
+          },
+          {
+            "label": "자소서 분량·유의",
+            "value": "미지정 시 200자 원고지 10매 내외 / 과다 수사·관념어·'저는 ○○에서 태어났습니다' 진부한 첫 문장 금지!"
+          }
+        ],
+        "traps": [
+          "대중 vs 전문가 의견 구분 이유: 영화(대중=흥미 vs 평론가=예술적 형상화) / 코로나(대중=공포 vs 전문가=기존 전염병 패턴) 관점이 다름!"
+        ]
+      }
+    ]
+  },
+  "math-exam-2026": {
+    "subtitle": "확률과 통계 Ch.5~11 필수 공식·분포표·가설검정 판정·출제 함정 5분 압축본",
+    "cards": [
+      {
+        "id": "mc-prob",
+        "unit": "Ch.5 · 확률 법칙 & 베이즈",
+        "kind": "rules",
+        "title": "사건 연산 · 조건부확률 · 전확률 & 베이즈 정리",
+        "summary": "여사건 활용('적어도 하나' = 1 - 모두 아님)과 대칭차집합('어느 하나만') 단골 출제!",
+        "rules": [
+          {
+            "label": "드 모르간 & 덧셈",
+            "value": "(A∪B)^c = A^c∩B^c, (A∩B)^c = A^c∪B^c / P(A∪B) = P(A)+P(B)-P(A∩B)"
+          },
+          {
+            "label": "어느 하나만(대칭차)",
+            "value": "P(A∪B) - P(A∩B) = (P(A)-P(A∩B)) + (P(B)-P(A∩B))"
+          },
+          {
+            "label": "독립 판별",
+            "value": "P(A∩B) = P(A)P(B) ⇔ P(B|A) = P(B) ⇔ P(B|A) = P(B|A^c)"
+          },
+          {
+            "label": "전확률 & 베이즈",
+            "value": "P(B) = Σ P(Aᵢ)P(B|Aᵢ)  /  P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ) / Σ P(Aⱼ)P(B|Aⱼ)"
+          },
+          {
+            "label": "순열·조합·파스칼",
+            "value": "nPr = n!/(n-r)!, nCr = n!/(r!(n-r)!), _{n-1}Cr + _{n-1}C_{r-1} = nCr"
+          }
+        ],
+        "traps": [
+          "카드 52장 중 5·6·7·8 차례로 뽑기: 무늬 무관이면 분자 4⁴=256! 특정 무늬 1장 지정일 때만 분자 1!",
+          "배반사건(P(A∩B)=0) ≠ 독립사건! (양수 확률일 때 배반이면 오히려 종속!)"
+        ]
+      },
+      {
+        "id": "mc-rv",
+        "unit": "Ch.6 · 1변수 확률분포",
+        "kind": "rules",
+        "title": "기댓값 · 분산 성질 · 표준화 · 이산 vs 연속 함정",
+        "summary": "분산 간편식 Var(X) = E(X²) - [E(X)]² 와 선형변환 Var(aX+b) = a²Var(X) 필수 암기!",
+        "rules": [
+          {
+            "label": "기댓값 & 분산",
+            "value": "E(X) = Σ x f(x) 또는 ∫ x f(x)dx  /  Var(X) = E(X²) - μ²"
+          },
+          {
+            "label": "선형 변환",
+            "value": "E(aX+b) = aE(X)+b  /  Var(aX+b) = a²Var(X)  (상수 +b는 분산에 무영향!)"
+          },
+          {
+            "label": "표준화 변수",
+            "value": "Z = (X - μ) / σ  ⇒  E(Z) = 0, Var(Z) = 1"
+          },
+          {
+            "label": "중앙값 & 최빈값",
+            "value": "중앙값 m: ∫_{-∞}^m f(x)dx = 1/2 (구간 범위 체크!) / 최빈값: f(x) 최댓값 지점"
+          }
+        ],
+        "traps": [
+          "연속확률변수는 한 점 확률 P(X=a)=0 (<와 ≤ 동일), 하지만 이산확률변수는 등호 포함 여부로 값이 달라짐!",
+          "급수 수렴 함정: f(x)=k/x (x=1,2,…)는 조화급수 발산이라 PMF 불가! f(x)=k/x²는 π²/6 수렴 → k=6/π² 가능!"
+        ]
+      },
+      {
+        "id": "mc-joint",
+        "unit": "Ch.7 · 결합확률분포",
+        "kind": "trap",
+        "title": "결합·주변·조건부 PDF · 독립성 판별 · 공분산/상관계수",
+        "summary": "독립 필요충분조건: 모든 (x,y)에서 f(x,y) = f_X(x)·f_Y(y) AND 정의역이 직사각형!",
+        "rules": [
+          {
+            "label": "CDF → 결합PDF",
+            "value": "f(x,y) = ∂²F(x,y) / ∂x∂y  /  P(a<X≤b, c<Y≤d) = F(b,d)-F(a,d)-F(b,c)+F(a,c)"
+          },
+          {
+            "label": "주변 & 조건부",
+            "value": "f_X(x) = ∫ f(x,y)dy  /  f(y|x) = f(x,y) / f_X(x)  /  독립이면 f(y|x) = f_Y(y)"
+          },
+          {
+            "label": "공분산 & 상관계수",
+            "value": "Cov(X,Y) = E(XY) - E(X)E(Y)  /  ρ = Cov(X,Y) / (σ_X σ_Y)  (-1 ≤ ρ ≤ 1)"
+          }
+        ],
+        "traps": [
+          "초단골 함정! 0<x<y<1(삼각형)이나 x²<y<x 영역에서는 f(x,y)=kx³y²가 곱의 꼴이어도 절대 종속! (직사각형 0<x<1, 0<y<1만 독립, k=12 vs 삼각형 k=28!)",
+          "독립 ⇒ Cov(X,Y)=0 (ρ=0)은 참, 하지만 역(ρ=0 ⇒ 독립)은 거짓! (ρ는 선형관계만 측정)"
+        ]
+      },
+      {
+        "id": "mc-dist-table",
+        "unit": "Ch.8 · 핵심 확률분포 총정리",
+        "kind": "table",
+        "title": "주요 이산·연속 확률분포 평균·분산·특징 비교표",
+        "summary": "시험 직전 반드시 눈으로 스캔할 8대 분포 공식 총집합",
+        "table": {
+          "headers": [
+            "분포",
+            "평균 E(X)",
+            "분산 Var(X)",
+            "핵심 특징 / 함정"
+          ],
+          "rows": [
+            [
+              "이산균등 U{1..n}",
+              "(n+1)/2",
+              "(n²-1)/12",
+              "1~45 등 동일확률 1/n"
+            ],
+            [
+              "이항 B(n,p)",
+              "np",
+              "np(1-p)",
+              "분산 최대는 p=1/2 / 복원추출"
+            ],
+            [
+              "초기하 (비복원)",
+              "n(M/N)",
+              "n(M/N)(1-M/N)·(N-n)/(N-1)",
+              "유한모집단 수정계수 주의!"
+            ],
+            [
+              "기하 (첫 성공)",
+              "1/p",
+              "(1-p)/p²",
+              "P(X=k) = (1-p)^(k-1)·p"
+            ],
+            [
+              "푸아송 P(μ)",
+              "μ",
+              "μ (평균=분산!)",
+              "B(n,p) 근사 μ=np / P(0)=e^(-μ)"
+            ],
+            [
+              "연속균등 U(a,b)",
+              "(a+b)/2",
+              "(b-a)²/12",
+              "f(x)=1/(b-a)"
+            ],
+            [
+              "지수 Exp(θ)",
+              "θ (교재 표기!)",
+              "θ²",
+              "f=(1/θ)e^(-x/θ), 무기억성 P(X>n+m|X>n)=P(X>m)"
+            ],
+            [
+              "정규 N(μ,σ²)",
+              "μ",
+              "σ² (표준편차 σ!)",
+              "변곡점 μ±σ / 독립 시 Var(X-Y) = Var(X)+Var(Y)!"
+            ]
+          ]
+        },
+        "traps": [
+          "교재 Exp(5) 표기 함정: 평균 θ=5이므로 f(x)=(1/5)e^(-x/5), 분산 σ²=25! (1/5 아님!)",
+          "N(20, 16)에서 16은 분산 σ² → 표준화 시 분모는 16이 아니라 σ=4! 그리고 Var(X-Y)는 빼기가 아니라 덧셈(+)!"
+        ]
+      },
+      {
+        "id": "mc-sampling",
+        "unit": "Ch.9 · 표본분포",
+        "kind": "table",
+        "title": "표본평균 · 합동표본분산 · 표본비율 분포",
+        "summary": "표본크기 n이 커질수록 σ_X̄ = σ/√n 작아져 모평균 μ 주변에 집중 (중심극한정리)",
+        "table": {
+          "headers": [
+            "추정 대상 / 조건",
+            "표준화 통계량",
+            "분포 (자유도)"
+          ],
+          "rows": [
+            [
+              "표본평균 (모분산 σ² 기지)",
+              "Z = (X̄ - μ) / (σ/√n)",
+              "N(0, 1)"
+            ],
+            [
+              "표본평균 (모분산 미지)",
+              "T = (X̄ - μ) / (S/√n)",
+              "t(n - 1)"
+            ],
+            [
+              "두 모평균 차 (모분산 미지·동일)",
+              "(X̄₁-X̄₂-(μ₁-μ₂)) / (S_p√(1/n₁+1/n₂))",
+              "t(n₁ + n₂ - 2)"
+            ],
+            [
+              "표본비율 p̂ (대규모 표본)",
+              "Z = (p̂ - p) / √(pq/n)",
+              "근사 N(0, 1)"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "합동표본분산 S_p²",
+            "value": "S_p² = [(n₁-1)S₁² + (n₂-1)S₂²] / (n₁ + n₂ - 2)  (분모 자유도 합 주의!)"
+          },
+          {
+            "label": "t-분포 성질",
+            "value": "t = 0에 대해 좌우 대칭(치우친 분포 X!), 표준정규보다 꼬리가 두꺼우며 df↑일수록 N(0,1)에 근접"
+          }
+        ],
+        "traps": [
+          "합동표본분산 S_p² 자체는 t-분포가 아니라 카이제곱 관련이며, 이를 대입해 표준화한 (X̄-Ȳ) 통계량이 t(n₁+n₂-2) 분포!"
+        ]
+      },
+      {
+        "id": "mc-ci-size",
+        "unit": "Ch.10 · 신뢰구간 & 표본 크기",
+        "kind": "rules",
+        "title": "신뢰구간 임곗값 & 표본의 크기 결정 공식",
+        "summary": "자주 쓰는 양측 Z값: 90% → z₀.₀₅ = 1.645  |  95% → z₀.₀₂₅ = 1.96  |  99% → z₀.₀₀₅ = 2.58",
+        "rules": [
+          {
+            "label": "모평균 신뢰구간",
+            "value": "σ 기지: X̄ ± z_{α/2}·(σ/√n)  /  σ 미지: X̄ ± t_{α/2}(n-1)·(S/√n)"
+          },
+          {
+            "label": "모평균 표본 크기",
+            "value": "n ≥ (z_{α/2} · σ / d)²  (σ 모르면 예비조사 표본표준편차 s₀ 대입)"
+          },
+          {
+            "label": "모비율 표본 크기",
+            "value": "과거정보 p* 있음: n ≥ (z_{α/2}/d)²·p*(1-p*)  /  정보 없음: p̂q̂=1/4 ⇒ n ≥ z_{α/2}² / (4d²)"
+          }
+        ],
+        "traps": [
+          "표본 크기 계산 결과가 999.38이나 38.42여도 반올림 금지 → 오차한계 d 이하 보장을 위해 무조건 올림(ceil: 1000, 39)!",
+          "예비조사로 이미 n₀=20개를 조사했다면 '추가로 필요한 표본 수' = 39 - 20 = 19개!"
+        ]
+      },
+      {
+        "id": "mc-hypo",
+        "unit": "Ch.11 · 가설검정 & p-값",
+        "kind": "table",
+        "title": "양측·상단측·하단측 가설검정 & p-값 판정 기준",
+        "summary": "p-값 = H₀가 참일 때 관찰값으로 H₀를 기각할 가장 작은 유의수준",
+        "table": {
+          "headers": [
+            "검정 유형",
+            "대립가설 H₁",
+            "기각역 (Z 기준)",
+            "p-값 계산식"
+          ],
+          "rows": [
+            [
+              "양측검정",
+              "μ ≠ μ₀",
+              "|Z| > z_{α/2}  (t는 t_{α/2}(n-1))",
+              "2 · P(Z > |z₀|) 또는 2 · P(T > |t₀|)"
+            ],
+            [
+              "상단측검정",
+              "μ > μ₀",
+              "Z > z_α",
+              "P(Z > z₀)"
+            ],
+            [
+              "하단측검정",
+              "μ < μ₀",
+              "Z < -z_α",
+              "P(Z < z₀)"
+            ]
+          ]
+        },
+        "rules": [
+          {
+            "label": "p-값 최종 판정",
+            "value": "p-값 ≤ α ⇒ H₀ 기각!  /  p-값 > α ⇒ H₀ 기각 안 함 (채택)"
+          },
+          {
+            "label": "Z vs t 선택",
+            "value": "모분산 σ² 기지 → Z-검정  /  모분산 미지(표본표준편차 s만 주어짐) → t-검정 (df = n - 1)"
+          }
+        ],
+        "traps": [
+          "단측검정 α=0.025의 임곗값은 z₀.₀₂₅ = 1.96 (α/2로 한 번 더 나누지 않기!), 양측검정 α=0.05일 때 α/2=0.025 사용!",
+          "예: p=0.0262이면 α=5%(0.05)에서는 기각(0.0262 ≤ 0.05), α=1%(0.01)에서는 기각 안 함!"
+        ]
+      }
+    ]
+  },
+  "web-prog-2026": {
+    "subtitle": "『명품 HTML5+CSS3+Javascript』 1~13장 핵심 + 9·10·11장 실습 + 교재 예제 필수 코드 패턴·버그 TOP 8 압축본",
+    "cards": [
+      {
+        "id": "webc-html-basic",
+        "unit": "1~2장 · HTML5 기본 태그 & 링크·프레임",
+        "kind": "table",
+        "title": "HTML5 핵심 태그·엔터티·target·미디어 비교표",
+        "summary": "웹 3요소 = 구조(HTML) + 모양(CSS) + 행동(JS) · URL = 프로토콜://서버주소:포트(HTTP 80)/경로명/파일명",
+        "table": {
+          "headers": [
+            "분류",
+            "핵심 태그 / 속성",
+            "역할 및 필수 암기 포인트"
+          ],
+          "rows": [
+            [
+              "텍스트·공백",
+              "<p>, <pre>, <br>, <hr>, title",
+              "<p>는 연속 공백 압축 / <pre>는 포맷 그대로 / <br>·<hr>은 종료태그 없음 / title=툴팁"
+            ],
+            [
+              "엔터티 기호",
+              "&lt; &gt; &quot; &nbsp; &copy;",
+              "< (&#60;), >, \" (&#34;), 공백, © (&#169;) · 태그 기호를 본문에 표시할 때 필수"
+            ],
+            [
+              "블록 vs 인라인",
+              "<div>, <p>, <h1> vs <span>, <a>, <img>",
+              "블록은 새 줄 독점 / 인라인은 줄 안에서 일부 배치 (대표: <div> vs <span>)"
+            ],
+            [
+              "리스트 & 표",
+              "<ol>/<ul>/<dl>(<dt>/<dd>) · <table>",
+              "<caption>은 <table> 첫 번째 자식! <tfoot>은 <tbody> 앞에 써도 표 맨 아래 출력"
+            ],
+            [
+              "링크 & 프레임",
+              "<a href=\"#id\" download> · <iframe srcdoc>",
+              "링크 기본색: blue→purple→red / target: _blank·_self·_parent·_top·프레임이름"
+            ],
+            [
+              "미디어",
+              "<video>, <audio>, <source>",
+              "플러그인 불필요(비표준은 <embed>/<object>) · controls 버튼 표시 · 최신 브라우저 autoplay 차단"
+            ]
+          ]
+        },
+        "traps": [
+          "<iframe src=\"a.html\" srcdoc=\"<body>hi</body>\">에서 srcdoc 속성이 있으면 src 속성은 무시됨!",
+          "<img>에 직접 href를 쓰면 오류 → 반드시 <a href=\"...\"><img src=\"...\"></a>로 감싸야 이미지 링크!",
+          "HTML 태그/속성명은 대소문자 무관하지만, width=\" 100\"처럼 속성값에 불필요한 공백은 HTML5 표준 위반!"
+        ]
+      },
+      {
+        "id": "webc-semantic-form",
+        "unit": "3장 · 시맨틱 구조화 & 웹 폼",
+        "kind": "table",
+        "title": "시맨틱 태그·제거된 태그 & <form> 입력 요소 총정리",
+        "summary": "시맨틱 태그는 구조·의미만 전달하며 모양·배치는 자동 결정 X → CSS3로 직접 배치!",
+        "table": {
+          "headers": [
+            "구분",
+            "핵심 태그 / 속성",
+            "주의할 규칙 / 비교"
+          ],
+          "rows": [
+            [
+              "구조 시맨틱",
+              "<header> <nav> <section> <article> <aside> <footer>",
+              "독립 콘텐츠=<article> / 목차·링크=<nav> / 보조 노트=<aside>"
+            ],
+            [
+              "블록/인라인 시맨틱",
+              "<figure>/<figcaption>, <details>/<summary>, <mark> <time> <meter> <progress>",
+              "<details> 제목=<summary>, <figure> 제목=<figcaption>, <fieldset> 제목=<legend>"
+            ],
+            [
+              "HTML5 제거 태그",
+              "<font> <center> <big> <strike> <tt> <u> <frame> <frameset>",
+              "문서 시맨틱 구조 저해로 제거됨 (사용 금지!)"
+            ],
+            [
+              "라디오 vs 체크박스",
+              "<input type=\"radio\" name=\"동일\"> vs checkbox",
+              "라디오는 같은 name끼리 1개만 선택 / 초기 선택 속성: checked"
+            ],
+            [
+              "콤보박스 vs 데이터목록",
+              "<select>/<option selected> vs <input list=\"id\">+<datalist id=\"id\">",
+              "<option> 초기 선택은 checked가 아니라 selected! datalist는 input list=id 연결"
+            ],
+            [
+              "HTML5 전용 타입",
+              "color, date/time/month/week/datetime-local, number/range, email/url/tel/search",
+              "number(스핀 버튼: min/max/step) · range(슬라이드바) · placeholder(입력 힌트)"
+            ]
+          ]
+        },
+        "traps": [
+          "단골 함정! 체크박스·라디오 초기 선택은 checked, <select><option> 초기 선택은 selected!",
+          "<label for=\"pass\">는 <input id=\"pass\">와 연결되어 캡션 클릭 시에도 폼 요소가 선택됨!"
+        ]
+      },
+      {
+        "id": "webc-css-basic",
+        "unit": "4장 · CSS3 우선순위·셀렉터·박스모델",
+        "kind": "table",
+        "title": "CSS3 Cascading 우선순위 · 셀렉터 7종 · 박스모델",
+        "summary": "우선순위(낮음→높음): ① 브라우저 디폴트 < ② 외부 .css(<link>/@import) < ③ <style> 태그 < ④ 인라인 style 속성",
+        "table": {
+          "headers": [
+            "셀렉터 / 속성",
+            "문법 예시",
+            "핵심 동작 및 주의"
+          ],
+          "rows": [
+            [
+              "class vs id",
+              ".warning / body.main  vs  #list / div#etc",
+              "class(.)는 여러 태그 그룹 / id(#)는 유일 태그 (div#etc는 <p id=\"etc\">에 불가!)"
+            ],
+            [
+              "자식(>) vs 자손(공백)",
+              "div > strong  vs  ul strong",
+              ">는 직계 자식만 / 공백은 손자 포함 모든 후손에 적용"
+            ],
+            [
+              "전체·속성·가상클래스",
+              "* · input[type=text] · :hover :visited :first-letter :focus",
+              "CSS 주석은 /* ... */ 만 가능 (// 불가!), 외부 .css 파일엔 <style> 태그 쓰지 않음"
+            ],
+            [
+              "폰트 단축",
+              "font: italic bold 40px consolas, sans-serif;",
+              "style → weight → size → family 순 (size·family 필수! 단위 생략 시 오류)"
+            ],
+            [
+              "박스모델 (안→밖)",
+              "content → padding → border → margin",
+              "border: 3px dotted blue; / border-radius: 좌상 우상 우하 좌하 (시계방향!)"
+            ],
+            [
+              "배경·그림자·커서",
+              "background · text-shadow · box-shadow · cursor",
+              "background-image와 background-color 병행 시 빈 영역에 배경색 출력 / 링크 밑줄 제거: text-decoration: none"
+            ]
+          ]
+        },
+        "traps": [
+          "font-size: 20; 처럼 단위(px, em, %)를 생략하면 HTML5 CSS에서 문법 오류로 무시됨!",
+          "border-radius: 0px 20px 40px; (3개) → 생략된 좌하는 대칭인 우상과 같은 20px!"
+        ]
+      },
+      {
+        "id": "webc-css-advanced",
+        "unit": "5장 · CSS3 배치·표/메뉴·동적 효과",
+        "kind": "table",
+        "title": "display·position·visibility·표/메뉴·animation/transition/transform",
+        "summary": "배치 3대장(display·position·float) + 동적 변화 3대장(animation·transition·transform)",
+        "table": {
+          "headers": [
+            "프로퍼티",
+            "핵심 값",
+            "동작 및 시험 포인트"
+          ],
+          "rows": [
+            [
+              "display",
+              "block / inline / inline-block / none",
+              "inline-block = 한 줄 배치 + width/height 조절 가능 / none = 공간까지 완전 제거"
+            ],
+            [
+              "visibility vs display",
+              "visibility: hidden  vs  display: none",
+              "hidden은 안 보이지만 원래 공간 유지! none은 공간까지 삭제!"
+            ],
+            [
+              "position",
+              "static / relative / absolute / fixed",
+              "relative(원래 위치 기준·공간 유지) / absolute(절대 좌표) / fixed(뷰포트 고정)"
+            ],
+            [
+              "z-index & overflow",
+              "z-index: 정수 / overflow: hidden|visible|scroll",
+              "z-index 클수록 맨 앞(음수 가능) / overflow:hidden은 넘친 내용 잘라냄"
+            ],
+            [
+              "메뉴 & 표 꾸미기",
+              "list-style-type: none / border-collapse: collapse",
+              "표 짝수 행: tbody tr:nth-child(even) / 마우스 행: tbody tr:hover"
+            ],
+            [
+              "동적 효과 3종",
+              "@keyframes+animation / transition / transform",
+              "transition: font-size 5s; / transform: rotate(deg)·translate·scale·skew"
+            ]
+          ]
+        },
+        "traps": [
+          "visibility: hidden(공간 남음) vs display: none(공간 사라짐) 구분은 최다 빈출!",
+          "@keyframes에서 from은 0%, to는 100%와 동일하며 무한 반복은 animation-iteration-count: infinite!"
+        ]
+      },
+      {
+        "id": "webc-js-lang",
+        "unit": "6장 · JavaScript 기초·스코프·연산자·전역함수",
+        "kind": "rules",
+        "title": "JS 위치·var/let/const·문자열 결합 함정·전역함수 3종",
+        "summary": "JS 코드 위치 4곳: ① 이벤트 속성 ② <script> 태그 ③ 외부 .js(<script src>) ④ href=\"javascript:...\"",
+        "rules": [
+          {
+            "label": "writeln() & prompt() 주의",
+            "value": "document.writeln()은 \\n만 추가 → HTML 줄바꿈 X(빈칸 1개)! prompt()는 항상 문자열 리턴(취소 시 null) → 계산 전 parseInt() 필수"
+          },
+          {
+            "label": "var vs let vs const & this 함정",
+            "value": "let/const는 블록 스코프·재선언 불가(const는 수정도 불가). 지역변수와 이름이 같은 전역변수를 this.x로 접근할 수 있는 건 var 전역변수뿐 (let 전역변수는 this 접근 불가!)"
+          },
+          {
+            "label": "연산자 함정 3종",
+            "value": "① 32/10 = 3.2(항상 실수) ② 전위 ++a(먼저 증가) vs 후위 a++(대입 후 증가) ③ 23+35+\"abc\"=\"58abc\" vs \"abc\"+23+35=\"abc2335\" (좌→우 결합!)"
+          },
+          {
+            "label": "전역함수 3종",
+            "value": "eval(\"2*3+4*6\")→30 / parseInt(\"0x32\")→50(16진수), parseInt(\"hello\")→NaN / isNaN(\"32\")→false, isNaN(\"hello\")→true"
+          }
+        ],
+        "traps": [
+          "<script src=\"lib.js\"> 내부에 추가 JS 코드를 적으면 안 됨! 외부 .js 파일 안에도 <script> 태그 금지!",
+          "switch 문에서 break를 생략하면 아래 case까지 계속 실행(fall-through)됨!"
+        ]
+      },
+      {
+        "id": "webc-core-objects",
+        "unit": "7장 · 코어 객체(Array·Date·String·Math) & 사용자 객체",
+        "kind": "table",
+        "title": "코어 객체 필수 메서드 & 원본 변경 여부 + 사용자 객체 3법",
+        "summary": "JS 객체 3유형: 코어 객체(표준) · HTML DOM(W3C 표준) · BOM(비표준!)",
+        "table": {
+          "headers": [
+            "객체",
+            "핵심 메서드 / 프로퍼티",
+            "필수 암기·함정 포인트"
+          ],
+          "rows": [
+            [
+              "Array (원본 불변)",
+              "concat(), join(\"##\"), slice(1,2), toString()",
+              "원본 배열 변경 X, 새 배열이나 문자열 리턴"
+            ],
+            [
+              "Array (원본 변경!)",
+              "reverse(), sort(), arr.length = 2",
+              "reverse()·sort()는 원본 배열 자체를 변경! length 줄이면 뒤 원소 삭제!"
+            ],
+            [
+              "Date",
+              "new Date(2023, 7, 15), getMonth()+1, getHours()",
+              "월(month)은 0~11! 즉 7은 8월! 출력 시 반드시 getMonth() + 1!"
+            ],
+            [
+              "String (불변!)",
+              "charAt, indexOf, slice(5,8), substr(5,3), split, trim, replace",
+              "모든 메서드 후 원본 불변! length 읽기 전용! indexOf 못 찾으면 -1(대소문자 구분)"
+            ],
+            [
+              "Math (정적!)",
+              "Math.floor(Math.random()*9) + 1",
+              "new Math() 생성 없이 바로 사용! random()은 0 <= r < 1 실수"
+            ],
+            [
+              "사용자 객체 3법",
+              "① new Object() ② 리터럴 { } ③ 생성자 함수 + new",
+              "메소드·생성자 내부에서 자기 프로퍼티 접근은 반드시 this.balance!"
+            ]
+          ]
+        },
+        "traps": [
+          "Array.reverse() / Array.sort()는 원본 변경 O, String의 모든 메서드는 원본 변경 X!",
+          "new Date(2023, 7, 15)는 7월이 아니라 8월 15일! (0=1월, 7=8월)"
+        ]
+      },
+      {
+        "id": "webc-dom",
+        "unit": "8장 · HTML DOM과 Document",
+        "kind": "rules",
+        "title": "DOM 검색·스타일 카멜표기·동적 생성/삽입/삭제 필수 공식",
+        "summary": "DOM 트리 최상위 루트 = document (HTML 태그당 1개의 DOM 객체 생성, 수정 즉시 화면 갱신)",
+        "rules": [
+          {
+            "label": "DOM 검색 3종 (단수 vs 복수!)",
+            "value": "getElementById(\"id\")(단일 객체) / getElementsByTagName(\"span\")(컬렉션) / getElementsByClassName(\"cls\")(컬렉션)"
+          },
+          {
+            "label": "관계 프로퍼티 & innerHTML",
+            "value": "parentElement · children · childElementCount · firstElementChild · nextElementSibling / innerHTML은 내부 HTML 태그까지 포함!"
+          },
+          {
+            "label": "CSS 스타일 동적 변경",
+            "value": "하이픈 제거 + 카멜표기: style.backgroundColor, style.fontSize, style.textDecoration (document.style은 오류 → document.body.style!)"
+          },
+          {
+            "label": "동적 생성·삽입·삭제",
+            "value": "생성: document.createElement(\"div\") → 삽입: parent.appendChild(el) / insertBefore(el, ref) → 삭제: el.parentElement.removeChild(el)"
+          }
+        ],
+        "traps": [
+          "문서 로딩 완료 후 onclick 등에서 document.write()를 호출하면 기존 페이지 전체가 지워지고 새로 쓰임(예제 8-9)!",
+          "getElementsByTagName / getElementsByClassName은 반드시 복수형 Elements!"
+        ]
+      },
+      {
+        "id": "webc-events",
+        "unit": "9장 · 이벤트 기초·흐름 & 9장 실습문제 1~3",
+        "kind": "trap",
+        "title": "이벤트 3가지 등록·캡처/버블·디폴트 취소 + 9장 실습 핵심",
+        "summary": "흐름 순서: window → ... → 타겟(캡처: true) → 타겟 → ... → window(버블: false/생략) · 중단: e.stopPropagation()",
+        "table": {
+          "headers": [
+            "구분 / 9장 실습",
+            "핵심 API 및 조건",
+            "정답 패턴 / 주의사항"
+          ],
+          "rows": [
+            [
+              "리스너 등록 3법",
+              "HTML 속성 / p.onmouseover = over / addEventListener(\"mouseover\", over)",
+              "p.onmouseover = over()처럼 괄호 금지! addEventListener는 'on' 생략!"
+            ],
+            [
+              "이벤트 객체 & 취소",
+              "onclick=\"f(event)\" · e.target vs e.currentTarget",
+              "디폴트 취소: return false 또는 e.preventDefault() / 우클릭 금지: oncontextmenu=return false"
+            ],
+            [
+              "이미지 로딩 함정",
+              "img.onload 먼저 등록 → 그다음 img.src = \"...\"",
+              "src 지정 직후 img.width를 읽으면 로딩 미완료로 0이 나옴!"
+            ],
+            [
+              "실습 1 (포커스 배경)",
+              "window.onblur / window.onfocus",
+              "바깥 클릭(onblur)→lightgray / 다시 클릭(onfocus)→white"
+            ],
+            [
+              "실습 2 (Enter 계산기)",
+              "onkeydown=\"calc(event)\" + e.key == \"Enter\"",
+              "if (e.key == \"Enter\") result.value = eval(exp.value);"
+            ],
+            [
+              "실습 3 (휠 확대/축소)",
+              "onwheel + e.wheelDelta (교재 기준)",
+              "위로 굴림(wheelDelta > 0)→5% 축소(* 0.95) / 아래로(wheelDelta < 0)→5% 확대(* 1.05)"
+            ]
+          ]
+        },
+        "traps": [
+          "e.preventDefault()(디폴트 행동 취소) vs e.stopPropagation()(이벤트 전파 중단) 절대 혼동 금지!",
+          "onsubmit·onreset은 버튼이 아니라 <form> 태그에 등록! onkeypress는 F1/Shift/Del 특수키에 호출 안 됨!"
+        ]
+      },
+      {
+        "id": "webc-bom",
+        "unit": "10장 · BOM(window·타이머·브라우저 객체) & 10장 실습 1~3",
+        "kind": "table",
+        "title": "window.open 공유·타이머·location/screen/history + 10장 실습",
+        "summary": "BOM 계층: window 아래 navigator · history · location · screen · (DOM 루트) document",
+        "table": {
+          "headers": [
+            "객체 / 10장 실습",
+            "필수 메서드·프로퍼티",
+            "핵심 동작 및 주의"
+          ],
+          "rows": [
+            [
+              "window 열기/닫기",
+              "window.open(url, \"myWin\", feat) / win.close() / win.closed",
+              "이름 ''·'_blank'=매번 새 창 / 고정 이름 'myWin'=단일 창 공유!"
+            ],
+            [
+              "타이머 2쌍",
+              "setTimeout/clearTimeout (1회) · setInterval/clearInterval (반복)",
+              "중단 시 timerID = null 초기화해야 토글 재시작 가능!"
+            ],
+            [
+              "이동·크기·스크롤·인쇄",
+              "moveBy/To · resizeBy/To · scrollBy/To · window.print()",
+              "*By=상대 / *To=절대 / scrollBy(0,10)=페이지 위로 10px / onbeforeprint·onafterprint"
+            ],
+            [
+              "location·screen·history",
+              "location.href/host/pathname/search/hash · screen.width/availHeight",
+              "history.back()=go(-1) 이전 / history.forward()=go(1) 다음"
+            ],
+            [
+              "실습 1·2·3 핵심",
+              "① select→open(url,'myWin') ② div 시계 토글 ③ screen 해상도 경고",
+              "③ onload에서 screen.width < 1280 || screen.height < 1024 체크!"
+            ]
+          ]
+        },
+        "traps": [
+          "10장 실습 2 시계 토글 함정: clearInterval(timerID) 뒤 반드시 timerID = null 대입해야 재클릭 시 시계가 다시 감!",
+          "screen.height(전체) vs screen.availHeight(작업표시줄 제외) 구분!"
+        ]
+      },
+      {
+        "id": "webc-canvas-extra",
+        "unit": "11장(캔버스) + 12~13장(스토리지·워커)",
+        "kind": "table",
+        "title": "Canvas 2D 경로·arc()·드래깅 + 웹 스토리지 & 웹 워커 요약",
+        "summary": "Canvas 준비: let ctx = canvas.getContext(\"2d\"); · 좌표 (0,0)은 좌측 상단!",
+        "table": {
+          "headers": [
+            "영역",
+            "핵심 API",
+            "필수 공식 및 함정"
+          ],
+          "rows": [
+            [
+              "경로 & 지우기",
+              "beginPath() → moveTo/lineTo/rect/arc/closePath → stroke()/fill()",
+              "clearRect(0,0,w,h)는 경로를 안 지움 → 반드시 beginPath() 함께 호출!"
+            ],
+            [
+              "원호 arc()",
+              "arc(x, y, r, start, end, anticlockwise)",
+              "0=3시, 시계방향 증가(90°=π/2, 180°=π, 270°=1.5π, 360°=2π) · false=시계(디폴트), true=반시계"
+            ],
+            [
+              "즉시 출력 & 이미지",
+              "strokeRect · fillRect · strokeText · fillText · drawImage()",
+              "drawImage()는 반드시 img.onload 안에서! (실습 1: drawImage 먼저 → fillText 나중)"
+            ],
+            [
+              "마우스 드래깅",
+              "mousedown / mousemove / mouseup / mouseout + e.offsetX, e.offsetY",
+              "실습 2·3: 선 굵기=lineWidth, 선 색=strokeStyle (mouseout에서도 dragging=false!)"
+            ],
+            [
+              "웹 스토리지 (12장)",
+              "sessionStorage(탭별·닫으면 소멸) vs localStorage(사이트별·영구)",
+              "setItem/getItem(없으면 null)/removeItem/clear · storage 이벤트는 변경 창 제외 타 창에 전달!"
+            ],
+            [
+              "미디어·위치·워커 (13장)",
+              "video.onloadedmetadata · geolocation.watchPosition · new Worker()",
+              "loop 설정 시 onended 발생 X! Worker는 DOM/UI 접근 불가, 종료는 close()/terminate()"
+            ]
+          ]
+        },
+        "traps": [
+          "arc() 각도는 도(270)가 아니라 라디안(1.5*Math.PI)! 공식: n * Math.PI / 180!",
+          "11장 실습 1에서 사진 위에 이름을 쓰려면 img.onload 안에서 drawImage() 직후 fillText()를 호출해야 글자가 사진에 가리지 않음!"
+        ]
+      },
+      {
+        "id": "webc-ex-patterns",
+        "unit": "예제 실전 · 1~13장 대표 코드 패턴",
+        "kind": "table",
+        "title": "교재 대표 예제(prac1~13) 단골 출제 코드 패턴 모음",
+        "summary": "실제 교재 예제 파일에서 반복 출제되는 핵심 코드 관용구(Idiom) 8선",
+        "table": {
+          "headers": [
+            "예제 파일",
+            "핵심 코드 패턴",
+            "동작 & 암기 포인트"
+          ],
+          "rows": [
+            [
+              "prac3-05",
+              "<select size=\"3\"> · <input type=\"range\" list=\"id\">+<datalist id=\"id\">",
+              "size=3이면 드롭다운 대신 3줄 리스트박스 출력 / range+datalist 눈금 연동"
+            ],
+            [
+              "prac4-05",
+              "div strong(red) vs div > strong(blue) · #center strong",
+              "직계 자식은 > 가 적용, <p> 아래 손자는 공백(자손)만 적용!"
+            ],
+            [
+              "prac6-07",
+              "least = n % 10; while(n != 0) { most = n % 10; n = Math.floor(n/10); }",
+              "JS 나눗셈은 실수(53/10=5.3) → 자릿수 줄일 때 Math.floor() 필수!"
+            ],
+            [
+              "prac8-03",
+              "window.getComputedStyle(obj).getPropertyValue(\"visibility\")",
+              "<style> 초기 CSS 값은 obj.style.visibility가 \"\" → getComputedStyle 필수!"
+            ],
+            [
+              "prac8-05/07",
+              "zIndex++; zIndex %= len;  /  n += 90; n %= 360; \"rotate(\"+n+\"deg)\"",
+              "나머지(%) 연산으로 카드 순환 · 각도 누적(n)으로 매 클릭 90° 연속 회전"
+            ],
+            [
+              "prac9-07/09",
+              "e.target.tagName.toLowerCase() != \"span\" / left = e.clientX + \"px\"",
+              "window 이벤트 위임 + HTML tagName은 대문자 \"SPAN\" 주의!"
+            ],
+            [
+              "prac11-07",
+              "move(e): clearRect(0,0,w,h) → draw(curX, curY)",
+              "매 mousemove마다 직전 선을 지워 고무줄(러버밴드) 직선 미리보기 구현"
+            ],
+            [
+              "prac12-03/13-01",
+              "localStorage.key(i) / firstElementChild → child.tagName == \"SOURCE\"",
+              "스토리지 전체 순회(length+key) / <video><source> 구조의 src 탐색"
+            ]
+          ]
+        },
+        "traps": [
+          "prac10-07 산수 퀴즈: 나누는 수 number2 = Math.floor(Math.random()*20)+1 (0 방지!) + 정답 비교는 Math.floor(eval(q))!",
+          "prac13-05 웹 워커: 메인→워커는 worker.postMessage(score), 워커→메인은 전역 postMessage(grade)!"
+        ]
+      },
+      {
+        "id": "webc-ex-bugs",
+        "unit": "예제 실전 · 오류 찾기 TOP 8",
+        "kind": "trap",
+        "title": "시험 단골 '잘못된 코드 찾기' 버그·함정 TOP 8",
+        "summary": "교재 실습(prac)·연습문제 이론 정답에서 반복 출제되는 오답 패턴 총정리",
+        "table": {
+          "headers": [
+            "오답 코드 (X)",
+            "바른 코드 (O)",
+            "틀린 이유"
+          ],
+          "rows": [
+            [
+              "span { color = blue; } / <img src:a.png>",
+              "color: blue; / <img src=\"a.png\">",
+              "CSS는 콜론(:), HTML 속성은 등호(=)!"
+            ],
+            [
+              "div { color: rgb(55, 325, 128); } / // 주석",
+              "rgb(0~255 범위) / /* 주석 */",
+              "RGB 각 채널 0~255 초과 금지 · CSS는 /* */만 허용"
+            ],
+            [
+              "div { display: inline; width: 200px; }",
+              "display: inline-block; width: 200px;",
+              "inline 박스는 width/height를 완전히 무시함!"
+            ],
+            [
+              "[100, 20, 5].sort() → 5,20,100 (X)",
+              "정렬 결과: [100, 20, 5] (사전순!)",
+              "숫자 크기 정렬은 sort((a,b) => a - b) 필수!"
+            ],
+            [
+              "window.getElementById() / style.backgroundcolor",
+              "document.getElementById() / style.backgroundColor",
+              "DOM 검색은 document 소속 + 카멜 표기법!"
+            ],
+            [
+              "addEventListener(\"onclick\", fn) / e.target.tagName == \"span\"",
+              "addEventListener(\"click\", fn) / == \"SPAN\"",
+              "addEventListener는 'on' 생략 · tagName은 대문자!"
+            ],
+            [
+              "window.go(0) / location.reload(url)",
+              "history.go(0) / location.reload()",
+              "go()는 history 메서드 · reload()는 인자 없음!"
+            ],
+            [
+              "img.src = \"a.png\"; ctx.drawImage(img,0,0);",
+              "img.onload = () => ctx.drawImage(...); img.src = ...;",
+              "비동기 로딩 완료 전 drawImage 호출 시 안 그려짐!"
+            ]
+          ]
+        },
+        "traps": [
+          "캡처링 차단 폭탄(연습문제 9-7): window.addEventListener(\"click\", e => e.stopPropagation(), true)는 페이지 내 모든 클릭 이벤트를 원천 차단!",
+          "prac8-07-1: obj.style.transform = \"rotate(90deg)\" 고정 대입은 1회만 회전하고 2회째부터 무반응!"
+        ]
+      }
+    ]
+  },
+  "python-2026": {
+    "subtitle": "Python프로그래밍 Lecture 1~13 + 실습과제 25편(Turtle·Pillow·Pygame·tkinter GUI) 5분 압축본",
+    "cards": [
+      {
+        "id": "pyc-basics-types",
+        "unit": "Lecture 1 · 기초 문법 & 데이터형 분류",
+        "kind": "table",
+        "title": "가변형 vs 불변형 · 연산자 · print 서식 · 딕셔너리/문자열 함정",
+        "summary": "가변형(Mutable): list·dict·set / 불변형(Immutable): str·tuple (1원소 튜플은 반드시 쉼표 (10,) 필수!)",
+        "table": {
+          "headers": [
+            "구분",
+            "핵심 문법 / 함수",
+            "시험 함정 및 주의"
+          ],
+          "rows": [
+            [
+              "산술·서식",
+              "/ (실수), // (몫), % (나머지), ** (거듭제곱)",
+              "print(\"%d %d\" % (100, 200)) — 서식과 값 개수 불일치 시 오류!"
+            ],
+            [
+              "input()·스코프",
+              "input()은 항상 str 반환 / global a",
+              "함수 내 global 없이 a=10 대입 시 지역변수가 별도 생성됨"
+            ],
+            [
+              "리스트 컴프리헨션",
+              "[x*x for x in range(1,6)] / [[0 for _ in range(4)] for _ in range(3)]",
+              "sort()는 원본 변경(None), sorted()는 새 리스트 반환(원본 유지)"
+            ],
+            [
+              "딕셔너리 & 세트",
+              "d.get(k) vs d[k] · 집합 연산 & | - ^",
+              "없는 키: d[k]는 KeyError, d.get(k)는 None! 중복 키는 마지막 값 적용"
+            ],
+            [
+              "문자열 & 튜플",
+              "find() vs index() · split() / join() · (10,)",
+              "찾는 문자 없을 때 find()는 -1, index()는 ValueError! (10)은 int!"
+            ]
+          ]
+        },
+        "traps": [
+          "input()으로 받은 '100'과 '200'을 더하면 '100200' — 숫자 연산 전 int() 또는 float() 형변환 필수!",
+          "딕셔너리 키 조회: d[없는키] = KeyError, d.get(없는키) = None / 문자열 검색: index() = ValueError, find() = -1!"
+        ]
+      },
+      {
+        "id": "pyc-oop-encap",
+        "unit": "Lecture 2~3 · 클래스·생성자·정보 은닉·참조·클래스 변수",
+        "kind": "table",
+        "title": "OOP 기본 · Private(__) · 참조 공유(is) · 클래스 vs 인스턴스 변수",
+        "summary": "파이썬의 모든 것은 객체! 변수는 객체 자체가 아니라 메모리 주소(참조)를 저장한다.",
+        "table": {
+          "headers": [
+            "개념",
+            "핵심 문법",
+            "핵심 동작 및 주의"
+          ],
+          "rows": [
+            [
+              "생성자 & 인수",
+              "def __init__(self, initValue=0):",
+              "위치 인수 뒤에 키워드 인수는 가능, sub(x=10, 20, 30)은 SyntaxError!"
+            ],
+            [
+              "정보 은닉(Private)",
+              "self.__age = age (Getter/Setter 제공)",
+              "외부 obj.__age 접근 시 AttributeError (맹글링 obj._Student__age만 가능)"
+            ],
+            [
+              "참조 공유 & 함수 전달",
+              "s = t · s is t · myTV is None",
+              "s.channel=9 수정 시 t.channel도 변경! 함수에 객체 전달 시 원본 변경!"
+            ],
+            [
+              "클래스 변수",
+              "class Television: serialNumber = 0",
+              "모든 객체가 단 1개 공유 (Television.serialNumber += 1) · 상수 정의에 활용"
+            ],
+            [
+              "인스턴스 변수",
+              "self.channel = channel",
+              "각 객체마다 독립된 저장 공간 보유"
+            ]
+          ]
+        },
+        "traps": [
+          "키워드 인수 뒤에 위치 인수가 오면 SyntaxError: positional argument follows keyword argument!",
+          "s = t는 복제가 아니라 참조 공유! 완전 복제가 필요하면 copy.deepcopy() 사용!"
+        ]
+      },
+      {
+        "id": "pyc-special-overload",
+        "unit": "Lecture 4 & 10 · 특수 메소드 & 연산자 오버로딩",
+        "kind": "table",
+        "title": "연산자 오버로딩 특수 메소드 표 & 오버라이딩과의 차이",
+        "summary": "연산자(+, -, <, ==) 적용 시 약속된 특수 메소드(__add__, __lt__, __eq__)가 자동 호출된다.",
+        "table": {
+          "headers": [
+            "연산자 / 구분",
+            "특수 메소드",
+            "비고 / Lab 예시"
+          ],
+          "rows": [
+            [
+              "+ / - / * / **",
+              "__add__ / __sub__ / __mul__ / __pow__",
+              "Vector2D(self.x+other.x, self.y+other.y) 반환"
+            ],
+            [
+              "/ (실수) / // (정수) / %",
+              "__truediv__ / __floordiv__ / __mod__",
+              "divmod(x,y)는 __divmod__ · 비트 이동 __lshift__ / __rshift__"
+            ],
+            [
+              "< / <= / == / != / > / >=",
+              "__lt__ / __le__ / __eq__ / __ne__ / __gt__ / __ge__",
+              "Line Lab: del(line) 호출 시 소멸자 __del__ 자동 실행"
+            ],
+            [
+              "오버라이딩 vs 오버로딩",
+              "오버라이딩: 상속 필수 (메소드 재정의)",
+              "연산자 오버로딩: 상속 불필요 (연산자용 특수 메소드 정의)"
+            ]
+          ]
+        },
+        "traps": [
+          "사용자 클래스에 __add__를 정의하지 않고 p1 + p2를 수행하면 TypeError 발생!",
+          "!= 연산자의 실제 Python 3 표준 특수 메소드는 __ne__ (Lecture 4 표의 __neq__ 오타 주의, Lecture 10 표는 __ne__)!"
+        ]
+      },
+      {
+        "id": "pyc-file-io",
+        "unit": "Lecture 5~6 · 파일 모드 6종 & 읽기 3대 메소드",
+        "kind": "table",
+        "title": "파일 모드(r/r+/w/w+/a/a+) & read()·readline()·readlines() 완벽 비교",
+        "summary": "with open(\"dummy.txt\", \"r\", encoding=\"utf-8\") as f: 블록 종료 시 자동으로 close() 수행!",
+        "table": {
+          "headers": [
+            "모드 / 메소드",
+            "핵심 동작",
+            "함정 / 주의사항"
+          ],
+          "rows": [
+            [
+              "r / r+",
+              "기존 유지 · 커서 처음 · 파일 없으면 오류!",
+              "r은 읽기 전용, r+는 seek() 이동 위치부터 덮어쓰기"
+            ],
+            [
+              "w / w+",
+              "기존 내용 모두 삭제 · 커서 처음 · 없으면 생성",
+              "실수로 기존 파일 열면 데이터 즉시 초기화 주의!"
+            ],
+            [
+              "a / a+",
+              "기존 유지 · 커서 끝 · 없으면 생성",
+              "seek()로 커서를 옮겨도 쓰기는 항상 파일 맨 끝!"
+            ],
+            [
+              "f.read() / read(1)",
+              "전체 전문을 1개 str로 반환 / 1문자씩 읽기",
+              "읽기 끝 도달 후 추가 호출 시 빈 문자열 \"\" 반환"
+            ],
+            [
+              "f.readline()",
+              "개행(\\n) 포함 한 줄 str 반환 (끝이면 \"\")",
+              "print(line) 시 이중 줄바꿈 → line.rstrip()으로 \\n 제거!"
+            ],
+            [
+              "f.readlines()",
+              "각 줄(\\n 포함)을 원소로 갖는 list 반환",
+              "read()/readlines() 완료 후 readline() 호출하면 \"\" 반환!"
+            ]
+          ]
+        },
+        "traps": [
+          "a / a+ 모드에서 seek(0)으로 커서를 옮겨도 쓰기(write)는 무조건 파일 맨 끝에 추가된다!",
+          "write()는 문자열(str)만 기록 가능하므로 숫자 저장 시 str(sum) 변환 필수 (sales.txt → summary.txt Lab)!"
+        ]
+      },
+      {
+        "id": "pyc-exceptions",
+        "unit": "Lecture 6 · 예외 처리 (try-except-else-finally)",
+        "kind": "rules",
+        "title": "주요 내장 예외 6종 & try-except-else-finally 실행 흐름",
+        "summary": "예외 발생 시 데이터 손실을 막고 프로그램이 우아하게(gracefully) 종료되도록 처리한다.",
+        "rules": [
+          {
+            "label": "내장 예외 6종",
+            "value": "ZeroDivisionError(0 나눗셈) · IOError(파일 입출력) · ImportError(모듈 없음) · ValueError(부적절한 값: int('23.5')) · KeyboardInterrupt(Ctrl+C) · EOFError(파일 끝 초과 읽기)"
+          },
+          {
+            "label": "except 실행 규칙",
+            "value": "try에서 예외 발생 시 위에서부터 첫 번째로 일치하는 except 블록 1개만 실행 (except ZeroDivisionError as e:)"
+          },
+          {
+            "label": "else vs finally",
+            "value": "else: try에서 예외가 전혀 없을 때만 실행 / finally: 예외 발생 여부와 무관하게 무조건 마지막에 실행 (파일 닫기 등 자원 정리)"
+          }
+        ],
+        "traps": [
+          "else 블록은 예외가 '발생하지 않았을 때만' 실행되고, finally 블록은 예외 발생 여부와 상관없이 '항상' 실행된다!",
+          "정수 입력 검증 패턴: while True 내부에서 int(input()) 성공 시 break, 실패 시 except ValueError로 재입력 유도!"
+        ]
+      },
+      {
+        "id": "pyc-inheritance-mro",
+        "unit": "Lecture 7-1 & 7-2 · 상속·다형성·다중상속 MRO·object 클래스",
+        "kind": "trap",
+        "title": "super() 미호출 오류 · MRO 실행 순서 · __str__ vs __repr__ 4규칙",
+        "summary": "is-a = 상속(Dog is an Animal) / has-a = 구성(MyCar has an Engine, person1.pet = dog1)",
+        "table": {
+          "headers": [
+            "핵심 주제",
+            "규칙 / 결과",
+            "시험 함정 포인트"
+          ],
+          "rows": [
+            [
+              "부모 생성자 호출",
+              "super().__init__(make, model, ...)",
+              "자식 __init__에서 미호출 시 부모 인스턴스 변수 미생성 → AttributeError!"
+            ],
+            [
+              "type() vs isinstance()",
+              "isinstance(Dog(), Animal) → True",
+              "type(Dog())는 Dog 클래스만 반환, isinstance는 상위 상속까지 인정!"
+            ],
+            [
+              "다중상속 & MRO",
+              "class C(A, B) → C.mro() = [C, A, B, object]",
+              "A의 super().__init__()은 MRO 다음 클래스인 B를 호출! (C→A→B→C끝)"
+            ],
+            [
+              "object 기본 메소드",
+              "O: __init__, __str__, __repr__, __eq__",
+              "X(없음): __add__, __sub__, __mul__, __del__ (직접 구현 필요)"
+            ],
+            [
+              "print(obj) vs repr(obj)",
+              "__repr__만 있으면 print(obj)도 __repr__ 사용!",
+              "__str__만 있으면 repr(obj)는 기본 object.__repr__ 사용!"
+            ]
+          ]
+        },
+        "traps": [
+          "부모 클래스의 private 변수(self.__money)는 자식이 super().__init__()을 호출해도 직접 접근 불가(AttributeError)!",
+          "추상 메소드 강제 패턴: 부모 메소드에 raise NotImplementedError() 작성 → 자식에서 반드시 오버라이딩!"
+        ]
+      },
+      {
+        "id": "pyc-builtins-lambda",
+        "unit": "Lecture 8(추가포함) & 9 · 내장함수·정렬 key·람다·map/filter/reduce",
+        "kind": "table",
+        "title": "내장함수 핵심 · sort() vs sorted() · lambda와 map/filter/reduce",
+        "summary": "lambda x, y: x + y — 이름이 없고 단일 표현식 몸체만 있는 1회용 익명 함수",
+        "table": {
+          "headers": [
+            "함수 / 문법",
+            "동작 및 예시",
+            "핵심 포인트"
+          ],
+          "rows": [
+            [
+              "all() vs any()",
+              "all([1,3,0])→False / any([0,1])→True",
+              "0과 False는 거짓 취급! all=전부 참, any=하나라도 참"
+            ],
+            [
+              "sum(seq, start)",
+              "sum([1, 2, 3], 20) → 26",
+              "두 번째 인수는 초기 누적 시작값!"
+            ],
+            [
+              "enumerate / zip",
+              "enumerate(s, start=1) · zip(a, b)",
+              "enumerate는 (인덱스, 값), zip은 같은 위치 원소 쌍 튜플 생성"
+            ],
+            [
+              "sorted(..., key=, reverse=)",
+              "sorted(students, key=lambda s: s.number, reverse=True)",
+              "key=str.lower 또는 key=keyAge (괄호 없이 함수 객체만 전달!)"
+            ],
+            [
+              "map / filter / reduce",
+              "list(map(f, seq)) · list(filter(cond, seq))",
+              "reduce는 내장함수가 아니라 import functools → functools.reduce()!"
+            ]
+          ]
+        },
+        "traps": [
+          "sorted(data, key=...)만 호출하고 변수에 재대입하지 않으면 원본 data는 절대 바뀌지 않는다!",
+          "map()·filter()·zip()·enumerate()는 이터레이터 객체를 반환하므로 리스트 출력을 위해 list(...) 감싸기 필수!"
+        ]
+      },
+      {
+        "id": "pyc-iter-mod",
+        "unit": "Lecture 10 & 10-2(보완) · 이터레이터·제너레이터·모듈·표준 라이브러리",
+        "kind": "rules",
+        "title": "__iter__/__next__/yield · __name__ == '__main__' · sys.argv & random",
+        "summary": "이터레이터 = __iter__(return self) + __next__(종료 시 raise StopIteration) / 제너레이터 = yield 키워드",
+        "rules": [
+          {
+            "label": "__name__ 분기 원리",
+            "value": "직접 실행(python fibo.py 50) → __name__ == \"__main__\" (if 블록 실행 O) / import fibo → __name__ == \"fibo\" (if 블록 실행 X)"
+          },
+          {
+            "label": "sys.argv 명령행 인수",
+            "value": "python fibo.py 50 실행 시 sys.argv[0]=\"fibo.py\", sys.argv[1]=\"50\" (문자열 → int(sys.argv[1]) 변환!)"
+          },
+          {
+            "label": "copy 얕은 vs 깊은 복사",
+            "value": "얕은 복사(참조만 복사) vs copy.deepcopy(colors)(객체 자체 복제 → clone[0] 수정해도 원본 유지)"
+          },
+          {
+            "label": "random 핵심 5종",
+            "value": "randint(1,6)(1~6 양끝 포함!) · random()(0<=x<1) · choice(list) · shuffle(list)(원본 제자리 섞기) · randrange(0,101,3)(101 미만)"
+          }
+        ],
+        "traps": [
+          "random.randint(1, 6)은 6을 '포함'하지만, random.randrange(0, 101, 3)은 101을 '미포함'한다!",
+          "time.time()은 현재 시각(초)을 반환하며 end - start로 실행 시간을 측정한다."
+        ]
+      },
+      {
+        "id": "pyc-matplotlib-numpy",
+        "unit": "Lecture 11~12 · Matplotlib 시각화 & NumPy 기초·브로드캐스팅",
+        "kind": "table",
+        "title": "plt 그래프 4종 · Python list vs NumPy ndarray vs 딥러닝 Tensor",
+        "summary": "ndarray는 동일 자료형 실제 데이터를 연속 메모리에 저장 → 브로드캐스팅·고속 벡터 연산 지원",
+        "table": {
+          "headers": [
+            "구분",
+            "핵심 코드 / 비교",
+            "주의 / 포인트"
+          ],
+          "rows": [
+            [
+              "Matplotlib 기본",
+              "plt.plot(X, Y, label='Seoul') · plt.legend(loc='upper left')",
+              "xlabel/ylabel/title 후 plt.show() / 포맷 'sm' = 사각형 마커(s) + 자홍색(m)"
+            ],
+            [
+              "막대·히스토그램·3D",
+              "plt.bar(X, Y) · plt.hist(data, bins=20) · plt.axes(projection='3d')",
+              "3D 곡선: axis.plot3D(X, Y, Z) / 크기 설정: plt.figure(figsize=(10, 6))"
+            ],
+            [
+              "list vs ndarray 연산",
+              "list: [1,2]+[3,4]=[1,2,3,4], *2=반복",
+              "ndarray: 원소별 덧셈 [4, 6], 원소별 곱셈 [2, 4]!"
+            ],
+            [
+              "ndarray vs Tensor",
+              "공통: 다차원·원소별/행렬·브로드캐스팅·CPU",
+              "Tensor만 자체 지원: GPU 가속 · 자동 미분 · 연산 추적 · 역전파!"
+            ],
+            [
+              "arange vs linspace",
+              "np.arange(1, 10, 2) → [1,3,5,7,9]",
+              "np.linspace(0, 10, 100) → 0~10(끝점 포함!) 균등 100개 생성"
+            ]
+          ]
+        },
+        "traps": [
+          "Python 리스트는 연속 메모리에 '객체 참조(포인터)'를 저장하고 실제 데이터는 흩어져 있지만, NumPy ndarray는 실제 데이터를 연속 메모리에 저장한다!",
+          "브로드캐스팅은 데이터를 실제로 복제하지 않고 작은 배열/스칼라를 큰 shape에 맞춰 연산한다 (예: (2,3) + (3,) → (2,3))!"
+        ]
+      },
+      {
+        "id": "pyc-numpy-stats-linalg",
+        "unit": "Lecture 13 · NumPy 난수·통계·인덱싱·선형대수",
+        "kind": "table",
+        "title": "rand vs randn vs normal · axis=0 · 불리언 인덱싱 · 전치/역행렬/연립방정식",
+        "summary": "np.random.seed(100)으로 실험 재현성 확보! MSE = (1/n) * np.sum(np.square(ypred - y))",
+        "table": {
+          "headers": [
+            "영역",
+            "핵심 API / 공식",
+            "동작 및 시험 함정"
+          ],
+          "rows": [
+            [
+              "균일 난수 rand()",
+              "np.random.rand(5, 3)",
+              "[0, 1) 균일분포 · 평균 0.5 · 표준편차 약 0.2887 (음수·1초과 불가)"
+            ],
+            [
+              "정규 난수 randn()",
+              "m + sigma * np.random.randn(5)",
+              "표준정규 N(0, 1) (음수·1초과 가능) → m + sigma*randn으로 변환"
+            ],
+            [
+              "일반 정규 normal()",
+              "np.random.normal(loc=0.0, scale=1.0, size=None)",
+              "normal(10, 2, 5) = 평균 10, 표준편차 2인 난수 5개"
+            ],
+            [
+              "통계 & axis=0",
+              "scores.mean(axis=0) · sum/min/max/std/var",
+              "axis=0은 행 방향(위→아래) 집계 = 각 열(과목별) 평균 반환!"
+            ],
+            [
+              "2D 슬라이싱 & 논리",
+              "a[0:2, 1:3] · a[a > 5]",
+              "2차원 배열 a[a > 5]의 결과는 1차원 배열 array([6, 7, 8, 9])!"
+            ],
+            [
+              "선형대수 (LAPACK)",
+              "x.T / x.transpose() · np.linalg.inv(x) · np.linalg.solve(a, b)",
+              "행렬 곱은 np.dot(x, y) (*는 원소별 곱셈 주의!)"
+            ]
+          ]
+        },
+        "traps": [
+          "np.random.rand(5)는 균일분포 [0,1), np.random.randn(5)는 표준정규분포 N(0,1) — 끝 글자 'n'(normal) 유무 절대 혼동 금지!",
+          "행렬의 곱셈은 A * B(원소별 곱)가 아니라 np.dot(A, B)! 연립방정식 Ax=b 해는 np.linalg.solve(a, b)!"
+        ]
+      },
+      {
+        "id": "pyc-lab-algo-turtle",
+        "unit": "실습 1~10장 · 알고리즘·datetime·시저 암호·Turtle",
+        "kind": "table",
+        "title": "실습 필수 관용구: for~else · isdigit/isalnum · timedelta · ord/chr · Turtle",
+        "summary": "for~else는 break 없이 정상 종료될 때만 else 실행! 시저 암호화는 ord(ch)+100 → chr(num)!",
+        "table": {
+          "headers": [
+            "실습 영역",
+            "핵심 API / 공식",
+            "포인트 및 주의사항"
+          ],
+          "rows": [
+            [
+              "동전교환·최대공약수",
+              "c500 = money // 500; money %= 500 · math.gcd(g, b)",
+              "큰 단위부터 몫(//)과 나머지(%) 순차 갱신 · 가우스 합 (1+n)*(n/2)"
+            ],
+            [
+              "문자열 검사·출력",
+              "s.isdigit() · s.isalnum() · print(x, end=\"\")",
+              "비밀번호 검증: len(pwd) >= 8 and pwd.isalnum() / end=\"\"로 줄바꿈 생략"
+            ],
+            [
+              "for ~ else & datetime",
+              "datetime.now() + timedelta(days=100)",
+              "for~else는 break로 빠져나오면 else 미실행! from datetime import datetime, timedelta"
+            ],
+            [
+              "파일 복사 & 시저 암호",
+              "readlines()+writelines() · ord(ch)±100 → chr(num)",
+              "윈도우 경로는 raw string open(r\"C:\\...\", \"r\", encoding=\"UTF-8\") 사용!"
+            ],
+            [
+              "Turtle 그래픽",
+              "penup/pendown · goto(x,y) · xcor/ycor · stamp · write",
+              "turtle.setup(w,h) / screensize(w,h) / turtle.write(text, font=('맑은고딕',20,'bold'))"
+            ]
+          ]
+        },
+        "traps": [
+          "for ~ else에서 중간에 break가 실행되면 else 블록은 절대 실행되지 않는다 (20회 숫자 맞히기 실패 판별 패턴)!",
+          "ord('A')는 문자를 유니코드 정수로, chr(65)는 정수를 문자로 변환 — 두 함수 방향 혼동 주의!"
+        ]
+      },
+      {
+        "id": "pyc-pil-pygame",
+        "unit": "실습 11장 · Pillow(PIL) 이미지 처리 & Pygame 게임 루프",
+        "kind": "table",
+        "title": "Pillow 변환·필터 9종 & Pygame 화면·blit·이벤트 루프 총정리",
+        "summary": "from PIL import Image, ImageFilter, ImageEnhance, ImageOps / Pygame 화면 갱신은 pygame.display.update() 필수!",
+        "table": {
+          "headers": [
+            "라이브러리 / 기능",
+            "핵심 코드",
+            "필수 암기 · 함정 포인트"
+          ],
+          "rows": [
+            [
+              "PIL 열기·반전·회전·자르기",
+              "Image.open / transpose(FLIP_LEFT_RIGHT|TOP_BOTTOM) / rotate(45, expand=True) / crop((x1,y1,x2,y2))",
+              "crop() 인자는 4원소 튜플((...))! rotate()에 expand=True 없으면 모서리 잘림!"
+            ],
+            [
+              "PIL 밝기·흑백",
+              "ImageEnhance.Brightness(img).enhance(3.0 | 0.4) / ImageOps.grayscale(img)",
+              "enhance(>1.0)=밝게, (<1.0)=어둡게, (1.0)=원본 그대로"
+            ],
+            [
+              "PIL 필터 3종",
+              "img.filter(ImageFilter.EMBOSS | CONTOUR | FIND_EDGES)",
+              "EMBOSS(엠보싱) · CONTOUR(연필 스케치/윤곽) · FIND_EDGES(경계선 추출)"
+            ],
+            [
+              "Pygame 초기화·그리기",
+              "pygame.init() · display.set_mode((500,700)) · image.load / transform.scale / fill / blit",
+              "monitor.blit(turtle, (tx, ty)) 후 반드시 pygame.display.update() 호출!"
+            ],
+            [
+              "Pygame 이벤트 루프",
+              "for e in pygame.event.get(): pygame.QUIT / pygame.KEYDOWN",
+              "종료: pygame.quit(); sys.exit() / 키: K_LEFT·K_RIGHT·K_UP·K_DOWN·K_SPACE"
+            ]
+          ]
+        },
+        "traps": [
+          "PIL의 transpose/rotate/crop/filter는 원본을 직접 수정하지 않고 새 Image 객체를 반환하므로 반드시 img = ... 로 재대입!",
+          "Pygame에서 fill()·blit()만 하고 pygame.display.update()를 빼먹으면 화면이 갱신되지 않는다!"
+        ]
+      },
+      {
+        "id": "pyc-tkinter-gui",
+        "unit": "실습 12장 · tkinter GUI 위젯·배치·메뉴·대화상자",
+        "kind": "table",
+        "title": "tkinter Tk/Label/Button/Check·Radio/Entry · pack vs grid · Menu & 대화상자",
+        "summary": "root = Tk() → 위젯 생성·배치(pack 또는 grid) → root.mainloop() (같은 창에 pack과 grid 혼용 금지!)",
+        "table": {
+          "headers": [
+            "구분",
+            "핵심 API 및 옵션",
+            "동작 및 시험 함정"
+          ],
+          "rows": [
+            [
+              "윈도우 기본",
+              "root.title() · geometry(\"500x200\") · resizable(width=False, height=False) · mainloop()",
+              "geometry는 곱셈 기호 아닌 소문자 'x' 문자열!"
+            ],
+            [
+              "Label & Button",
+              "Label(root, text, font, fg, bg, width, height, anchor=CENTER) · Button(..., command=myFunc)",
+              "command=myFunc()처럼 괄호 금지(생성 즉시 실행됨)! 동적 변경은 label.configure(text=...)"
+            ],
+            [
+              "Check / Radio / Entry",
+              "IntVar() + variable=chk / value=1 · Entry: get() / delete(0, END) / insert(0, s)",
+              "Checkbutton: chk.get() 0(OFF)/1(ON) · Entry 끝 1글자 삭제: delete(len(s)-1, END)"
+            ],
+            [
+              "배치 관리자",
+              "pack(side=LEFT|RIGHT|TOP|BOTTOM, fill=X, padx=10, pady=10) vs grid(row, column, columnspan)",
+              "같은 컨테이너 안에서 pack()과 grid()를 섞어 쓰면 오류 발생!"
+            ],
+            [
+              "메뉴 & 대화상자",
+              "root.config(menu=mainMenu) · add_cascade / add_command / add_separator",
+              "messagebox.showinfo · simpledialog.askinteger(minvalue, maxvalue) · filedialog.askopenfilename(filetypes=...)"
+            ]
+          ]
+        },
+        "traps": [
+          "Button(..., command=myFunc())처럼 괄호를 붙이면 버튼 클릭 시가 아니라 위젯 생성 시점에 함수가 즉시 실행된다!",
+          "메뉴 종료 핸들러는 root.quit()와 root.destroy()를 함께 호출하며, 메뉴바 연결은 root.config(menu=mainMenu)!"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1188 @@
+{
+  "subjectId": "web-prog-2026",
+  "title": "웹프로그래밍 손 코딩 실전 연습",
+  "subtitle": "명품 HTML5+CSS3+Javascript 핵심 예제 빈칸 채우기 및 한 줄 직접 작성",
+  "categories": [
+    "전체",
+    "HTML",
+    "CSS",
+    "JS·DOM·이벤트",
+    "Canvas"
+  ],
+  "items": [
+    {
+      "id": "hc-html-01",
+      "category": "HTML",
+      "mode": "blanks",
+      "ref": "prac2-01.html",
+      "title": "문자 엔터티와 입력 포맷 유지 태그",
+      "prompt": "기온 '15°'와 저작권 기호 '©'를 문자 엔터티로 출력하고, 시의 줄바꿈·공백을 그대로 유지하는 태그를 채우세요.",
+      "template": "<p>아침 온도는 15&{{0}};이었다.</p>\n<{{1}}>\n  산길을 간다. 말없이\n  호올로 산길을 간다\n</{{1}}>\n<p>&{{2}}; Copyright(c) 황기태</p>",
+      "blanks": [
+        {
+          "answer": "deg",
+          "accept": [
+            "deg",
+            "#176"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "pre",
+          "accept": [
+            "pre"
+          ],
+          "width": 5,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "copy",
+          "accept": [
+            "copy",
+            "#169"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "<p>아침 온도는 15&deg;이었다.</p>\n<pre>\n  산길을 간다. 말없이\n  호올로 산길을 간다\n</pre>\n<p>&copy; Copyright(c) 황기태</p>",
+      "explain": "도(°) 기호는 `&deg;`, 저작권 기호(©)는 `&copy;`를 사용합니다. `<pre>` 태그는 개발자가 입력한 공백과 줄바꿈을 압축하지 않고 그대로 출력합니다."
+    },
+    {
+      "id": "hc-html-02",
+      "category": "HTML",
+      "mode": "blanks",
+      "ref": "2장 표",
+      "title": "HTML5 표 제목(caption)과 tfoot 영역",
+      "prompt": "표의 제목을 `<table>` 바로 아래 첫 번째 자식으로 넣고, 표 하단 합계 영역 태그를 완성하세요.",
+      "template": "<table border=\"1\">\n  <{{0}}>1학기 성적</{{0}}>\n  <thead><tr><th>이름</th><th>점수</th></tr></thead>\n  <{{1}}><tr><th>합계</th><th>175</th></tr></{{1}}>\n  <tbody><tr><td>황기태</td><td>80</td></tr></tbody>\n</table>",
+      "blanks": [
+        {
+          "answer": "caption",
+          "accept": [
+            "caption"
+          ],
+          "width": 9,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "tfoot",
+          "accept": [
+            "tfoot"
+          ],
+          "width": 7,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "<table border=\"1\">\n  <caption>1학기 성적</caption>\n  <thead><tr><th>이름</th><th>점수</th></tr></thead>\n  <tfoot><tr><th>합계</th><th>175</th></tr></tfoot>\n  <tbody><tr><td>황기태</td><td>80</td></tr></tbody>\n</table>",
+      "explain": "`<caption>`은 반드시 `<table>`의 첫 번째 자식으로 작성하며, `<tfoot>`은 `<tbody>`보다 앞에 써도 브라우저가 자동으로 표 맨 아래에 출력합니다."
+    },
+    {
+      "id": "hc-html-03",
+      "category": "HTML",
+      "mode": "blanks",
+      "ref": "prac2-05.html · 2장 링크",
+      "title": "내부 앵커 이동, 새 탭 열기, 파일 다운로드",
+      "prompt": "같은 페이지 내 `id=\"love\"` 위치로 이동하고, 외부 링크는 새 탭으로 열며, PDF는 다운로드되도록 빈칸을 채우세요.",
+      "template": "<a href=\"{{0}}\">사랑 시로 이동</a>\n<a href=\"https://www.w3.org\" target=\"{{1}}\">W3C</a>\n<a href=\"lecture.pdf\" {{2}}>강의자료 받기</a>",
+      "blanks": [
+        {
+          "answer": "#love",
+          "accept": [
+            "#love"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "_blank",
+          "accept": [
+            "_blank"
+          ],
+          "width": 8,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "download",
+          "accept": [
+            "download"
+          ],
+          "width": 10,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "<a href=\"#love\">사랑 시로 이동</a>\n<a href=\"https://www.w3.org\" target=\"_blank\">W3C</a>\n<a href=\"lecture.pdf\" download>강의자료 받기</a>",
+      "explain": "문서 내부 앵커는 `#아이디`, 새 창/탭 열기는 `target=\"_blank\"`, 링크 클릭 시 파일 저장은 `download` 속성을 지정합니다."
+    },
+    {
+      "id": "hc-html-04",
+      "category": "HTML",
+      "mode": "blanks",
+      "ref": "2장 프레임·미디어",
+      "title": "인라인 프레임과 다중 <source> 비디오",
+      "prompt": "이름이 `right`인 인라인 프레임을 만들고, 제어 버튼이 있는 MP4 비디오 소스를 연결하세요.",
+      "template": "<{{0}} src=\"intro.html\" name=\"right\" width=\"400\" height=\"300\"></{{0}}>\n<video width=\"320\" height=\"240\" {{1}}>\n  <{{2}} src=\"bear.mp4\" type=\"video/mp4\">\n</video>",
+      "blanks": [
+        {
+          "answer": "iframe",
+          "accept": [
+            "iframe"
+          ],
+          "width": 8,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "controls",
+          "accept": [
+            "controls"
+          ],
+          "width": 10,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "source",
+          "accept": [
+            "source"
+          ],
+          "width": 8,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "<iframe src=\"intro.html\" name=\"right\" width=\"400\" height=\"300\"></iframe>\n<video width=\"320\" height=\"240\" controls>\n  <source src=\"bear.mp4\" type=\"video/mp4\">\n</video>",
+      "explain": "HTML5에서는 `<iframe>`만 표준 프레임으로 지원하며, `<video>` 내부에 `<source>`를 두고 `controls` 속성으로 재생 제어 버튼을 표시합니다."
+    },
+    {
+      "id": "hc-html-05",
+      "category": "HTML",
+      "mode": "blanks",
+      "ref": "3장 시맨틱 태그",
+      "title": "접기/펼치기(details)와 캡션 블록(figure)",
+      "prompt": "클릭으로 펼치는 Q&A 제목 태그와, 사진·도표에 설명을 붙이는 시맨틱 캡션 태그를 채우세요.",
+      "template": "<details>\n  <{{0}}>Question 1</{{0}}>\n  <p>웹 개발자가 알아야 하는 언어 3가지는?</p>\n</details>\n<figure>\n  <img src=\"chart.png\">\n  <{{1}}>그림 1-1 웹 구조</{{1}}>\n</figure>",
+      "blanks": [
+        {
+          "answer": "summary",
+          "accept": [
+            "summary"
+          ],
+          "width": 9,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "figcaption",
+          "accept": [
+            "figcaption"
+          ],
+          "width": 12,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "<details>\n  <summary>Question 1</summary>\n  <p>웹 개발자가 알아야 하는 언어 3가지는?</p>\n</details>\n<figure>\n  <img src=\"chart.png\">\n  <figcaption>그림 1-1 웹 구조</figcaption>\n</figure>",
+      "explain": "`<details>`의 클릭 제목은 `<summary>`, `<figure>`의 설명 제목은 `<figcaption>`, `<fieldset>`의 그룹 제목은 `<legend>`입니다. 3쌍을 구분해 암기하세요."
+    },
+    {
+      "id": "hc-html-06",
+      "category": "HTML",
+      "mode": "blanks",
+      "ref": "prac3-03.html · 3장 폼",
+      "title": "폼 그룹박스(fieldset)와 label 연결",
+      "prompt": "로그인 입력 요소를 테두리 그룹으로 묶어 제목 'Login'을 표시하고, 캡션 클릭 시 `id=\"pass\"` 입력창에 포커스되도록 완성하세요.",
+      "template": "<{{0}}>\n  <{{1}}>Login</{{1}}>\n  <label {{2}}=\"pass\">비밀번호</label>\n  <input type=\"password\" id=\"pass\">\n</{{0}}>",
+      "blanks": [
+        {
+          "answer": "fieldset",
+          "accept": [
+            "fieldset"
+          ],
+          "width": 10,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "legend",
+          "accept": [
+            "legend"
+          ],
+          "width": 8,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "for",
+          "accept": [
+            "for"
+          ],
+          "width": 5,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "<fieldset>\n  <legend>Login</legend>\n  <label for=\"pass\">비밀번호</label>\n  <input type=\"password\" id=\"pass\">\n</fieldset>",
+      "explain": "`<fieldset>`과 `<legend>`는 폼 요소를 테두리 그룹박스로 묶고, `<label for=\"아이디\">`는 같은 `id`의 `<input>`과 연결됩니다."
+    },
+    {
+      "id": "hc-html-07",
+      "category": "HTML",
+      "mode": "blanks",
+      "ref": "prac3-05.html",
+      "title": "리스트박스 기본 선택과 슬라이더 datalist 연동",
+      "prompt": "3줄 리스트박스에서 '실선'이 기본 선택되게 하고, 슬라이드바를 `id=\"transparency\"` 데이터목록과 연결하세요.",
+      "template": "<select size=\"3\">\n  <option>선없음</option>\n  <option {{0}}>실선</option>\n  <option>점선</option>\n</select>\n<input type=\"{{1}}\" {{2}}=\"transparency\" min=\"0\" max=\"100\">\n<datalist id=\"transparency\">\n  <option value=\"0\" label=\"투명\">\n  <option value=\"100\" label=\"불투명\">\n</datalist>",
+      "blanks": [
+        {
+          "answer": "selected",
+          "accept": [
+            "selected"
+          ],
+          "width": 10,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "range",
+          "accept": [
+            "range"
+          ],
+          "width": 7,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "list",
+          "accept": [
+            "list"
+          ],
+          "width": 6,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "<select size=\"3\">\n  <option>선없음</option>\n  <option selected>실선</option>\n  <option>점선</option>\n</select>\n<input type=\"range\" list=\"transparency\" min=\"0\" max=\"100\">\n<datalist id=\"transparency\">\n  <option value=\"0\" label=\"투명\">\n  <option value=\"100\" label=\"불투명\">\n</datalist>",
+      "explain": "`<option>`의 초기 선택 속성은 `checked`가 아니라 `selected`입니다. `<input>`의 `list` 속성값과 `<datalist>`의 `id`를 일치시키면 눈금/추천 목록이 연결됩니다."
+    },
+    {
+      "id": "hc-html-08",
+      "category": "HTML",
+      "mode": "oneline",
+      "ref": "연습문제03",
+      "title": "한 줄 작성: 숫자 스핀 버튼 입력 요소",
+      "prompt": "최솟값 `-5.0`, 최댓값 `5.0`, 증감 간격 `0.5`인 HTML5 숫자 스핀 `<input>` 태그를 한 줄로 작성하세요.",
+      "context": "<!-- 속성 순서: type, min, max, step -->",
+      "accept": [
+        "<input type=\"number\" min=\"-5.0\" max=\"5.0\" step=\"0.5\">",
+        "<input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\">",
+        "<input type=\"number\" min=\"-5.0\" max=\"5.0\" step=\"0.5\"/>",
+        "<input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\"/>"
+      ],
+      "caseInsensitive": true,
+      "solution": "<input type=\"number\" min=\"-5.0\" max=\"5.0\" step=\"0.5\">",
+      "explain": "숫자 스핀 버튼은 `type=\"number\"`이며 범위는 `min`/`max`, 증감 단위는 `step` 속성으로 지정합니다."
+    },
+    {
+      "id": "hc-html-09",
+      "category": "HTML",
+      "mode": "oneline",
+      "ref": "2장 이미지 링크",
+      "title": "한 줄 작성: 이미지 하이퍼링크 만들기",
+      "prompt": "`logo.png` 이미지를 클릭하면 `https://www.w3.org`로 이동하는 HTML 코드를 한 줄로 작성하세요.",
+      "context": "<!-- 주의: <img>에 직접 href를 쓰면 오류! -->",
+      "accept": [
+        "<a href=\"https://www.w3.org\"><img src=\"logo.png\"></a>",
+        "<a href=\"https://www.w3.org\"><img src=\"logo.png\"/></a>",
+        "<a href=\"http://www.w3.org\"><img src=\"logo.png\"></a>"
+      ],
+      "caseInsensitive": true,
+      "solution": "<a href=\"https://www.w3.org\"><img src=\"logo.png\"></a>",
+      "explain": "`<img>` 태그에는 `href` 속성이 없으므로 반드시 `<a href=\"...\">` 태그로 `<img src=\"...\">`를 감싸야 이미지 하이퍼링크가 됩니다."
+    },
+    {
+      "id": "hc-html-10",
+      "category": "HTML",
+      "mode": "oneline",
+      "ref": "prac2-07.html",
+      "title": "한 줄 작성: 반복 재생 오디오 태그",
+      "prompt": "`media/Aegukga.mp3` 파일을 제어 버튼(`controls`)과 반복 재생(`loop`)이 켜진 상태로 삽입하는 `<audio>` 코드를 한 줄로 작성하세요.",
+      "context": "<!-- 종료 태그 </audio> 포함 -->",
+      "accept": [
+        "<audio src=\"media/Aegukga.mp3\" loop controls></audio>",
+        "<audio src=\"media/Aegukga.mp3\" controls loop></audio>"
+      ],
+      "caseInsensitive": false,
+      "solution": "<audio src=\"media/Aegukga.mp3\" loop controls></audio>",
+      "explain": "`<audio>`는 종료 태그 `</audio>`가 필요하며, `controls`로 제어기를 표시하고 `loop`로 반복 재생을 설정합니다."
+    },
+    {
+      "id": "hc-css-01",
+      "category": "CSS",
+      "mode": "blanks",
+      "ref": "4장 외부 스타일시트",
+      "title": "외부 CSS 파일 연결 2가지 방법",
+      "prompt": "`mystyle.css` 파일을 `<link>` 태그와 `@import` 규칙 두 가지 방식으로 불러오도록 빈칸을 채우세요.",
+      "template": "<link {{0}}=\"stylesheet\" type=\"text/css\" {{1}}=\"mystyle.css\">\n<style>\n  {{2}} url(mystyle.css);\n</style>",
+      "blanks": [
+        {
+          "answer": "rel",
+          "accept": [
+            "rel"
+          ],
+          "width": 5,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "href",
+          "accept": [
+            "href"
+          ],
+          "width": 6,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "@import",
+          "accept": [
+            "@import"
+          ],
+          "width": 9,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "<link rel=\"stylesheet\" type=\"text/css\" href=\"mystyle.css\">\n<style>\n  @import url(mystyle.css);\n</style>",
+      "explain": "`<link>`는 `rel=\"stylesheet\"`와 `href` 속성을 사용하며, `<style>` 내부에서는 `@import url(파일명);` 문법으로 외부 `.css`를 불러옵니다."
+    },
+    {
+      "id": "hc-css-02",
+      "category": "CSS",
+      "mode": "blanks",
+      "ref": "prac4-05.html · 4장 셀렉터",
+      "title": "직계 자식 셀렉터(>)와 링크 밑줄 제거",
+      "prompt": "`<div>`의 직계 자식 `<strong>`만 파란색으로 지정하고, `<a>` 링크의 기본 밑줄을 없애도록 빈칸을 채우세요.",
+      "template": "div {{0}} strong { color: blue; }\na { {{1}}: {{2}}; }",
+      "blanks": [
+        {
+          "answer": ">",
+          "accept": [
+            ">"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "text-decoration",
+          "accept": [
+            "text-decoration"
+          ],
+          "width": 16,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "none",
+          "accept": [
+            "none"
+          ],
+          "width": 6,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "div > strong { color: blue; }\na { text-decoration: none; }",
+      "explain": "`>`는 직계 자식 셀렉터(공백은 모든 자손), 하이퍼링크 밑줄 제거는 `text-decoration: none;`입니다."
+    },
+    {
+      "id": "hc-css-03",
+      "category": "CSS",
+      "mode": "blanks",
+      "ref": "prac4-07.html · prac4-09.html",
+      "title": "가상 클래스 :hover와 텍스트·박스 그림자",
+      "prompt": "마우스를 올렸을 때 카드 이미지가 바뀌고, `h2` 글자 그림자와 `img` 박스 그림자가 적용되도록 채우세요.",
+      "template": "div#img:{{0}} { background-image: url(\"spade-7.png\"); }\nh2 { {{1}}: 2px 2px 3px blue; }\nimg:hover { {{2}}: 0px 0px 5px blue; }",
+      "blanks": [
+        {
+          "answer": "hover",
+          "accept": [
+            "hover"
+          ],
+          "width": 7,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "text-shadow",
+          "accept": [
+            "text-shadow"
+          ],
+          "width": 13,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "box-shadow",
+          "accept": [
+            "box-shadow"
+          ],
+          "width": 12,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "div#img:hover { background-image: url(\"spade-7.png\"); }\nh2 { text-shadow: 2px 2px 3px blue; }\nimg:hover { box-shadow: 0px 0px 5px blue; }",
+      "explain": "마우스 오버 가상 클래스는 `:hover`, 글자 그림자는 `text-shadow`, 요소 테두리 그림자는 `box-shadow`입니다."
+    },
+    {
+      "id": "hc-css-04",
+      "category": "CSS",
+      "mode": "blanks",
+      "ref": "prac5-01-1.html",
+      "title": "inline-block 배치와 단축 테두리",
+      "prompt": "`<div>` 3개를 한 줄에 나란히 배치하면서 `width: 200px`가 무시되지 않도록 `display`와 단축 테두리를 완성하세요.",
+      "template": "div {\n  {{0}}: 2px solid yellowgreen;\n  width: 200px;\n  display: {{1}};\n}",
+      "blanks": [
+        {
+          "answer": "border",
+          "accept": [
+            "border"
+          ],
+          "width": 8,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "inline-block",
+          "accept": [
+            "inline-block"
+          ],
+          "width": 14,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "div {\n  border: 2px solid yellowgreen;\n  width: 200px;\n  display: inline-block;\n}",
+      "explain": "`display: inline`은 `width`/`height`를 무시하므로, 한 줄 배치와 폭 지정을 동시에 하려면 `display: inline-block`을 써야 합니다."
+    },
+    {
+      "id": "hc-css-05",
+      "category": "CSS",
+      "mode": "blanks",
+      "ref": "5장 배치 핵심",
+      "title": "공간 유지 숨김(visibility)과 뷰포트 고정(fixed)",
+      "prompt": "보이지 않지만 원래 공간은 유지하는 속성과, 스크롤해도 브라우저 화면 우측 하단에 고정되는 position 값을 채우세요.",
+      "template": ".ghost { {{0}}: hidden; }\n.floating-btn {\n  position: {{1}};\n  right: 16px;\n  bottom: 16px;\n}",
+      "blanks": [
+        {
+          "answer": "visibility",
+          "accept": [
+            "visibility"
+          ],
+          "width": 12,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "fixed",
+          "accept": [
+            "fixed"
+          ],
+          "width": 7,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": ".ghost { visibility: hidden; }\n.floating-btn {\n  position: fixed;\n  right: 16px;\n  bottom: 16px;\n}",
+      "explain": "`visibility: hidden`은 공간이 남고, `display: none`은 공간까지 사라집니다. 뷰포트(화면) 기준 고정 배치는 `position: fixed`입니다."
+    },
+    {
+      "id": "hc-css-06",
+      "category": "CSS",
+      "mode": "blanks",
+      "ref": "예제 5-10 표 꾸미기",
+      "title": "표 이중 테두리 합치기와 짝수 행 줄무늬",
+      "prompt": "표와 셀 사이의 이중 테두리를 하나로 합치고, `tbody`의 짝수 번째 행만 `aliceblue` 배경색을 지정하세요.",
+      "template": "table { {{0}}: collapse; }\ntbody tr:{{1}}(even) { background: aliceblue; }",
+      "blanks": [
+        {
+          "answer": "border-collapse",
+          "accept": [
+            "border-collapse"
+          ],
+          "width": 17,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "nth-child",
+          "accept": [
+            "nth-child"
+          ],
+          "width": 11,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "table { border-collapse: collapse; }\ntbody tr:nth-child(even) { background: aliceblue; }",
+      "explain": "표의 이중 선을 한 줄로 합치는 프로퍼티는 `border-collapse: collapse`, 짝수 행 선택 가상 클래스는 `:nth-child(even)`입니다."
+    },
+    {
+      "id": "hc-css-07",
+      "category": "CSS",
+      "mode": "blanks",
+      "ref": "prac5-07.html · 5장 동적 효과",
+      "title": "@keyframes 무한 애니메이션과 transition 전환",
+      "prompt": "`bomb` 키프레임 애니메이션을 3초 동안 무한 반복하고, `#tran`의 너비 변화를 2초에 걸쳐 전환되도록 채우세요.",
+      "template": "{{0}} bomb {\n  from { font-size: 500%; }\n  to   { font-size: 100%; }\n}\nh3 { animation-name: bomb; animation-duration: 3s; animation-iteration-count: {{1}}; }\n#tran { {{2}}: width 2s; }",
+      "blanks": [
+        {
+          "answer": "@keyframes",
+          "accept": [
+            "@keyframes"
+          ],
+          "width": 12,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "infinite",
+          "accept": [
+            "infinite"
+          ],
+          "width": 10,
+          "caseInsensitive": true
+        },
+        {
+          "answer": "transition",
+          "accept": [
+            "transition"
+          ],
+          "width": 12,
+          "caseInsensitive": true
+        }
+      ],
+      "solution": "@keyframes bomb {\n  from { font-size: 500%; }\n  to   { font-size: 100%; }\n}\nh3 { animation-name: bomb; animation-duration: 3s; animation-iteration-count: infinite; }\n#tran { transition: width 2s; }",
+      "explain": "애니메이션 프레임 정의는 `@keyframes`, 무한 반복은 `animation-iteration-count: infinite`, 프로퍼티 변화의 서서히 전환은 `transition`입니다."
+    },
+    {
+      "id": "hc-css-08",
+      "category": "CSS",
+      "mode": "oneline",
+      "ref": "prac5-09.html · 예제 5-9",
+      "title": "한 줄 작성: 리스트 기본 마커 제거 선언",
+      "prompt": "`<ol>` 또는 `<ul>`의 기본 번호·불릿 마커를 보이지 않게 제거하는 CSS 프로퍼티 선언을 한 줄로 작성하세요.",
+      "context": "ol {\n  /* 여기에 들어갈 선언 1줄 */\n}",
+      "accept": [
+        "list-style-type: none",
+        "list-style: none"
+      ],
+      "caseInsensitive": true,
+      "solution": "list-style-type: none;",
+      "explain": "가로 메뉴바(`예제 5-9`)나 카푸치노 목록(`prac5-09`)에서 기본 마커를 없앨 때 `list-style-type: none;`을 사용합니다."
+    },
+    {
+      "id": "hc-css-09",
+      "category": "CSS",
+      "mode": "oneline",
+      "ref": "연습문제05",
+      "title": "한 줄 작성: 복합 2D 변환(회전 + 확대)",
+      "prompt": "요소를 시계방향으로 `90deg` 회전하면서 동시에 가로 `1`배, 세로 `3`배로 확대하는 `transform` 선언을 한 줄로 작성하세요.",
+      "context": "#tran:hover {\n  /* 여기에 들어갈 선언 1줄 */\n}",
+      "accept": [
+        "transform: rotate(90deg) scale(1, 3)",
+        "transform: scale(1, 3) rotate(90deg)"
+      ],
+      "caseInsensitive": true,
+      "solution": "transform: rotate(90deg) scale(1, 3);",
+      "explain": "여러 2D 변환은 하나의 `transform` 프로퍼티 안에 공백으로 나열해야 덮어쓰지 않고 동시 적용됩니다."
+    },
+    {
+      "id": "hc-css-10",
+      "category": "CSS",
+      "mode": "oneline",
+      "ref": "연습문제05",
+      "title": "한 줄 작성: 속성 셀렉터로 암호창 배경 지정",
+      "prompt": "`type`이 `password`인 `<input>` 요소의 `background`를 `yellow`로 지정하는 CSS 규칙을 한 줄로 작성하세요.",
+      "context": "/* 속성 셀렉터 사용 */",
+      "accept": [
+        "input[type=password] { background: yellow }",
+        "input[type=\"password\"] { background: yellow }",
+        "input[type=password] { background-color: yellow }",
+        "input[type=\"password\"] { background-color: yellow }"
+      ],
+      "caseInsensitive": true,
+      "solution": "input[type=password] { background: yellow; }",
+      "explain": "특정 속성값이 일치하는 태그만 선택할 때 `태그[속성=값]` 형식의 속성 셀렉터를 사용합니다."
+    },
+    {
+      "id": "hc-js-01",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "prac6-07.html",
+      "title": "문자열 정수 변환과 최상위 자릿수 추출",
+      "prompt": "`prompt()`로 받은 문자열을 정수로 바꾸고, 1의 자릿수와 최상위 자릿수를 구하도록 빈칸을 채우세요.",
+      "template": "let n = {{0}}(str);\nlet least = n % 10;\nlet most = 0;\nwhile (n != 0) {\n  most = n % 10;\n  n = {{1}}(n / 10);\n}",
+      "blanks": [
+        {
+          "answer": "parseInt",
+          "accept": [
+            "parseInt",
+            "Number"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "Math.floor",
+          "accept": [
+            "Math.floor",
+            "parseInt"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let n = parseInt(str);\nlet least = n % 10;\nlet most = 0;\nwhile (n != 0) {\n  most = n % 10;\n  n = Math.floor(n / 10);\n}",
+      "explain": "`prompt()`는 문자열을 반환하므로 `parseInt()`로 정수화하고, JS 나눗셈은 실수이므로 `Math.floor(n / 10)`으로 소수점을 버려야 루프가 정상 종료됩니다."
+    },
+    {
+      "id": "hc-js-02",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "prac7-01.html",
+      "title": "1~100 난수 생성과 숫자 오름차순 정렬",
+      "prompt": "1부터 100 사이의 정수 난수 1개를 만들고, 숫자 배열 `n`을 사전순이 아닌 실제 크기 오름차순으로 정렬하세요.",
+      "template": "let x = Math.floor(Math.{{0}}() * 100 + 1);\nn.{{1}}(function(a, b) { return {{2}}; });",
+      "blanks": [
+        {
+          "answer": "random",
+          "accept": [
+            "random"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "sort",
+          "accept": [
+            "sort"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "a - b",
+          "accept": [
+            "a - b",
+            "a-b"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let x = Math.floor(Math.random() * 100 + 1);\nn.sort(function(a, b) { return a - b; });",
+      "explain": "비교 함수 없는 `n.sort()`는 숫자를 문자열 사전순(`100 < 20`)으로 정렬하므로, 오름차순 숫자 정렬에는 `return a - b;` 비교 함수를 넣어야 합니다."
+    },
+    {
+      "id": "hc-js-03",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "7장 Date & String",
+      "title": "Date 실제 월(1~12) 출력과 문자열 분할",
+      "prompt": "현재 시각의 실제 월(1~12)을 구하고, `&`로 연결된 문자열을 배열로 분리하세요.",
+      "template": "let now = new Date();\nlet month = now.{{0}}() + 1;\nlet items = \"apple&banana&mango\".{{1}}(\"&\");",
+      "blanks": [
+        {
+          "answer": "getMonth",
+          "accept": [
+            "getMonth"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "split",
+          "accept": [
+            "split"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let now = new Date();\nlet month = now.getMonth() + 1;\nlet items = \"apple&banana&mango\".split(\"&\");",
+      "explain": "`Date.getMonth()`는 `0~11`을 반환하므로 화면 출력 시 반드시 `+ 1`을 해야 합니다. 구분자로 문자열을 배열로 쪼개는 메서드는 `split()`입니다."
+    },
+    {
+      "id": "hc-js-04",
+      "category": "JS·DOM·이벤트",
+      "ref": "prac8-03.html",
+      "mode": "blanks",
+      "title": "<style> 초기 스타일 읽기 (getComputedStyle)",
+      "prompt": "`<style>`에 숨김 지정된 `<span>`의 실제 계산된 `visibility` 값을 읽어 토글하도록 빈칸을 채우세요.",
+      "template": "let style = window.{{0}}(obj);\nlet v = style.{{1}}(\"visibility\");\nobj.style.visibility = (v == \"hidden\") ? \"visible\" : \"hidden\";",
+      "blanks": [
+        {
+          "answer": "getComputedStyle",
+          "accept": [
+            "getComputedStyle"
+          ],
+          "width": 18,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "getPropertyValue",
+          "accept": [
+            "getPropertyValue"
+          ],
+          "width": 18,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let style = window.getComputedStyle(obj);\nlet v = style.getPropertyValue(\"visibility\");\nobj.style.visibility = (v == \"hidden\") ? \"visible\" : \"hidden\";",
+      "explain": "`<style>` 규칙에 적힌 값은 초기 상태에서 `obj.style.visibility`가 `\"\"`이므로, `window.getComputedStyle(obj).getPropertyValue(\"visibility\")`로 읽어야 첫 클릭부터 정상 토글됩니다."
+    },
+    {
+      "id": "hc-js-05",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "prac8-07-2.html",
+      "title": "클릭할 때마다 90도씩 누적 회전하기",
+      "prompt": "이미지를 클릭할 때마다 `90° → 180° → 270° → 0°`로 계속 회전하도록 각도 누적 코드를 완성하세요.",
+      "template": "let n = 90;\nfunction rotate(obj) {\n  obj.style.{{0}} = \"rotate(\" + n + \"deg)\";\n  n += 90;\n  n %= {{1}};\n}",
+      "blanks": [
+        {
+          "answer": "transform",
+          "accept": [
+            "transform"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "360",
+          "accept": [
+            "360"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let n = 90;\nfunction rotate(obj) {\n  obj.style.transform = \"rotate(\" + n + \"deg)\";\n  n += 90;\n  n %= 360;\n}",
+      "explain": "`\"rotate(90deg)\"`를 고정 대입하면 1회만 회전하고 멈춥니다. 전역 변수 `n`을 90씩 더하고 `360`으로 나눈 나머지로 순환시켜야 계속 회전합니다."
+    },
+    {
+      "id": "hc-js-06",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "prac8-09.html · 8장 실습 2",
+      "title": "DOM 요소 동적 생성·삽입·자신 삭제",
+      "prompt": "새 `<li>` 노드를 만들어 부모 끝에 추가하고, 해당 노드를 클릭하면 부모로부터 자기 자신을 삭제하도록 완성하세요.",
+      "template": "let liObj = document.{{0}}(\"li\");\nliObj.innerHTML = text;\nliObj.onclick = function() {\n  this.parentElement.{{1}}(this);\n};\nparent.{{2}}(liObj);",
+      "blanks": [
+        {
+          "answer": "createElement",
+          "accept": [
+            "createElement"
+          ],
+          "width": 15,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "removeChild",
+          "accept": [
+            "removeChild"
+          ],
+          "width": 13,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "appendChild",
+          "accept": [
+            "appendChild"
+          ],
+          "width": 13,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let liObj = document.createElement(\"li\");\nliObj.innerHTML = text;\nliObj.onclick = function() {\n  this.parentElement.removeChild(this);\n};\nparent.appendChild(liObj);",
+      "explain": "동적 DOM 3대 공식: 생성 `document.createElement()`, 삽입 `parent.appendChild()`, 자기 삭제 `this.parentElement.removeChild(this)`."
+    },
+    {
+      "id": "hc-js-07",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "9장 실습 1·2 (prac9-01·03)",
+      "title": "포커스 배경 변경과 Enter 키 계산기",
+      "prompt": "브라우저 포커스를 잃으면 배경색을 `lightgray`로 바꾸고, 입력창에서 Enter 키를 누르면 수식을 계산해 출력하세요.",
+      "template": "window.{{0}} = function() {\n  document.body.style.{{1}} = \"lightgray\";\n};\nfunction calc(e) {\n  if (e.{{2}} == \"Enter\") {\n    result.value = eval(exp.value);\n  }\n}",
+      "blanks": [
+        {
+          "answer": "onblur",
+          "accept": [
+            "onblur"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "backgroundColor",
+          "accept": [
+            "backgroundColor",
+            "background"
+          ],
+          "width": 16,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "key",
+          "accept": [
+            "key"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "window.onblur = function() {\n  document.body.style.backgroundColor = \"lightgray\";\n};\nfunction calc(e) {\n  if (e.key == \"Enter\") {\n    result.value = eval(exp.value);\n  }\n}",
+      "explain": "포커스 상실은 `onblur`, CSS `background-color`의 JS 카멜 표기법은 `backgroundColor`, 눌러진 키 이름은 `e.key`입니다."
+    },
+    {
+      "id": "hc-js-08",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "prac9-07.html · 9장 실습 3",
+      "title": "이벤트 위임 tagName 비교와 마우스 휠 확대",
+      "prompt": "`window.onmouseover`에서 `<span>`만 밑줄을 긋고, `onwheel`에서 아래로 굴릴 때(`wheelDelta < 0`) 이미지를 5% 확대하세요.",
+      "template": "window.onmouseover = function(e) {\n  if (e.target.{{0}}.toLowerCase() != \"span\") return;\n  e.target.style.{{1}} = \"underline\";\n};\nfunction wheel(e, obj) {\n  if (e.{{2}} < 0) { obj.width *= 1.05; obj.height *= 1.05; }\n}",
+      "blanks": [
+        {
+          "answer": "tagName",
+          "accept": [
+            "tagName"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "textDecoration",
+          "accept": [
+            "textDecoration"
+          ],
+          "width": 16,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "wheelDelta",
+          "accept": [
+            "wheelDelta"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "window.onmouseover = function(e) {\n  if (e.target.tagName.toLowerCase() != \"span\") return;\n  e.target.style.textDecoration = \"underline\";\n};\nfunction wheel(e, obj) {\n  if (e.wheelDelta < 0) { obj.width *= 1.05; obj.height *= 1.05; }\n}",
+      "explain": "HTML DOM의 `tagName`은 항상 대문자(`\"SPAN\"`)이므로 `.toLowerCase()`로 비교하며, 교재 9장 실습 3 기준 휠 방향은 `e.wheelDelta`로 판별합니다."
+    },
+    {
+      "id": "hc-js-09",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "10장 실습 1·2 (prac10-03-2)",
+      "title": "단일 창 공유 open()과 시계 setInterval 토글",
+      "prompt": "`\"myWin\"` 이름으로 창 하나만 공유해 열고, 1초마다 반복 실행되는 타이머를 시작·정지하도록 완성하세요.",
+      "template": "window.{{0}}(url, \"myWin\", \"width=500,height=400\");\nlet timerID = {{1}}(showTime, 1000);\nclock.onclick = function() {\n  if (timerID != null) { {{2}}(timerID); timerID = null; }\n};",
+      "blanks": [
+        {
+          "answer": "open",
+          "accept": [
+            "open"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "setInterval",
+          "accept": [
+            "setInterval"
+          ],
+          "width": 13,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "clearInterval",
+          "accept": [
+            "clearInterval"
+          ],
+          "width": 15,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "window.open(url, \"myWin\", \"width=500,height=400\");\nlet timerID = setInterval(showTime, 1000);\nclock.onclick = function() {\n  if (timerID != null) { clearInterval(timerID); timerID = null; }\n};",
+      "explain": "`window.open()`의 두 번째 인자에 고정된 창 이름을 주면 새 창을 계속 띄우지 않고 공유합니다. 주기 타이머는 `setInterval` / `clearInterval` 쌍입니다."
+    },
+    {
+      "id": "hc-js-10",
+      "category": "JS·DOM·이벤트",
+      "mode": "blanks",
+      "ref": "prac12-03/05 · prac13-05",
+      "title": "로컬스토리지 순회·타 창 동기화·웹 워커 송신",
+      "prompt": "`localStorage`의 `i`번째 키와 값을 읽고, 타 창 변경 감지 이벤트와 워커의 결과 전송 함수를 채우세요.",
+      "template": "let k = localStorage.{{0}}(i);\nlet v = localStorage.getItem(k);\nwindow.addEventListener(\"{{1}}\", show, false);\n// 워커 태스크(decideGrade.js) 내부:\n{{2}}(grade);",
+      "blanks": [
+        {
+          "answer": "key",
+          "accept": [
+            "key"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "storage",
+          "accept": [
+            "storage"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "postMessage",
+          "accept": [
+            "postMessage"
+          ],
+          "width": 13,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let k = localStorage.key(i);\nlet v = localStorage.getItem(k);\nwindow.addEventListener(\"storage\", show, false);\n// 워커 태스크(decideGrade.js) 내부:\npostMessage(grade);",
+      "explain": "스토리지 전체 순회는 `localStorage.key(i)`, 다른 창의 변경 통보는 `\"storage\"` 이벤트, 워커에서 메인으로 결과 전달은 `postMessage()`입니다."
+    },
+    {
+      "id": "hc-js-11",
+      "category": "JS·DOM·이벤트",
+      "mode": "oneline",
+      "ref": "8장 DOM 스타일 변경",
+      "title": "한 줄 작성: id로 요소 찾아 배경색 바꾸기",
+      "prompt": "`id=\"box\"`인 요소를 찾아 배경색을 `\"yellow\"`로 변경하는 자바스크립트 코드를 한 줄로 작성하세요.",
+      "context": "<!-- HTML: <div id=\"box\">내용</div> -->",
+      "accept": [
+        "document.getElementById(\"box\").style.backgroundColor = \"yellow\"",
+        "document.getElementById(\"box\").style.background = \"yellow\"",
+        "document.querySelector(\"#box\").style.backgroundColor = \"yellow\"",
+        "document.querySelector(\"#box\").style.background = \"yellow\""
+      ],
+      "caseInsensitive": false,
+      "solution": "document.getElementById(\"box\").style.backgroundColor = \"yellow\";",
+      "explain": "`window.getElementById`나 `backgroundcolor`(소문자 c)는 모두 오류입니다. `document.getElementById(\"box\").style.backgroundColor`가 정확한 카멜 표기법입니다."
+    },
+    {
+      "id": "hc-js-12",
+      "category": "JS·DOM·이벤트",
+      "mode": "oneline",
+      "ref": "9장 이벤트 캡처링",
+      "title": "한 줄 작성: 캡처 단계 click 리스너 등록",
+      "prompt": "DOM 객체 `p`에 `click` 이벤트 리스너 함수 `fn`을 **캡처(capturing) 단계**로 등록하는 코드를 한 줄로 작성하세요.",
+      "context": "// addEventListener 사용 (세 번째 인자 주의!)",
+      "accept": [
+        "p.addEventListener(\"click\", fn, true)"
+      ],
+      "caseInsensitive": false,
+      "solution": "p.addEventListener(\"click\", fn, true);",
+      "explain": "`addEventListener()`의 첫 번째 인자는 `\"on\"`을 뺀 `\"click\"`, 두 번째는 괄호 없는 함수 이름 `fn`, 세 번째 `true`가 캡처 단계 등록입니다."
+    },
+    {
+      "id": "hc-js-13",
+      "category": "JS·DOM·이벤트",
+      "mode": "oneline",
+      "ref": "9장 디폴트 행동 취소",
+      "title": "한 줄 작성: 이벤트 디폴트 행동 취소",
+      "prompt": "이벤트 리스너 내부에서 이벤트 객체 `e`를 이용해 링크 이동·체크 등 브라우저의 기본 동작을 취소하는 코드를 한 줄로 작성하세요.",
+      "context": "function onClickLink(e) {\n  /* 여기에 들어갈 코드 1줄 */\n}",
+      "accept": [
+        "e.preventDefault()"
+      ],
+      "caseInsensitive": false,
+      "solution": "e.preventDefault();",
+      "explain": "디폴트 행동 취소는 `e.preventDefault()`, 이벤트 버블/캡처 전파 중단은 `e.stopPropagation()`입니다."
+    },
+    {
+      "id": "hc-js-14",
+      "category": "JS·DOM·이벤트",
+      "mode": "oneline",
+      "ref": "10장 실습 3 (prac10-09.html)",
+      "title": "한 줄 작성: 저해상도 판별 if 조건문",
+      "prompt": "`screen` 객체의 너비가 `1280` 미만이거나 높이가 `1024` 미만이면 `alert(\"저해상도\")`를 호출하는 `if` 문 한 줄을 작성하세요.",
+      "context": "window.onload = function() {\n  /* 여기에 들어갈 if 문 1줄 */\n};",
+      "accept": [
+        "if (screen.width < 1280 || screen.height < 1024) alert(\"저해상도\")",
+        "if (screen.width < 1280 || screen.height < 1024) { alert(\"저해상도\") }",
+        "if (window.screen.width < 1280 || window.screen.height < 1024) alert(\"저해상도\")",
+        "if (screen.height < 1024 || screen.width < 1280) alert(\"저해상도\")"
+      ],
+      "caseInsensitive": false,
+      "solution": "if (screen.width < 1280 || screen.height < 1024) alert(\"저해상도\");",
+      "explain": "모니터 전체 해상도는 `screen.width`, `screen.height`로 검사하며, 둘 중 하나라도 작으면 경고를 띄우므로 논리합 `||`을 사용합니다."
+    },
+    {
+      "id": "hc-cv-01",
+      "category": "Canvas",
+      "mode": "blanks",
+      "ref": "prac11-01 · prac11-03.html",
+      "title": "오륜기 원 그리기 함수 (beginPath · arc · stroke)",
+      "prompt": "새 경로를 시작해 중심 `(x, y)`, 반지름 `r`의 완전한 원(360°) 외곽선을 그리는 함수를 완성하세요.",
+      "template": "function drawCircle(ctx, x, y, r, color) {\n  ctx.{{0}}();\n  ctx.{{1}}(x, y, r, 0, {{2}});\n  ctx.strokeStyle = color;\n  ctx.stroke();\n}",
+      "blanks": [
+        {
+          "answer": "beginPath",
+          "accept": [
+            "beginPath"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "arc",
+          "accept": [
+            "arc"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "2 * Math.PI",
+          "accept": [
+            "2 * Math.PI",
+            "2*Math.PI",
+            "Math.PI * 2",
+            "Math.PI*2"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "function drawCircle(ctx, x, y, r, color) {\n  ctx.beginPath();\n  ctx.arc(x, y, r, 0, 2 * Math.PI);\n  ctx.strokeStyle = color;\n  ctx.stroke();\n}",
+      "explain": "도형마다 `beginPath()`를 호출해야 이전 경로와 섞이지 않으며, `arc()`의 각도는 도가 아닌 라디안(`360° = 2 * Math.PI`)을 사용합니다."
+    },
+    {
+      "id": "hc-cv-02",
+      "category": "Canvas",
+      "mode": "blanks",
+      "ref": "예제 11-3 · 11장 경로",
+      "title": "경로로 닫힌 삼각형 채우기",
+      "prompt": "`(10, 10)`에서 시작해 `(50, 50)`, `(10, 50)`을 잇고 경로를 자동으로 닫은 뒤 내부를 칠하세요.",
+      "template": "ctx.beginPath();\nctx.{{0}}(10, 10);\nctx.{{1}}(50, 50);\nctx.lineTo(10, 50);\nctx.{{2}}();\nctx.fill();",
+      "blanks": [
+        {
+          "answer": "moveTo",
+          "accept": [
+            "moveTo"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "lineTo",
+          "accept": [
+            "lineTo"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "closePath",
+          "accept": [
+            "closePath"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "ctx.beginPath();\nctx.moveTo(10, 10);\nctx.lineTo(50, 50);\nctx.lineTo(10, 50);\nctx.closePath();\nctx.fill();",
+      "explain": "시작점 이동은 `moveTo()`, 직선 연결은 `lineTo()`, 끝점에서 시작점으로 닫기는 `closePath()`, 내부 채우기는 `fill()`입니다."
+    },
+    {
+      "id": "hc-cv-03",
+      "category": "Canvas",
+      "mode": "blanks",
+      "ref": "11장 실습 1 · 연습문제11",
+      "title": "이미지 비동기 로딩 후 캔버스 출력과 텍스트",
+      "prompt": "이미지 로딩 완료 시점에 캔버스 전체 크기로 사진을 그린 뒤 그 위에 텍스트를 채워 출력하도록 완성하세요.",
+      "template": "let img = new Image();\nimg.{{0}} = function() {\n  ctx.{{1}}(img, 0, 0, canvas.width, canvas.height);\n  ctx.{{2}}(\"홍길동\", 20, 40);\n};\nimg.src = \"photo.png\";",
+      "blanks": [
+        {
+          "answer": "onload",
+          "accept": [
+            "onload"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "drawImage",
+          "accept": [
+            "drawImage"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "fillText",
+          "accept": [
+            "fillText",
+            "strokeText"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "let img = new Image();\nimg.onload = function() {\n  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);\n  ctx.fillText(\"홍길동\", 20, 40);\n};\nimg.src = \"photo.png\";",
+      "explain": "반드시 `img.onload`를 먼저 등록한 뒤 `img.src`를 지정해야 하며, `drawImage()` 뒤에 `fillText()`를 호출해야 글자가 사진 위에 표시됩니다."
+    },
+    {
+      "id": "hc-cv-04",
+      "category": "Canvas",
+      "mode": "blanks",
+      "ref": "prac11-07 · prac11-09.html",
+      "title": "캔버스 지우기, 마우스 좌표, 선 굵기·색 설정",
+      "prompt": "캔버스 전체를 지우고, 캔버스 내부 마우스 좌표를 읽으며, 선 굵기와 선 색 프로퍼티를 완성하세요.",
+      "template": "ctx.{{0}}(0, 0, canvas.width, canvas.height);\nlet curX = e.{{1}};\nctx.{{2}} = 4;\nctx.strokeStyle = \"blue\";",
+      "blanks": [
+        {
+          "answer": "clearRect",
+          "accept": [
+            "clearRect"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "offsetX",
+          "accept": [
+            "offsetX"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "lineWidth",
+          "accept": [
+            "lineWidth"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "ctx.clearRect(0, 0, canvas.width, canvas.height);\nlet curX = e.offsetX;\nctx.lineWidth = 4;\nctx.strokeStyle = \"blue\";",
+      "explain": "영역 지우기는 `clearRect()`, 캔버스(타겟 객체) 기준 마우스 X좌표는 `e.offsetX`, 선 굵기는 `lineWidth`입니다."
+    },
+    {
+      "id": "hc-cv-05",
+      "category": "Canvas",
+      "mode": "oneline",
+      "ref": "11장 캔버스 준비",
+      "title": "한 줄 작성: 2D 그래픽 컨텍스트 얻기",
+      "prompt": "이미 얻은 `<canvas>` 객체 변수 `canvas`에서 2D 그래픽 컨텍스트를 가져와 변수 `ctx`에 저장하는 코드를 한 줄로 작성하세요.",
+      "context": "let canvas = document.getElementById(\"myCanvas\");\n/* 여기에 들어갈 코드 1줄 */",
+      "accept": [
+        "let ctx = canvas.getContext(\"2d\")",
+        "var ctx = canvas.getContext(\"2d\")",
+        "const ctx = canvas.getContext(\"2d\")",
+        "ctx = canvas.getContext(\"2d\")"
+      ],
+      "caseInsensitive": false,
+      "solution": "let ctx = canvas.getContext(\"2d\");",
+      "explain": "`getContext(\"2d\")`의 인자 `\"2d\"`는 반드시 소문자로 작성해야 합니다(`\"2D\"`는 null 반환!)."
+    },
+    {
+      "id": "hc-cv-06",
+      "category": "Canvas",
+      "mode": "oneline",
+      "ref": "연습문제11 · 11장 즉시 사각형",
+      "title": "한 줄 작성: 경로 없이 외곽선 사각형 즉시 그리기",
+      "prompt": "컨텍스트 `ctx`를 사용해 경로를 거치지 않고 `(10, 20)` 위치에 너비 `100`, 높이 `50`의 외곽선 사각형을 즉시 그리는 코드 한 줄을 작성하세요.",
+      "context": "// rect()가 아닌 즉시 출력 메서드 사용!",
+      "accept": [
+        "ctx.strokeRect(10, 20, 100, 50)"
+      ],
+      "caseInsensitive": false,
+      "solution": "ctx.strokeRect(10, 20, 100, 50);",
+      "explain": "`rect()`는 경로에 추가만 하고 `stroke()` 전까지 그리지 않지만, `strokeRect(x, y, w, h)`는 경로를 건드리지 않고 즉시 외곽선 사각형을 출력합니다."
+    }
+  ]
+}

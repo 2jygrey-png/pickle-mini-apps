@@ -1,0 +1,161 @@
+{
+  "id": "sample-python-2026",
+  "title": "파이썬 기초 문법 (샘플)",
+  "subtitle": "자료형 · 컬렉션 · 제어문 · 함수 기초",
+  "units": [
+    {
+      "id": "spy-u1",
+      "title": "Unit 1. 파이썬 핵심 자료형과 제어문",
+      "subtitle": "가변/불변 자료형 · 슬라이싱 · 조건/반복 · 함수 정의",
+      "guide": [
+        "파이썬의 list·dict·set은 가변(mutable)이며, int·float·str·tuple은 불변(immutable) 객체입니다.",
+        "슬라이싱 s[start:stop:step]에서 stop 인덱스는 결과에 포함되지 않습니다.",
+        "리스트 컴프리헨션과 기본값 매개변수·딕셔너리 get()을 활용하면 간결하고 안전한 코드를 작성할 수 있습니다."
+      ],
+      "lessons": [
+        {
+          "id": "spy-u1-l1",
+          "title": "자료형과 가변/불변 구분",
+          "questions": [
+            {
+              "id": "sp-q1-1-1",
+              "type": "mcq",
+              "prompt": "다음 중 파이썬에서 원소를 제자리(in-place)에서 수정할 수 없는 불변(immutable) 자료형은?",
+              "options": [
+                "tuple",
+                "list",
+                "dict",
+                "set"
+              ],
+              "answer": 0,
+              "explain": "tuple은 생성 후 내부 요소를 변경할 수 없는 불변 시퀀스이며, list·dict·set은 가변(mutable) 컬렉션입니다."
+            },
+            {
+              "id": "sp-q1-1-2",
+              "type": "fill",
+              "prompt": "문자열 s = \"QuestNote\"일 때 슬라이싱 s[0:5]의 결과는 [ ___ ]이다.",
+              "options": ["\"Quest\"", "\"QuestN\"", "\"uestN\"", "\"Note\""],
+              "answer": "\"Quest\"",
+              "explain": "파이썬 슬라이싱은 시작 인덱스(0)부터 끝 인덱스 직전(4)까지 추출하므로 인덱스 0~4인 \"Quest\"가 반환됩니다."
+            },
+            {
+              "id": "sp-q1-1-3",
+              "type": "ox",
+              "prompt": "파이썬에서 7 // 2의 결과는 3.5가 아니라 정수 몫인 3이다.",
+              "answer": true,
+              "explain": "`/`는 실수 나눗셈(3.5), `//`는 바닥 나눗셈(정수 몫 3)을 수행합니다."
+            },
+            {
+              "id": "sp-q1-1-4",
+              "type": "match",
+              "prompt": "파이썬 컬렉션 자료형과 대표 리터럴 표기를 짝지으세요.",
+              "pairs": [
+                { "left": "리스트 (list)", "right": "[1, 2, 3]" },
+                { "left": "튜플 (tuple)", "right": "(1, 2, 3)" },
+                { "left": "딕셔너리 (dict)", "right": "{\"a\": 1}" },
+                { "left": "집합 (set)", "right": "{1, 2, 3}" }
+              ],
+              "explain": "빈 딕셔너리는 `{}`이지만, 빈 집합을 만들 때는 `{}`가 아닌 `set()`을 사용해야 합니다."
+            }
+          ]
+        },
+        {
+          "id": "spy-u1-l2",
+          "title": "조건문 · 반복문 · 컴프리헨션",
+          "questions": [
+            {
+              "id": "sp-q1-2-1",
+              "type": "mcq",
+              "prompt": "다음 코드의 출력 결과는?",
+              "code": "nums = [x * 2 for x in range(1, 5) if x % 2 == 0]\nprint(nums)",
+              "options": [
+                "[2, 4, 6, 8]",
+                "[4, 8]",
+                "[2, 6]",
+                "[4, 8, 12]"
+              ],
+              "answer": 1,
+              "explain": "range(1, 5)는 1, 2, 3, 4를 생성하고 짝수 조건(x % 2 == 0)으로 2와 4만 남아 각각 2를 곱한 [4, 8]이 됩니다."
+            },
+            {
+              "id": "sp-q1-2-2",
+              "type": "fill",
+              "prompt": "반복문에서 현재 회차의 남은 코드를 건너뛰고 바로 다음 반복으로 이동시키는 키워드는 [ ___ ]이다.",
+              "options": ["break", "continue", "pass", "return"],
+              "answer": "continue",
+              "explain": "`continue`는 다음 반복 회차로 즉시 이동하고, `break`는 가장 안쪽 반복문 자체를 종료합니다."
+            },
+            {
+              "id": "sp-q1-2-3",
+              "type": "ox",
+              "prompt": "for i in range(5) 반복문에서 변수 i는 1부터 5까지 순회한다.",
+              "answer": false,
+              "explain": "range(5)는 0부터 시작해 5 미만인 0, 1, 2, 3, 4를 순회합니다."
+            },
+            {
+              "id": "sp-q1-2-4",
+              "type": "order",
+              "prompt": "1부터 10까지 중 홀수의 합을 구하는 코드 흐름을 위에서 아래 순서대로 정렬하세요.",
+              "tokens": [
+                "total = 0",
+                "for n in range(1, 11):",
+                "    if n % 2 == 1:",
+                "        total += n",
+                "print(total)"
+              ],
+              "explain": "누적 변수를 0으로 초기화한 뒤 1~10을 순회하며 홀수만 더하고, 반복이 끝난 뒤 합계를 출력합니다."
+            }
+          ]
+        },
+        {
+          "id": "spy-u1-l3",
+          "title": "함수와 안전한 딕셔너리 활용",
+          "questions": [
+            {
+              "id": "sp-q1-3-1",
+              "type": "mcq",
+              "prompt": "딕셔너리 d = {\"py\": 95}에서 존재하지 않는 키 \"js\"를 조회할 때 KeyError 대신 기본값 0을 반환받는 올바른 표현은?",
+              "options": [
+                "d[\"js\"]",
+                "d.pop(\"js\")",
+                "d.get(\"js\", 0)",
+                "d.keys(\"js\")"
+              ],
+              "answer": 2,
+              "explain": "dict.get(key, default)는 키가 없을 때 예외를 발생시키지 않고 지정한 기본값(0)을 안전하게 반환합니다."
+            },
+            {
+              "id": "sp-q1-3-2",
+              "type": "mcq",
+              "prompt": "다음 함수 호출의 반환값은?",
+              "code": "def greet(name, prefix=\"Hello\"):\n    return f\"{prefix}, {name}!\"\n\nprint(greet(\"Min\"))",
+              "options": [
+                "TypeError 발생",
+                "\"Min, Hello!\"",
+                "\"prefix, Min!\"",
+                "\"Hello, Min!\""
+              ],
+              "answer": 3,
+              "explain": "두 번째 인자를 생략하면 기본값 매개변수 `prefix=\"Hello\"`가 적용되어 \"Hello, Min!\"을 반환합니다."
+            },
+            {
+              "id": "sp-q1-3-3",
+              "type": "fill",
+              "prompt": "리스트의 각 원소와 인덱스를 함께 꺼내며 순회할 때 사용하는 파이썬 내장 함수는 [ ___ ]이다.",
+              "options": ["enumerate()", "range()", "len()", "sorted()"],
+              "answer": "enumerate()",
+              "explain": "`for idx, val in enumerate(items):` 형태로 인덱스와 값을 깔끔하게 동시에 받을 수 있습니다."
+            },
+            {
+              "id": "sp-q1-3-4",
+              "type": "ox",
+              "prompt": "함수 안에서 return 문 없이 종료되면 파이썬 함수는 자동으로 None을 반환한다.",
+              "answer": true,
+              "explain": "명시적인 return 값이 없는 파이썬 함수의 기본 반환값은 `None`입니다."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

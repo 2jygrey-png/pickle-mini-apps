@@ -10,7 +10,8 @@
 | --- | --- | --- | --- |
 | `apptech-dashboard/` | 지윤이의 앱테크 저금통 | v1.3.6 | 2026-12-12 20:05 |
 | `pylingo/` | PyLingo — 시험 대비 학습 앱 | v1.2.0 | 2026-12-13 20:10 |
-| `dev-changelog/` | 지윤이의 개발일지 | v1.5.1 | 2026-12-13 20:10 |
+| `public-app/` | QuestNote — 공개용 학습 플랫폼 | v1.2.0 | 2026-12-13 20:10 |
+| `dev-changelog/` | 지윤이의 개발일지 | v1.5.1 | 2026-12-13 20:25 |
 
 ### 지윤이의 앱테크 저금통 v1.3.6
 
@@ -41,8 +42,19 @@
 - 테마 4종, 효과음과 로파이 BGM, Open-Meteo 날씨 연동, SHA-256 로컬 계정과 JSON 백업·복원 — 서버 없이 기기 안에서만 저장
 - 엔진 하나(`src/template.html`)에서 개인용과 무료 배포용 `QuestNote`를 함께 빌드 (`rebuild_bundle.py`)
 - 만든 방식: Gemini(네온) 기획·검수, Google Antigravity가 코드 작성·빌드, Google Sites 전체 페이지 삽입으로 아이폰에서 실행
-- 이 저장소에는 빌드 결과물만 있습니다. 원본 `src/template.html`·`rebuild_bundle.py`·과목별 JSON·MD는 PC에 있습니다
-- 저장소의 `pylingo/index.html`은 2026-12-12 빌드(915,635바이트·3과목)이고 2026-12-13 빌드(4과목 640문항, 약 1.23MB)는 다음 동기화 때 올립니다
+- 저장소 구성: 결과물 `pylingo/index.html`(1,234,603B)과 `public-app/index.html`(326,007B), 그리고 원본 `src/template.html`·`rebuild_bundle.py`·`data/`(과목 JSON 7종)·`notes/`(노트 4종)를 함께 뒀습니다. 2026-12-13 빌드로 동기화했습니다
+- 수업 자료 원본(`docs/` 강의 PDF·HWP 실습)은 저작권 때문에 저장소에 넣지 않습니다
+
+### QuestNote — 공개용 학습 플랫폼 v1.2.0
+
+PyLingo와 엔진(`src/template.html`)은 같지만 수업 자료와 교재 문제를 빼고 브랜드·저장 키를 바꾼 포트폴리오용 빌드입니다. 포트폴리오 링크로 쓸 수 있게 따로 분리했습니다.
+
+- 자체 제작 샘플 2과목 24문항 — 기초 알고리즘·자료구조 12문항 / 파이썬 기초 문법 12문항
+- 손 코딩 5문항, 요약 카드 4장, 샘플 개념 노트 2종
+- 브랜드 `QuestNote`, 저장 키 `questnote_state_v1`·`questnote_accounts_v1`·`questnote_user_<id>`로 PyLingo 기록과 완전히 분리
+- 공개용 번들에 `pylingo`·`듀오`·교수자 이름 같은 금지어가 섞이면 빌드를 멈추는 누출 검사가 `rebuild_bundle.py`에 들어 있습니다
+- 기능은 PyLingo와 같습니다 — 문항 5유형, 학습 경로, 도전과제 10종, XP·티어·상점, 사계절 연출, 테마 4종, 로컬 계정·백업
+- 빌드 원본은 `public-app/data/`·`public-app/notes/`이고 재빌드는 `cd pylingo && python3 rebuild_bundle.py` 한 번
 
 ### 지윤이의 개발일지 v1.5.1
 

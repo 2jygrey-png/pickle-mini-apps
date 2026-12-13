@@ -1,0 +1,81 @@
+{
+  "subjectId": "sample-python-2026",
+  "title": "파이썬 기초 손 코딩 샘플",
+  "categories": ["전체", "기초·제어", "자료구조·함수"],
+  "items": [
+    {
+      "id": "hc-sp-01",
+      "category": "기초·제어",
+      "mode": "blanks",
+      "source": "Unit 1 · 1레슨",
+      "title": "문자열 입력을 정수로 변환해 합계 출력",
+      "prompt": "사용자 입력 문자열 두 개를 정수로 변환하고 f-string으로 합계를 출력하도록 빈칸을 채우세요.",
+      "template": "a = {{0}}(input())\nb = {{0}}(input())\nprint({{1}}\"합계: {a + b}\")",
+      "blanks": [
+        { "answer": "int", "accept": ["int"], "width": 6 },
+        { "answer": "f", "accept": ["f", "F"], "width": 4 }
+      ],
+      "explain": "`input()`은 항상 문자열을 반환하므로 `int()`로 형변환하고, 문자열 앞에 `f`를 붙여 f-string 포매팅을 적용합니다."
+    },
+    {
+      "id": "hc-sp-02",
+      "category": "기초·제어",
+      "mode": "blanks",
+      "source": "Unit 1 · 2레슨",
+      "title": "리스트 컴프리헨션으로 짝수 제곱 만들기",
+      "prompt": "1부터 10까지의 수 중 짝수만 제곱한 리스트를 생성하도록 빈칸을 완성하세요.",
+      "template": "squares = [n {{0}} 2 for n in {{1}}(1, 11) if n % 2 {{2}} 0]",
+      "blanks": [
+        { "answer": "**", "accept": ["**"], "width": 5 },
+        { "answer": "range", "accept": ["range"], "width": 8 },
+        { "answer": "==", "accept": ["=="], "width": 5 }
+      ],
+      "explain": "거듭제곱 연산자 `**`, 범위 생성 `range(1, 11)`, 동등 비교 `==`를 조합해 짝수 제곱 리스트를 한 줄로 만듭니다."
+    },
+    {
+      "id": "hc-sp-03",
+      "category": "자료구조·함수",
+      "mode": "blanks",
+      "source": "Unit 1 · 3레슨",
+      "title": "딕셔너리 get()으로 안전한 빈도수 세기",
+      "prompt": "단어 목록에서 키가 없을 때도 안전하게 횟수를 누적하도록 빈칸을 채우세요.",
+      "template": "counts = {}\nfor w in words:\n    counts[w] = counts.{{0}}(w, {{1}}) + 1",
+      "blanks": [
+        { "answer": "get", "accept": ["get"], "width": 6 },
+        { "answer": "0", "accept": ["0"], "width": 5 }
+      ],
+      "explain": "`counts.get(w, 0)`은 처음 등장한 단어에 대해 0을 반환하므로 KeyError 없이 빈도수를 누적할 수 있습니다."
+    },
+    {
+      "id": "hc-sp-04",
+      "category": "자료구조·함수",
+      "mode": "oneline",
+      "source": "Unit 1 · 1레슨",
+      "title": "리스트 중복 제거 후 오름차순 정렬",
+      "prompt": "리스트 `nums`의 중복 원소를 제거하고 오름차순 정렬된 새 리스트 `result`를 만드는 한 줄 코드를 작성하세요.",
+      "context": "nums = [3, 1, 2, 3, 2, 5]",
+      "solution": "result = sorted(set(nums))",
+      "accept": [
+        "result = sorted(set(nums))",
+        "result = sorted(list(set(nums)))"
+      ],
+      "explain": "`set(nums)`로 중복을 제거한 뒤 `sorted()`에 넘기면 오름차순 정렬된 새 리스트를 반환합니다."
+    },
+    {
+      "id": "hc-sp-05",
+      "category": "자료구조·함수",
+      "mode": "oneline",
+      "source": "Unit 1 · 3레슨",
+      "title": "람다(lambda)로 두 번째 원소 기준 정렬",
+      "prompt": "튜플 리스트 `pairs`를 각 튜플의 두 번째 원소(인덱스 1) 기준으로 정렬한 새 리스트를 반환하는 `sorted()` 호출 한 줄을 작성하세요.",
+      "context": "pairs = [(\"b\", 2), (\"a\", 1), (\"c\", 3)]",
+      "solution": "sorted(pairs, key=lambda x: x[1])",
+      "accept": [
+        "sorted(pairs, key=lambda x: x[1])",
+        "sorted(pairs, key=lambda p: p[1])",
+        "sorted(pairs, key=lambda item: item[1])"
+      ],
+      "explain": "`sorted()`의 `key` 인자에 `lambda x: x[1]`을 전달하면 각 튜플의 인덱스 1 값을 기준으로 정렬합니다."
+    }
+  ]
+}

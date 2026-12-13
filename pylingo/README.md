@@ -30,7 +30,7 @@
 | 개인 학습용 (PyLingo) | `pylingo-app/index.html` | 4과목 640문항과 손 코딩 100문항, 노트 4종 전부 |
 | 공개·포트폴리오용 (QuestNote) | `public-app/index.html` | 자체 제작 샘플 2과목(알고리즘 기초·파이썬 기초 24문항), 손 코딩 5문항, 요약 4장, 샘플 노트 2종 |
 
-공개판은 수업 PDF와 교재에서 뽑은 문제를 넣지 않고 브랜드명·테마명·저장 키(`questnote_state_v1`·`questnote_accounts_v1`·`questnote-backup-*.json`)를 자동으로 바꿔 개인용 데이터와 섞이지 않게 했습니다. 빌드 직후 `pylingo`·`듀오`·교수자 이름 같은 금지어가 공개판에 남아 있으면 빌드를 멈추는 누출 검사(`validate_public.py`)도 붙였습니다.
+공개판은 수업 PDF와 교재에서 뽑은 문제를 넣지 않고 브랜드명·테마명·저장 키(`questnote_state_v1`·`questnote_accounts_v1`·`questnote-backup-*.json`)를 자동으로 바꿔 개인용 데이터와 섞이지 않게 했습니다. 빌드 직후 `pylingo`·`듀오`·교수자 이름 같은 금지어가 공개판에 남아 있으면 빌드를 멈추는 누출 검사도 `rebuild_bundle.py` 안에 들어 있습니다(`forbidden_terms` 검사).
 
 ## 화면 구성
 
@@ -112,10 +112,25 @@
 
 ## 이 저장소에 있는 파일
 
-`pylingo/index.html`은 2026-12-12에 마무리한 3과목 빌드(915,635바이트)입니다. 2026-12-13 빌드(4과목 640문항, 약 1.23MB)는 개인 PC에서 만들어 쓰는 중이라 다음 동기화 때 이 자리에 올립니다. 아래 사양은 2026-12-13 빌드 기준으로 적었습니다.
+2026-12-13 구글 드라이브 `새 폴더 (3)`에 올라온 빌드를 2026-12-13 20:20에 그대로 옮겨 왔습니다. 아래 사양은 모두 이 파일들 기준으로 확인한 값입니다.
+
+| 경로 | 크기 | 설명 |
+| --- | --- | --- |
+| `pylingo/index.html` | 1,234,603B | 개인용 결과물 (4과목 640문항) |
+| `pylingo/src/template.html` | 368,443B | 엔진 원본 하나 |
+| `pylingo/data/*.json` | 927,517B | 과목 4종 · 손 코딩 2종 · 요약집 1종 (7개) |
+| `pylingo/notes/*.md` | 228,043B | 개념 노트 4종 |
+| `pylingo/rebuild_bundle.py` | 14,393B | 개인용·공개용 동시 빌드 |
+| `public-app/index.html` | 326,007B | 공개용 결과물 QuestNote |
+| `public-app/data/*.json` | 24,505B | 자체 제작 샘플 과목 2종 · 손 코딩 1종 · 요약집 1종 |
+| `public-app/notes/*.md` | 5,325B | 샘플 노트 2종 |
+
+- `index.html` 두 개는 윈도우에서 빌드한 파일이라 줄바꿈이 CRLF입니다. 드라이브에 올린 파일과 바이트 단위로 같습니다
+- 저장소에서도 폴더 모양이 그대로라 `cd pylingo && python3 rebuild_bundle.py`로 두 결과물을 다시 만들 수 있습니다. 리눅스에서 다시 구우면 줄바꿈이 LF로 바뀌어 바이트 수만 조금 줄고 내용은 같습니다
+- `docs/`(파이썬프로그래밍·웹프로그래밍·확률과통계·기초글쓰기 강의 PDF와 HWP 실습 25편)는 학교 수업 자료 원본이라 저장소에 넣지 않습니다. `.gitignore`의 `docs/` 규칙이 막고 있습니다
 
 ## 다음에 할 일
 
-- Google Sites 임베드를 2026-12-13 빌드로 바꿔 아이폰에서도 새 버전이 뜨게 하기
+- 아이폰에서 Google Sites 임베드에 4과목 화면이 뜨는지 확인 (사이트는 2026-12-13 20:10에 저장된 상태)
 - 기기 간 동기화가 필요해지면 Firebase 무료 플랜 연결 (지금은 기기별 localStorage)
 - 공개용 `QuestNote`를 GitHub Pages나 Vercel에 올려 포트폴리오 링크 만들기

@@ -1,0 +1,1948 @@
+{
+  "subjectId": "python-2026",
+  "title": "파이썬 손 코딩 실전 연습",
+  "subtitle": "Python프로그래밍 Lecture 1~13 + 실습과제(Turtle·Pillow·Pygame·tkinter) 빈칸 채우기 및 한 줄 작성",
+  "categories": [
+    "전체",
+    "기초·자료형",
+    "클래스·상속",
+    "파일·예외·모듈",
+    "함수형·이터레이터",
+    "NumPy·시각화",
+    "PIL·Pygame",
+    "GUI(tkinter)"
+  ],
+  "items": [
+    {
+      "id": "hc-py-01",
+      "category": "기초·자료형",
+      "mode": "blanks",
+      "ref": "Lecture 1 · p.3~6",
+      "title": "input() 형변환과 print() 서식 출력",
+      "prompt": "사용자로부터 정수 두 개를 입력받아 합계를 `%d` 서식 문자로 출력하도록 빈칸을 채우세요.",
+      "template": "a = {{0}}(input(\"첫 번째 숫자: \"))\nb = {{0}}(input(\"두 번째 숫자: \"))\nprint(\"합계 = {{1}}\" {{2}} (a + b))",
+      "blanks": [
+        {
+          "answer": "int",
+          "accept": [
+            "int"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "%d",
+          "accept": [
+            "%d"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "%",
+          "accept": [
+            "%"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "a = int(input(\"첫 번째 숫자: \"))\nb = int(input(\"두 번째 숫자: \"))\nprint(\"합계 = %d\" % (a + b))",
+      "explain": "`input()`은 항상 문자열(`str`)을 반환하므로 정수 덧셈을 위해 `int()`로 변환해야 하며, 정수 서식은 `%d`, 서식과 값 구분자는 `%`를 사용합니다."
+    },
+    {
+      "id": "hc-py-02",
+      "category": "기초·자료형",
+      "mode": "blanks",
+      "ref": "Lecture 1 · p.22",
+      "title": "함수 내부에서 전역 변수 수정 (global)",
+      "prompt": "함수 `func1()` 안에서 전역 변수 `a`의 값을 `10`으로 변경하도록 예약어를 채우세요.",
+      "template": "def func1():\n    {{0}} a\n    a = 10\n\na = 20\nfunc1()\nprint(a)  # 출력: {{1}}",
+      "blanks": [
+        {
+          "answer": "global",
+          "accept": [
+            "global"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "10",
+          "accept": [
+            "10"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "def func1():\n    global a\n    a = 10\n\na = 20\nfunc1()\nprint(a)  # 출력: 10",
+      "explain": "함수 내부에서 전역 변수를 수정하려면 반드시 `global 변수명`을 선언해야 합니다. 선언하지 않으면 지역 변수가 새로 만들어져 전역 변수 `a`는 `20`으로 유지됩니다."
+    },
+    {
+      "id": "hc-py-03",
+      "category": "기초·자료형",
+      "mode": "blanks",
+      "ref": "Lecture 1 · p.37",
+      "title": "조건부 리스트 컴프리헨션과 2차원 리스트 생성",
+      "prompt": "1~20 중 3의 배수 리스트와 3×4 크기의 0으로 채워진 2차원 리스트를 컴프리헨션으로 완성하세요.",
+      "template": "numList = [num {{0}} num in range(1, 21) {{1}} num % 3 == 0]\nlist2 = [[0 for _ in range({{2}})] for _ in range({{3}})]",
+      "blanks": [
+        {
+          "answer": "for",
+          "accept": [
+            "for"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "if",
+          "accept": [
+            "if"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "4",
+          "accept": [
+            "4"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "3",
+          "accept": [
+            "3"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "numList = [num for num in range(1, 21) if num % 3 == 0]\nlist2 = [[0 for _ in range(4)] for _ in range(3)]",
+      "explain": "리스트 컴프리헨션 기본 형식은 `[수식 for 항목 in 반복객체 if 조건식]`입니다. 3행 4열 2차원 리스트는 안쪽 루프가 열 개수(`4`), 바깥쪽 루프가 행 개수(`3`)입니다."
+    },
+    {
+      "id": "hc-py-04",
+      "category": "기초·자료형",
+      "mode": "blanks",
+      "ref": "Lecture 1 · p.41~42",
+      "title": "딕셔너리 안전 조회와 키·값 쌍 순회",
+      "prompt": "없는 키를 조회해도 오류가 나지 않는 메소드와 `(키, 값)` 튜플 쌍을 반환하는 메소드를 채우세요.",
+      "template": "student = {'학번': 1000, '이름': '홍길동'}\nprint(student.{{0}}('연락처'))  # None 반환\nfor k, v in student.{{1}}():\n    print(k, v)",
+      "blanks": [
+        {
+          "answer": "get",
+          "accept": [
+            "get"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "items",
+          "accept": [
+            "items"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "student = {'학번': 1000, '이름': '홍길동'}\nprint(student.get('연락처'))  # None 반환\nfor k, v in student.items():\n    print(k, v)",
+      "explain": "`d[없는키]`는 `KeyError`를 발생시키지만 `d.get(키)`는 `None`을 반환합니다. `items()`는 딕셔너리의 모든 `(키, 값)` 튜플 쌍을 반환합니다."
+    },
+    {
+      "id": "hc-py-05",
+      "category": "기초·자료형",
+      "mode": "blanks",
+      "ref": "Lecture 1 · p.45",
+      "title": "세트(set) 집합 연산자와 메소드",
+      "prompt": "두 세트의 교집합, 합집합, 차집합, 대칭 차집합 연산자를 빈칸에 채우세요.",
+      "template": "s1 = {1, 2, 3, 4, 5}\ns2 = {4, 5, 6, 7}\ninter = s1 {{0}} s2   # {4, 5}\nunion = s1 {{1}} s2   # {1, 2, 3, 4, 5, 6, 7}\ndiff  = s1 {{2}} s2   # {1, 2, 3}\nsym   = s1 {{3}} s2   # {1, 2, 3, 6, 7}",
+      "blanks": [
+        {
+          "answer": "&",
+          "accept": [
+            "&"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "|",
+          "accept": [
+            "|"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "-",
+          "accept": [
+            "-"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "^",
+          "accept": [
+            "^"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "s1 = {1, 2, 3, 4, 5}\ns2 = {4, 5, 6, 7}\ninter = s1 & s2   # {4, 5}\nunion = s1 | s2   # {1, 2, 3, 4, 5, 6, 7}\ndiff  = s1 - s2   # {1, 2, 3}\nsym   = s1 ^ s2   # {1, 2, 3, 6, 7}",
+      "explain": "세트의 집합 연산자는 교집합 `&`, 합집합 `|`, 차집합 `-`, 대칭 차집합 `^`입니다."
+    },
+    {
+      "id": "hc-py-06",
+      "category": "기초·자료형",
+      "mode": "blanks",
+      "ref": "Lecture 1 · p.48~50",
+      "title": "문자열 분리·검색 및 map 정수 일괄 변환",
+      "prompt": "문자열 리스트 `before`의 각 원소를 `int`로 일괄 변환하고, 문자열에서 부분 문자열을 안전하게 찾는 메소드를 채우세요.",
+      "template": "before = ['2022', '12', '31']\nafter = list({{0}}({{1}}, before))  # [2022, 12, 31]\ns = 'Python Programming'\npos = s.{{2}}('Java')  # 없으면 -1 반환",
+      "blanks": [
+        {
+          "answer": "map",
+          "accept": [
+            "map"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "int",
+          "accept": [
+            "int"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "find",
+          "accept": [
+            "find"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "before = ['2022', '12', '31']\nafter = list(map(int, before))  # [2022, 12, 31]\ns = 'Python Programming'\npos = s.find('Java')  # 없으면 -1 반환",
+      "explain": "`list(map(int, before))`로 문자열 리스트를 정수 리스트로 변환할 수 있으며, `find()`는 찾는 문자열이 없을 때 오류 대신 `-1`을 반환합니다(`index()`는 `ValueError`)."
+    },
+    {
+      "id": "hc-py-07",
+      "category": "기초·자료형",
+      "mode": "oneline",
+      "ref": "Lecture 1 · p.37",
+      "title": "한 줄 작성: 1~5 제곱 리스트 컴프리헨션",
+      "prompt": "리스트 컴프리헨션을 사용해 1부터 5까지 정수의 제곱(`[1, 4, 9, 16, 25]`)을 `numList` 변수에 저장하는 한 줄 코드를 작성하세요.",
+      "context": "# range(1, 6)과 변수명 num을 사용하세요.",
+      "accept": [
+        "numList = [num * num for num in range(1, 6)]",
+        "numList = [num ** 2 for num in range(1, 6)]"
+      ],
+      "caseInsensitive": false,
+      "solution": "numList = [num * num for num in range(1, 6)]",
+      "explain": "`[num * num for num in range(1, 6)]` 또는 `[num ** 2 for num in range(1, 6)]`으로 1~5의 제곱 리스트를 한 줄로 생성합니다."
+    },
+    {
+      "id": "hc-py-08",
+      "category": "기초·자료형",
+      "mode": "oneline",
+      "ref": "Lecture 1 · p.52",
+      "title": "한 줄 작성: 원소가 1개인 튜플 생성",
+      "prompt": "정수 `10` 하나만 원소로 갖는 튜플 `tt5`를 소괄호와 필수 기호를 사용해 한 줄로 선언하세요.",
+      "context": "# (10)은 int가 되므로 튜플이 되도록 올바르게 작성하세요.",
+      "accept": [
+        "tt5 = (10,)",
+        "tt5 = 10,"
+      ],
+      "caseInsensitive": false,
+      "solution": "tt5 = (10,)",
+      "explain": "원소가 1개인 튜플은 반드시 뒤에 쉼표(`,`)를 붙여 `tt5 = (10,)` 형태로 작성해야 `tuple` 타입이 됩니다."
+    },
+    {
+      "id": "hc-py-09",
+      "category": "클래스·상속",
+      "mode": "blanks",
+      "ref": "Lecture 2 · p.14",
+      "title": "Counter 클래스 생성자와 디폴트 매개변수",
+      "prompt": "초기값 생략 시 `0`으로 초기화되는 `Counter` 클래스의 생성자와 `increment()` 메소드를 완성하세요.",
+      "template": "class Counter:\n    def {{0}}(self, initValue={{1}}):\n        {{2}}.count = initValue\n    def increment(self):\n        self.count += 1",
+      "blanks": [
+        {
+          "answer": "__init__",
+          "accept": [
+            "__init__"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "0",
+          "accept": [
+            "0"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "self",
+          "accept": [
+            "self"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "class Counter:\n    def __init__(self, initValue=0):\n        self.count = initValue\n    def increment(self):\n        self.count += 1",
+      "explain": "파이썬 생성자 이름은 `__init__`이며 첫 번째 매개변수는 인스턴스 자신을 가리키는 `self`입니다. `initValue=0` 디폴트 매개변수로 인수 생략 시 `0`이 대입됩니다."
+    },
+    {
+      "id": "hc-py-10",
+      "category": "클래스·상속",
+      "mode": "blanks",
+      "ref": "Lecture 3 · p.8~9",
+      "title": "정보 은닉: BankAccount Private 변수와 입출금",
+      "prompt": "잔액 변수 `balance`를 외부에서 직접 접근할 수 없도록 private으로 선언하고 입금·출금 메소드를 완성하세요.",
+      "template": "class BankAccount:\n    def __init__(self):\n        self.{{0}} = 0\n    def deposit(self, amount):\n        self.{{0}} += amount\n        return self.{{0}}\n    def withdraw(self, amount):\n        self.{{0}} {{1}} amount\n        return self.{{0}}",
+      "blanks": [
+        {
+          "answer": "__balance",
+          "accept": [
+            "__balance"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "-=",
+          "accept": [
+            "-="
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "class BankAccount:\n    def __init__(self):\n        self.__balance = 0\n    def deposit(self, amount):\n        self.__balance += amount\n        return self.__balance\n    def withdraw(self, amount):\n        self.__balance -= amount\n        return self.__balance",
+      "explain": "인스턴스 변수명 앞에 언더스코어 2개(`__`)를 붙이면 private 변수가 되어 외부에서 직접 접근 시 `AttributeError`가 발생합니다."
+    },
+    {
+      "id": "hc-py-11",
+      "category": "클래스·상속",
+      "mode": "blanks",
+      "ref": "Lecture 3 · p.19",
+      "title": "클래스 변수 공유와 객체 시리얼 번호 부여",
+      "prompt": "모든 `Television` 인스턴스가 공유하는 클래스 변수 `serialNumber`를 증가시켜 각 객체의 `self.number`에 대입하세요.",
+      "template": "class Television:\n    serialNumber = 0\n    def __init__(self, channel, volume, on):\n        self.channel = channel\n        {{0}}.serialNumber += 1\n        {{1}}.number = {{0}}.serialNumber",
+      "blanks": [
+        {
+          "answer": "Television",
+          "accept": [
+            "Television"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "self",
+          "accept": [
+            "self"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "class Television:\n    serialNumber = 0\n    def __init__(self, channel, volume, on):\n        self.channel = channel\n        Television.serialNumber += 1\n        self.number = Television.serialNumber",
+      "explain": "클래스 변수는 `클래스명.변수명`(`Television.serialNumber`)으로 접근해 증가시켜야 모든 인스턴스가 공유하는 카운터가 정상 누적됩니다."
+    },
+    {
+      "id": "hc-py-12",
+      "category": "클래스·상속",
+      "mode": "blanks",
+      "ref": "Lecture 4 · p.5",
+      "title": "연산자 오버로딩: Vector2D 특수 메소드",
+      "prompt": "2차원 벡터의 덧셈(`+`), 동등 비교(`==`), 문자열 출력(`str()`) 특수 메소드를 완성하세요.",
+      "template": "class Vector2D:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def {{0}}(self, other):\n        return Vector2D(self.x + other.x, self.y + other.y)\n    def {{1}}(self, other):\n        return self.x == other.x and self.y == other.y\n    def {{2}}(self):\n        return '(%g, %g)' % (self.x, self.y)",
+      "blanks": [
+        {
+          "answer": "__add__",
+          "accept": [
+            "__add__"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "__eq__",
+          "accept": [
+            "__eq__"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "__str__",
+          "accept": [
+            "__str__"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "class Vector2D:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        return Vector2D(self.x + other.x, self.y + other.y)\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n    def __str__(self):\n        return '(%g, %g)' % (self.x, self.y)",
+      "explain": "`+`는 `__add__`, `==`는 `__eq__`, `print()`/`str()` 문자열 표현은 `__str__` 특수 메소드가 자동으로 호출됩니다."
+    },
+    {
+      "id": "hc-py-13",
+      "category": "클래스·상속",
+      "mode": "blanks",
+      "ref": "Lecture 7-1 · p.9",
+      "title": "상속 구현과 부모 생성자 super() 호출",
+      "prompt": "`Car` 클래스를 상속받는 `ElectricCar` 클래스에서 부모 생성자를 호출하고 `batterySize`를 초기화하세요.",
+      "template": "class ElectricCar({{0}}):\n    def __init__(self, make, model, color, price, batterySize):\n        {{1}}().__init__(make, model, color, price)\n        self.batterySize = batterySize",
+      "blanks": [
+        {
+          "answer": "Car",
+          "accept": [
+            "Car"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "super",
+          "accept": [
+            "super"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "class ElectricCar(Car):\n    def __init__(self, make, model, color, price, batterySize):\n        super().__init__(make, model, color, price)\n        self.batterySize = batterySize",
+      "explain": "상속은 `class 자식(부모):`로 선언하며, 자식 생성자에서 `super().__init__(...)`을 호출해야 부모의 인스턴스 변수가 정상 생성됩니다."
+    },
+    {
+      "id": "hc-py-14",
+      "category": "클래스·상속",
+      "mode": "blanks",
+      "ref": "Lecture 7-1 · p.24 & 30",
+      "title": "추상 메소드 예외 발생 & 오버라이딩 super() 재활용",
+      "prompt": "`Shape.getArea()`가 추상 메소드임을 알리는 예외를 발생시키고, `Manager.getSalary()`에서 부모 월급에 보너스를 더하세요.",
+      "template": "class Shape:\n    def getArea(self):\n        raise {{0}}(\"추상메소드입니다.\")\n\nclass Manager(Employee):\n    def getSalary(self):\n        salary = {{1}}().getSalary()\n        return salary + self.bonus",
+      "blanks": [
+        {
+          "answer": "NotImplementedError",
+          "accept": [
+            "NotImplementedError"
+          ],
+          "width": 21,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "super",
+          "accept": [
+            "super"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "class Shape:\n    def getArea(self):\n        raise NotImplementedError(\"추상메소드입니다.\")\n\nclass Manager(Employee):\n    def getSalary(self):\n        salary = super().getSalary()\n        return salary + self.bonus",
+      "explain": "부모 클래스에서 `raise NotImplementedError(...)`를 발생시키면 자식 클래스의 오버라이딩을 강제할 수 있으며, 오버라이딩된 메소드 안에서 `super().메소드()`로 부모 구현을 재활용합니다."
+    },
+    {
+      "id": "hc-py-15",
+      "category": "클래스·상속",
+      "mode": "oneline",
+      "ref": "Lecture 7-1 · p.17",
+      "title": "한 줄 작성: 상속 관계 포함 객체 타입 검사",
+      "prompt": "변수 `y`(`Dog` 인스턴스)가 `Animal` 클래스(또는 그 자식 클래스)의 인스턴스인지 검사해 출력하는 한 줄 코드를 작성하세요.",
+      "context": "# class Dog(Animal): pass\n# y = Dog()",
+      "accept": [
+        "print(isinstance(y, Animal))"
+      ],
+      "caseInsensitive": false,
+      "solution": "print(isinstance(y, Animal))",
+      "explain": "`isinstance(객체, 클래스)`는 상속 관계까지 고려해 자식 객체가 부모 클래스의 인스턴스인지 `True`/`False`로 판별합니다."
+    },
+    {
+      "id": "hc-py-16",
+      "category": "클래스·상속",
+      "mode": "oneline",
+      "ref": "Lecture 7-2 · p.4",
+      "title": "한 줄 작성: 다중 상속 메소드 탐색 순서(MRO) 출력",
+      "prompt": "다중 상속 클래스 `C`의 메소드 탐색 순서(Method Resolution Order) 리스트를 출력하는 한 줄 코드를 작성하세요.",
+      "context": "# class C(A, B): pass",
+      "accept": [
+        "print(C.mro())",
+        "print(C.__mro__)"
+      ],
+      "caseInsensitive": false,
+      "solution": "print(C.mro())",
+      "explain": "`C.mro()`를 호출하면 `[C, A, B, object]` 형태로 다중 상속 시 메소드 및 `super()` 탐색 순서를 확인할 수 있습니다."
+    },
+    {
+      "id": "hc-py-17",
+      "category": "파일·예외·모듈",
+      "mode": "blanks",
+      "ref": "Lecture 5 · p.5 & 14",
+      "title": "with 문으로 파일 자동 닫기 및 우측 개행 제거",
+      "prompt": "`input.txt`를 UTF-8 읽기 모드로 자동 닫히게 열고, 한 줄씩 읽어 우측 개행 문자(`\n`)를 제거해 출력하세요.",
+      "template": "{{0}} open(\"input.txt\", \"{{1}}\", encoding=\"utf-8\") {{2}} f:\n    for line in f:\n        print(line.{{3}}())",
+      "blanks": [
+        {
+          "answer": "with",
+          "accept": [
+            "with"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "r",
+          "accept": [
+            "r"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "as",
+          "accept": [
+            "as"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "rstrip",
+          "accept": [
+            "rstrip",
+            "strip"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "with open(\"input.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.rstrip())",
+      "explain": "`with open(...) as f:`는 블록이 끝나면 자동으로 `f.close()`를 호출합니다. 파일 각 줄 끝의 `\n`을 제거하려면 `line.rstrip()`을 사용합니다."
+    },
+    {
+      "id": "hc-py-18",
+      "category": "파일·예외·모듈",
+      "mode": "blanks",
+      "ref": "Lecture 6 · p.3",
+      "title": "Lab: sales.txt 매출 집계 후 summary.txt 출력",
+      "prompt": "파일에서 한 줄씩 매출액을 읽어 합계·개수를 구하고, 총매출과 평균 일매출을 문자열로 변환해 출력 파일에 기록하세요.",
+      "template": "line = infile.{{0}}()\nwhile line != \"\":\n    s = {{1}}(line)\n    total += s\n    count += 1\n    line = infile.{{0}}()\noutfile.{{2}}(\"총매출 = \" + {{3}}(total) + \"\\n\")",
+      "blanks": [
+        {
+          "answer": "readline",
+          "accept": [
+            "readline"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "int",
+          "accept": [
+            "int"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "write",
+          "accept": [
+            "write"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "str",
+          "accept": [
+            "str"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "line = infile.readline()\nwhile line != \"\":\n    s = int(line)\n    total += s\n    count += 1\n    line = infile.readline()\noutfile.write(\"총매출 = \" + str(total) + \"\\n\")",
+      "explain": "`readline()`은 파일 끝에서 ``을 반환합니다. 숫자 계산 전 `int(line)`, 파일 쓰기 `write()` 시에는 `str(total)` 변환이 필수입니다."
+    },
+    {
+      "id": "hc-py-19",
+      "category": "파일·예외·모듈",
+      "mode": "blanks",
+      "ref": "Lecture 6 · p.16~17",
+      "title": "try-except로 정수 입력 오류(ValueError) 처리",
+      "prompt": "사용자가 정수가 아닌 값을 입력해도 프로그램이 종료되지 않고 다시 입력받도록 예외 처리 문을 완성하세요.",
+      "template": "while True:\n    {{0}}:\n        n = int(input(\"숫자를 입력하시오: \"))\n        break\n    {{1}} {{2}}:\n        print(\"정수가 아닙니다. 다시 입력하시오.\")",
+      "blanks": [
+        {
+          "answer": "try",
+          "accept": [
+            "try"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "except",
+          "accept": [
+            "except"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "ValueError",
+          "accept": [
+            "ValueError"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "while True:\n    try:\n        n = int(input(\"숫자를 입력하시오: \"))\n        break\n    except ValueError:\n        print(\"정수가 아닙니다. 다시 입력하시오.\")",
+      "explain": "`int(\"23.5\")`처럼 변환할 수 없는 값이 전달되면 `ValueError`가 발생합니다. `try`/`except ValueError:`로 예외를 잡아 재입력을 유도합니다."
+    },
+    {
+      "id": "hc-py-20",
+      "category": "파일·예외·모듈",
+      "mode": "blanks",
+      "ref": "Lecture 6 · p.20~22",
+      "title": "try-except-else-finally 전체 실행 블록",
+      "prompt": "파일 쓰기 중 `IOError`를 잡고, 예외가 없을 때만 실행되는 블록과 예외 여부와 무관하게 파일을 닫는 블록을 채우세요.",
+      "template": "try:\n    f = open(\"test.txt\", \"w\")\n    f.write(\"테스트 데이터\")\nexcept {{0}}:\n    print(\"파일 입출력 오류\")\n{{1}}:\n    print(\"성공적으로 기록하였습니다.\")\n{{2}}:\n    f.close()",
+      "blanks": [
+        {
+          "answer": "IOError",
+          "accept": [
+            "IOError",
+            "OSError"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "else",
+          "accept": [
+            "else"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "finally",
+          "accept": [
+            "finally"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "try:\n    f = open(\"test.txt\", \"w\")\n    f.write(\"테스트 데이터\")\nexcept IOError:\n    print(\"파일 입출력 오류\")\nelse:\n    print(\"성공적으로 기록하였습니다.\")\nfinally:\n    f.close()",
+      "explain": "`else`는 `try`에서 예외가 전혀 없을 때만 실행되고, `finally`는 예외 발생 여부와 상관없이 무조건 마지막에 실행됩니다."
+    },
+    {
+      "id": "hc-py-21",
+      "category": "파일·예외·모듈",
+      "mode": "blanks",
+      "ref": "Lecture 10-2(1) · p.9",
+      "title": "fibo.py 직접 실행 분기와 sys.argv 인수 처리",
+      "prompt": "`python fibo.py 50`으로 직접 실행할 때만 명령행 첫 번째 인수(`50`)를 정수로 변환해 `fib()`를 호출하세요.",
+      "template": "if {{0}} == \"{{1}}\":\n    import sys\n    fib(int(sys.{{2}}[1]))",
+      "blanks": [
+        {
+          "answer": "__name__",
+          "accept": [
+            "__name__"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "__main__",
+          "accept": [
+            "__main__"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "argv",
+          "accept": [
+            "argv"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "if __name__ == \"__main__\":\n    import sys\n    fib(int(sys.argv[1]))",
+      "explain": "스크립트를 직접 실행하면 `__name__`이 `\"__main__\"`이 됩니다. `sys.argv[0]`은 파일명 `\"fibo.py\"`, `sys.argv[1]`은 전달된 인수 `\"50\"`입니다."
+    },
+    {
+      "id": "hc-py-22",
+      "category": "파일·예외·모듈",
+      "mode": "oneline",
+      "ref": "Lecture 10-2(1) · p.11",
+      "title": "한 줄 작성: copy 모듈 깊은 복사(deepcopy)",
+      "prompt": "리스트 `colors`의 객체까지 완전히 복제하는 깊은 복사본을 `clone` 변수에 저장하는 한 줄 코드를 작성하세요.",
+      "context": "import copy\ncolors = [\"red\", \"blue\", \"green\"]",
+      "accept": [
+        "clone = copy.deepcopy(colors)"
+      ],
+      "caseInsensitive": false,
+      "solution": "clone = copy.deepcopy(colors)",
+      "explain": "`copy.deepcopy(colors)`는 참조만 복사하는 얕은 복사와 달리 내부 객체까지 완전히 복제하므로 `clone[0]`을 수정해도 원본 `colors`가 변하지 않습니다."
+    },
+    {
+      "id": "hc-py-23",
+      "category": "파일·예외·모듈",
+      "mode": "oneline",
+      "ref": "Lecture 10-2(1) · p.12 & 19",
+      "title": "한 줄 작성: random 모듈로 리스트 원소 무작위 선택",
+      "prompt": "`myList = [\"head\", \"tail\"]`에서 원소 하나를 무작위로 뽑아 `coin` 변수에 저장하는 한 줄 코드를 작성하세요.",
+      "context": "import random\nmyList = [\"head\", \"tail\"]",
+      "accept": [
+        "coin = random.choice(myList)"
+      ],
+      "caseInsensitive": false,
+      "solution": "coin = random.choice(myList)",
+      "explain": "`random.choice(시퀀스)`는 리스트나 튜플에서 임의의 원소 1개를 선택해 반환합니다."
+    },
+    {
+      "id": "hc-py-24",
+      "category": "파일·예외·모듈",
+      "mode": "oneline",
+      "ref": "Lecture 10-2(1) · p.7",
+      "title": "한 줄 작성: 모듈에서 특정 함수만 직접 임포트",
+      "prompt": "`fibo` 모듈에서 `fib` 함수만 모듈명 접두사 없이 바로 호출할 수 있도록 임포트하는 한 줄 코드를 작성하세요.",
+      "context": "# 임포트 후 fib(1000) 형태로 바로 호출 가능해야 함",
+      "accept": [
+        "from fibo import fib"
+      ],
+      "caseInsensitive": false,
+      "solution": "from fibo import fib",
+      "explain": "`from 모듈명 import 함수명`을 사용하면 `fibo.fib()` 대신 `fib()`로 직접 호출할 수 있습니다."
+    },
+    {
+      "id": "hc-py-25",
+      "category": "함수형·이터레이터",
+      "mode": "blanks",
+      "ref": "Lecture 8 · p.14~16",
+      "title": "enumerate(start=1)와 zip() 시퀀스 묶기",
+      "prompt": "`seasons`에 1번부터 번호를 붙이고, `numbers`와 `slist`를 같은 인덱스끼리 튜플로 묶는 내장 함수를 채우세요.",
+      "template": "seasons = ['Spring', 'Summer', 'Fall', 'Winter']\nnumbered = list({{0}}(seasons, {{1}}=1))\npaired = list({{2}}([1, 2, 3, 4], ['one', 'two', 'three', 'four']))",
+      "blanks": [
+        {
+          "answer": "enumerate",
+          "accept": [
+            "enumerate"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "start",
+          "accept": [
+            "start"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "zip",
+          "accept": [
+            "zip"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "seasons = ['Spring', 'Summer', 'Fall', 'Winter']\nnumbered = list(enumerate(seasons, start=1))\npaired = list(zip([1, 2, 3, 4], ['one', 'two', 'three', 'four']))",
+      "explain": "`enumerate(시퀀스, start=1)`은 `(1, 'Spring')`처럼 시작 번호를 지정할 수 있고, `zip(a, b)`는 두 시퀀스의 같은 위치 원소를 튜플로 묶습니다."
+    },
+    {
+      "id": "hc-py-26",
+      "category": "함수형·이터레이터",
+      "mode": "blanks",
+      "ref": "Lecture 8 · p.22 & 24",
+      "title": "sorted() key 람다식과 내림차순 정렬",
+      "prompt": "`Student` 객체 리스트 `students`를 학번(`student.number`) 기준 내림차순으로 정렬하세요.",
+      "template": "res = {{0}}(students, {{1}}={{2}} student: student.number, {{3}}=True)",
+      "blanks": [
+        {
+          "answer": "sorted",
+          "accept": [
+            "sorted"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "key",
+          "accept": [
+            "key"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "lambda",
+          "accept": [
+            "lambda"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "reverse",
+          "accept": [
+            "reverse"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "res = sorted(students, key=lambda student: student.number, reverse=True)",
+      "explain": "`sorted()`의 `key` 매개변수에 정렬 기준을 반환하는 `lambda` 함수를 지정하고, 내림차순은 `reverse=True`를 설정합니다."
+    },
+    {
+      "id": "hc-py-27",
+      "category": "함수형·이터레이터",
+      "mode": "blanks",
+      "ref": "Lecture 9 · p.5~7",
+      "title": "filter() 짝수 추출과 functools.reduce() 누적 합",
+      "prompt": "`filter()`와 람다식으로 짝수만 추출하고, `functools.reduce()`로 `[1, 2, 3, 4]`의 누적 합을 구하세요.",
+      "template": "import {{0}}\nevens = list({{1}}(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6]))\ntotal = {{0}}.{{2}}(lambda x, y: x + y, [1, 2, 3, 4])",
+      "blanks": [
+        {
+          "answer": "functools",
+          "accept": [
+            "functools"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "filter",
+          "accept": [
+            "filter"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "reduce",
+          "accept": [
+            "reduce"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "import functools\nevens = list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6]))\ntotal = functools.reduce(lambda x, y: x + y, [1, 2, 3, 4])",
+      "explain": "`filter()`는 조건이 `True`인 항목만 걸러내며, `reduce()`는 Python 3에서 내장 함수가 아니므로 `import functools` 후 `functools.reduce()`로 호출합니다."
+    },
+    {
+      "id": "hc-py-28",
+      "category": "함수형·이터레이터",
+      "mode": "blanks",
+      "ref": "Lecture 10 · p.3",
+      "title": "사용자 정의 이터레이터 클래스 (MyCounter)",
+      "prompt": "`low`부터 `high`까지 숫자를 차례로 반환하고 범위를 넘으면 반복을 종료하는 이터레이터 클래스를 완성하세요.",
+      "template": "class MyCounter:\n    def __init__(self, low, high):\n        self.current, self.high = low, high\n    def {{0}}(self):\n        return self\n    def {{1}}(self):\n        if self.current > self.high:\n            raise {{2}}\n        self.current += 1\n        return self.current - 1",
+      "blanks": [
+        {
+          "answer": "__iter__",
+          "accept": [
+            "__iter__"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "__next__",
+          "accept": [
+            "__next__"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "StopIteration",
+          "accept": [
+            "StopIteration",
+            "StopIteration()"
+          ],
+          "width": 15,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "class MyCounter:\n    def __init__(self, low, high):\n        self.current, self.high = low, high\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current > self.high:\n            raise StopIteration\n        self.current += 1\n        return self.current - 1",
+      "explain": "이터레이터 클래스는 자신을 반환하는 `__iter__()`와 다음 값을 반환하고 끝에서 `StopIteration` 예외를 발생시키는 `__next__()`를 구현해야 합니다."
+    },
+    {
+      "id": "hc-py-29",
+      "category": "함수형·이터레이터",
+      "mode": "blanks",
+      "ref": "Lecture 10 · p.5~6",
+      "title": "yield 키워드를 이용한 제너레이터 함수",
+      "prompt": "`'first'`, `'second'`, `'third'`를 순서대로 생성하는 제너레이터 함수 `myGenerator()`를 완성하세요.",
+      "template": "def myGenerator():\n    {{0}} 'first'\n    {{0}} 'second'\n    {{0}} 'third'\n\nfor word in myGenerator():\n    print(word)",
+      "blanks": [
+        {
+          "answer": "yield",
+          "accept": [
+            "yield"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "def myGenerator():\n    yield 'first'\n    yield 'second'\n    yield 'third'\n\nfor word in myGenerator():\n    print(word)",
+      "explain": "제너레이터는 `return` 대신 `yield` 키워드를 사용해 함수로부터 간편하게 이터레이터를 생성하며, 호출될 때마다 이전 실행 상태를 이어서 다음 값을 반환합니다."
+    },
+    {
+      "id": "hc-py-30",
+      "category": "함수형·이터레이터",
+      "mode": "oneline",
+      "ref": "Lecture 9 · p.9",
+      "title": "한 줄 작성: map과 람다식으로 화씨→섭씨 변환",
+      "prompt": "`map()`과 람다식을 사용해 화씨 리스트 `f_temp`를 섭씨 리스트로 변환한 결과를 `c_temp`에 저장하세요 (공식: `(5.0/9.0)*(x-32.0)`).",
+      "context": "f_temp = [0, 10, 20, 30, 40, 50]\n# list() 변환 포함 또는 map 객체 반환 모두 가능 (변수명 x 사용)",
+      "accept": [
+        "c_temp = map(lambda x: (5.0/9.0)*(x-32.0), f_temp)",
+        "c_temp = list(map(lambda x: (5.0/9.0)*(x-32.0), f_temp))",
+        "c_temp = map(lambda x: (5/9)*(x-32), f_temp)",
+        "c_temp = list(map(lambda x: (5/9)*(x-32), f_temp))"
+      ],
+      "caseInsensitive": false,
+      "solution": "c_temp = list(map(lambda x: (5.0/9.0)*(x-32.0), f_temp))",
+      "explain": "Lecture 9 Lab처럼 `map(lambda x: (5.0/9.0)*(x-32.0), f_temp)`에 람다식을 전달해 별도 `def` 없이 온도를 일괄 변환합니다."
+    },
+    {
+      "id": "hc-py-31",
+      "category": "함수형·이터레이터",
+      "mode": "oneline",
+      "ref": "Lecture 9 · p.11",
+      "title": "한 줄 작성: 람다식으로 주문별 총액 튜플 리스트 생성",
+      "prompt": "`orders` 각 항목 `[주문번호, 물품, 수량, 단가]`에서 `(주문번호, 수량 * 단가)` 튜플 리스트를 `result`에 저장하세요.",
+      "context": "orders = [['1', '재킷', 5, 120000], ['2', '셔츠', 6, 24000]]\n# map과 lambda x 사용",
+      "accept": [
+        "result = list(map(lambda x: (x[0], x[2] * x[3]), orders))"
+      ],
+      "caseInsensitive": false,
+      "solution": "result = list(map(lambda x: (x[0], x[2] * x[3]), orders))",
+      "explain": "각 주문 `x`에서 주문번호는 `x[0]`, 수량은 `x[2]`, 품목당 가격은 `x[3]`이므로 `lambda x: (x[0], x[2] * x[3])`을 `map()`에 적용합니다."
+    },
+    {
+      "id": "hc-py-32",
+      "category": "함수형·이터레이터",
+      "mode": "oneline",
+      "ref": "Lecture 8 · p.20",
+      "title": "한 줄 작성: 대소문자 무시 단어 리스트 정렬",
+      "prompt": "문자열 `s`를 공백 기준 단어로 분리한 뒤 대소문자를 구분하지 않고(`str.lower`) 정렬해 `words` 변수에 저장하세요.",
+      "context": "s = 'The health know not of their health'",
+      "accept": [
+        "words = sorted(s.split(), key=str.lower)"
+      ],
+      "caseInsensitive": false,
+      "solution": "words = sorted(s.split(), key=str.lower)",
+      "explain": "`sorted(s.split(), key=str.lower)`처럼 `key`에 `str.lower` 함수를 괄호 없이 전달하면 대소문자 구분 없이 사전순 정렬됩니다."
+    },
+    {
+      "id": "hc-py-33",
+      "category": "NumPy·시각화",
+      "mode": "blanks",
+      "ref": "Lecture 11 · p.10",
+      "title": "Matplotlib 다중 선 그래프·범례·축 라벨",
+      "prompt": "서울(`Y1`)과 부산(`Y2`) 기온 선 그래프를 각각 범례 라벨과 함께 그리고 좌측 상단에 범례와 제목을 표시하세요.",
+      "template": "import matplotlib.pyplot as plt\nplt.{{0}}(X, Y1, {{1}}=\"Seoul\")\nplt.{{0}}(X, Y2, {{1}}=\"Busan\")\nplt.xlabel(\"day\")\nplt.ylabel(\"temperature\")\nplt.{{2}}(loc=\"upper left\")\nplt.{{3}}(\"Temperatures of Cities\")\nplt.show()",
+      "blanks": [
+        {
+          "answer": "plot",
+          "accept": [
+            "plot"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "label",
+          "accept": [
+            "label"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "legend",
+          "accept": [
+            "legend"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "title",
+          "accept": [
+            "title"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "import matplotlib.pyplot as plt\nplt.plot(X, Y1, label=\"Seoul\")\nplt.plot(X, Y2, label=\"Busan\")\nplt.xlabel(\"day\")\nplt.ylabel(\"temperature\")\nplt.legend(loc=\"upper left\")\nplt.title(\"Temperatures of Cities\")\nplt.show()",
+      "explain": "각 `plt.plot()`에 `label`을 지정하고 `plt.legend(loc=...)`를 호출해야 범례가 표시되며, 그래프 제목은 `plt.title()`로 설정합니다."
+    },
+    {
+      "id": "hc-py-34",
+      "category": "NumPy·시각화",
+      "mode": "blanks",
+      "ref": "Lecture 12 · p.15",
+      "title": "Lab: NumPy 배열 변환과 벡터화 BMI 계산",
+      "prompt": "키(`heights`)와 몸무게(`weights`) 리스트를 NumPy 배열로 변환한 뒤 브로드캐스팅으로 BMI(`몸무게 / 키²`)를 계산하세요.",
+      "template": "import numpy as np\nnp_heights = np.{{0}}(heights)\nnp_weights = np.{{0}}(weights)\nbmi = np_weights / (np_heights {{1}} 2)",
+      "blanks": [
+        {
+          "answer": "array",
+          "accept": [
+            "array"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "**",
+          "accept": [
+            "**"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "import numpy as np\nnp_heights = np.array(heights)\nnp_weights = np.array(weights)\nbmi = np_weights / (np_heights ** 2)",
+      "explain": "`np.array()`로 파이썬 리스트를 `ndarray`로 변환하면 반복문 없이 `np_weights / (np_heights ** 2)`로 모든 대상자의 BMI를 한 번에 계산합니다."
+    },
+    {
+      "id": "hc-py-35",
+      "category": "NumPy·시각화",
+      "mode": "blanks",
+      "ref": "Lecture 13 · p.2~6",
+      "title": "NumPy 난수 시드·균일분포·정규분포 생성",
+      "prompt": "재현성을 위해 시드를 `100`으로 고정하고, 균일분포 난수 5개와 평균 `10`, 표준편차 `2`인 정규분포 난수 5개를 생성하세요.",
+      "template": "np.random.{{0}}(100)\nu = np.random.{{1}}(5)          # [0, 1) 균일분포 5개\nn1 = 10 + 2 * np.random.{{2}}(5)  # 표준정규 변환\nn2 = np.random.{{3}}(10, 2, 5)    # 일반 정규분포 직접 지정",
+      "blanks": [
+        {
+          "answer": "seed",
+          "accept": [
+            "seed"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "rand",
+          "accept": [
+            "rand"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "randn",
+          "accept": [
+            "randn"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "normal",
+          "accept": [
+            "normal"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "np.random.seed(100)\nu = np.random.rand(5)          # [0, 1) 균일분포 5개\nn1 = 10 + 2 * np.random.randn(5)  # 표준정규 변환\nn2 = np.random.normal(10, 2, 5)    # 일반 정규분포 직접 지정",
+      "explain": "시드 고정은 `seed()`, 균일분포 `[0,1)`은 `rand()`, 표준정규 `N(0,1)`은 `randn()`, 임의 평균·표준편차 정규분포는 `normal(loc, scale, size)`입니다."
+    },
+    {
+      "id": "hc-py-36",
+      "category": "NumPy·시각화",
+      "mode": "blanks",
+      "ref": "Lecture 13 · p.9 & 19",
+      "title": "Lab: 잡음 신호(linspace+normal)와 MSE 오차 수식",
+      "prompt": "1~10 구간 100개 균등 데이터에 표준정규 잡음을 더하고, 예측값 `ypred`와 실제값 `y`의 MSE를 계산하세요.",
+      "template": "pure = np.{{0}}(1, 10, 100)\nnoise = np.random.normal(0, 1, 100)\nsignal = pure + noise\nMSE = (1 / n) * np.{{1}}(np.{{2}}(ypred - y))",
+      "blanks": [
+        {
+          "answer": "linspace",
+          "accept": [
+            "linspace"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "sum",
+          "accept": [
+            "sum"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "square",
+          "accept": [
+            "square"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "pure = np.linspace(1, 10, 100)\nnoise = np.random.normal(0, 1, 100)\nsignal = pure + noise\nMSE = (1 / n) * np.sum(np.square(ypred - y))",
+      "explain": "`np.linspace(1, 10, 100)`은 양 끝점을 포함해 균등 간격 100개를 생성하며, MSE 공식은 `(1/n) * np.sum(np.square(ypred - y))`입니다."
+    },
+    {
+      "id": "hc-py-37",
+      "category": "NumPy·시각화",
+      "mode": "blanks",
+      "ref": "Lecture 13 · p.12 & 22~23",
+      "title": "2차원 NumPy 배열 열별 평균(axis=0)·슬라이싱·논리 인덱싱",
+      "prompt": "성적 배열 `scores`의 과목(열)별 평균, 3×3 배열 `a`의 0~1행·1~2열 부분 배열, 5 초과 원소만 추출하는 코드를 완성하세요.",
+      "template": "col_avg = scores.{{0}}({{1}}=0)\nsub = a[{{2}}, {{3}}]\nbig = a[a {{4}} 5]",
+      "blanks": [
+        {
+          "answer": "mean",
+          "accept": [
+            "mean"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "axis",
+          "accept": [
+            "axis"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "0:2",
+          "accept": [
+            "0:2",
+            ":2"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "1:3",
+          "accept": [
+            "1:3",
+            "1:"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": ">",
+          "accept": [
+            ">"
+          ],
+          "width": 4,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "col_avg = scores.mean(axis=0)\nsub = a[0:2, 1:3]\nbig = a[a > 5]",
+      "explain": "`axis=0`은 행 방향을 따라 내려가며 집계하므로 각 열(과목)의 평균을 구합니다. 2D 슬라이싱은 `a[행범위, 열범위]`이며, `a[a > 5]`는 조건을 만족하는 원소만 1차원 배열로 추출합니다."
+    },
+    {
+      "id": "hc-py-38",
+      "category": "NumPy·시각화",
+      "mode": "blanks",
+      "ref": "Lecture 13 · p.28~30",
+      "title": "NumPy 선형대수: 전치·역행렬·행렬 곱·연립방정식",
+      "prompt": "행렬 `x`의 전치, 역행렬, 두 행렬의 곱, 그리고 연립방정식 `a·x = b`의 해를 구하는 코드를 완성하세요.",
+      "template": "xt = x.{{0}}()\ninv_x = np.linalg.{{1}}(x)\nprod = np.{{2}}(x, inv_x)\nsol = np.linalg.{{3}}(a, b)",
+      "blanks": [
+        {
+          "answer": "transpose",
+          "accept": [
+            "transpose"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "inv",
+          "accept": [
+            "inv"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "dot",
+          "accept": [
+            "dot"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "solve",
+          "accept": [
+            "solve"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "xt = x.transpose()\ninv_x = np.linalg.inv(x)\nprod = np.dot(x, inv_x)\nsol = np.linalg.solve(a, b)",
+      "explain": "전치는 `x.transpose()`(또는 속성 `x.T`), 역행렬은 `np.linalg.inv(x)`, 행렬 곱셈은 `np.dot(x, y)`, 선형 연립방정식 풀이는 `np.linalg.solve(a, b)`를 사용합니다."
+    },
+    {
+      "id": "hc-py-39",
+      "category": "NumPy·시각화",
+      "mode": "oneline",
+      "ref": "Lecture 13 · p.21",
+      "title": "한 줄 작성: NumPy 논리적(불리언) 인덱싱",
+      "prompt": "NumPy 배열 `ages`에서 `20`보다 큰 값만 논리적 인덱싱으로 추출해 `adults` 변수에 저장하는 한 줄 코드를 작성하세요.",
+      "context": "ages = np.array([18, 19, 25, 30, 28])",
+      "accept": [
+        "adults = ages[ages > 20]"
+      ],
+      "caseInsensitive": false,
+      "solution": "adults = ages[ages > 20]",
+      "explain": "`ages > 20`이 불리언 배열 `[False, False, True, True, True]`를 만들고, 이를 대괄호 인덱스로 넘겨 `True` 위치 원소만 추출합니다."
+    },
+    {
+      "id": "hc-py-40",
+      "category": "NumPy·시각화",
+      "mode": "oneline",
+      "ref": "Lecture 11 · p.13",
+      "title": "한 줄 작성: Matplotlib 3차원 그래프 축(axis) 생성",
+      "prompt": "`plt.axes()`를 호출해 3차원 투영(`'3d'`) 축 객체를 `axis` 변수에 생성하는 한 줄 코드를 작성하세요.",
+      "context": "import matplotlib.pyplot as plt",
+      "accept": [
+        "axis = plt.axes(projection='3d')"
+      ],
+      "caseInsensitive": false,
+      "solution": "axis = plt.axes(projection='3d')",
+      "explain": "`axis = plt.axes(projection='3d')`로 3D 축을 얻은 뒤 `axis.plot3D(X, Y, Z)`로 3차원 곡선을 그립니다."
+    },
+    {
+      "id": "hc-py-41",
+      "category": "기초·자료형",
+      "mode": "blanks",
+      "ref": "실습 · money.py & lab04-06",
+      "title": "동전 교환기(몫·나머지)와 math.gcd 최대공약수",
+      "prompt": "500원 동전 개수와 남은 금액을 갱신하고, 두 수의 최대공약수로 선물 상자 개수를 구하세요.",
+      "template": "import math\nc500 = money {{0}} 500\nmoney = money {{1}} 500\nboxes = math.{{2}}(gloves, balls)",
+      "blanks": [
+        {
+          "answer": "//",
+          "accept": [
+            "//"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "%",
+          "accept": [
+            "%"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "gcd",
+          "accept": [
+            "gcd"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "import math\nc500 = money // 500\nmoney = money % 500\nboxes = math.gcd(gloves, balls)",
+      "explain": "동전 개수는 정수 몫 `//`, 남은 잔돈은 나머지 `%` 연산자로 구하며 최대공약수는 `math.gcd(a, b)`를 사용합니다."
+    },
+    {
+      "id": "hc-py-42",
+      "category": "기초·자료형",
+      "mode": "oneline",
+      "ref": "실습 · lab08-04.py",
+      "title": "한 줄 작성: 비밀번호 길이·영숫자 규칙 검증",
+      "prompt": "문자열 `pwd`의 길이가 8 이상이고 영문자·숫자로만 이루어졌는지(`isalnum`) 검사하는 조건식을 `ok`에 저장하세요.",
+      "context": "# pwd = input('비밀번호: ')",
+      "accept": [
+        "ok = len(pwd) >= 8 and pwd.isalnum()",
+        "ok = pwd.isalnum() and len(pwd) >= 8",
+        "ok = (len(pwd) >= 8) and pwd.isalnum()",
+        "ok = (len(pwd) >= 8 and pwd.isalnum())",
+        "ok = pwd.isalnum() and (len(pwd) >= 8)",
+        "ok = (pwd.isalnum() and len(pwd) >= 8)"
+      ],
+      "caseInsensitive": false,
+      "solution": "ok = len(pwd) >= 8 and pwd.isalnum()",
+      "explain": "`len(pwd) >= 8`로 최소 길이를, `pwd.isalnum()`으로 영문자·숫자 구성 여부를 검사합니다."
+    },
+    {
+      "id": "hc-py-43",
+      "category": "파일·예외·모듈",
+      "mode": "blanks",
+      "ref": "실습 · lab08-03.py",
+      "title": "datetime과 timedelta로 100일 기념일 계산",
+      "prompt": "현재 시각을 구하고 `timedelta`를 더해 100일 뒤 날짜를 계산하는 코드를 완성하세요.",
+      "template": "from datetime import datetime, {{0}}\nnowDate = datetime.{{1}}()\nafterDate = nowDate + {{0}}({{2}}=100)",
+      "blanks": [
+        {
+          "answer": "timedelta",
+          "accept": [
+            "timedelta"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "now",
+          "accept": [
+            "now"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "days",
+          "accept": [
+            "days"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "from datetime import datetime, timedelta\nnowDate = datetime.now()\nafterDate = nowDate + timedelta(days=100)",
+      "explain": "`datetime.now()`로 현재 날짜·시각을 얻고 `timedelta(days=100)`을 더해 100일 후 날짜를 구합니다."
+    },
+    {
+      "id": "hc-py-44",
+      "category": "파일·예외·모듈",
+      "mode": "blanks",
+      "ref": "실습 · lab09-03 & lab09-04",
+      "title": "파일 시저 암호화·복호화 (ord & chr)",
+      "prompt": "각 문자의 유니코드 값에 100을 더해 암호화 문자열을 만들고, 반대로 100을 빼서 복호화하도록 빈칸을 채우세요.",
+      "template": "for ch in inStr:\n    num = {{0}}(ch) + 100\n    secure += {{1}}(num)\n# 복호화\nfor ch in secure:\n    original += {{1}}({{0}}(ch) - 100)",
+      "blanks": [
+        {
+          "answer": "ord",
+          "accept": [
+            "ord"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "chr",
+          "accept": [
+            "chr"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "for ch in inStr:\n    num = ord(ch) + 100\n    secure += chr(num)\n# 복호화\nfor ch in secure:\n    original += chr(ord(ch) - 100)",
+      "explain": "`ord(ch)`는 문자를 유니코드 정수로, `chr(num)`은 정수를 다시 문자로 변환합니다."
+    },
+    {
+      "id": "hc-py-45",
+      "category": "PIL·Pygame",
+      "mode": "blanks",
+      "ref": "실습 11장 · ex11-1~4",
+      "title": "Pillow 이미지 열기·좌우 반전·회전(잘림 방지)·저장",
+      "prompt": "이미지를 열어 좌우 반전하고 모서리가 잘리지 않게 45도 회전한 뒤 저장하세요.",
+      "template": "from PIL import Image\nimg = Image.{{0}}(\"picture01.jpg\")\nimg = img.{{1}}(Image.{{2}})\nimg = img.rotate(45, {{3}}=True)\nimg.{{4}}(\"output01.jpg\")",
+      "blanks": [
+        {
+          "answer": "open",
+          "accept": [
+            "open"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "transpose",
+          "accept": [
+            "transpose"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "FLIP_LEFT_RIGHT",
+          "accept": [
+            "FLIP_LEFT_RIGHT"
+          ],
+          "width": 17,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "expand",
+          "accept": [
+            "expand"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "save",
+          "accept": [
+            "save"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "from PIL import Image\nimg = Image.open(\"picture01.jpg\")\nimg = img.transpose(Image.FLIP_LEFT_RIGHT)\nimg = img.rotate(45, expand=True)\nimg.save(\"output01.jpg\")",
+      "explain": "PIL에서 열기는 `Image.open()`, 좌우 반전은 `transpose(Image.FLIP_LEFT_RIGHT)`, 잘림 없는 회전은 `rotate(45, expand=True)`, 저장은 `save()`입니다."
+    },
+    {
+      "id": "hc-py-46",
+      "category": "PIL·Pygame",
+      "mode": "blanks",
+      "ref": "실습 11장 · ex11-6~8",
+      "title": "Pillow 밝기 조절(ImageEnhance)과 흑백 변환(ImageOps)",
+      "prompt": "이미지를 3배 밝게 만들고, 다른 이미지는 흑백 사진으로 변환하세요.",
+      "template": "from PIL import ImageEnhance, ImageOps\nbright_img = ImageEnhance.{{0}}(img).{{1}}(3.0)\ngray_img = ImageOps.{{2}}(img)",
+      "blanks": [
+        {
+          "answer": "Brightness",
+          "accept": [
+            "Brightness"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "enhance",
+          "accept": [
+            "enhance"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "grayscale",
+          "accept": [
+            "grayscale"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "from PIL import ImageEnhance, ImageOps\nbright_img = ImageEnhance.Brightness(img).enhance(3.0)\ngray_img = ImageOps.grayscale(img)",
+      "explain": "밝기 조절은 `ImageEnhance.Brightness(img).enhance(배율)`(`>1` 밝게, `<1` 어둡게), 흑백 변환은 `ImageOps.grayscale(img)`입니다."
+    },
+    {
+      "id": "hc-py-47",
+      "category": "PIL·Pygame",
+      "mode": "blanks",
+      "ref": "실습 11장 · ex11-9~11",
+      "title": "Pillow 필터 효과 3종 (엠보싱·스케치·경계선)",
+      "prompt": "`img.filter()`에 엠보싱, 연필 스케치(윤곽), 경계선 추출 필터 상수를 채우세요.",
+      "template": "from PIL import ImageFilter\nimg1 = img.{{0}}(ImageFilter.{{1}})      # 엠보싱\nimg2 = img.{{0}}(ImageFilter.{{2}})      # 연필 스케치\nimg3 = img.{{0}}(ImageFilter.{{3}})   # 경계선 추출",
+      "blanks": [
+        {
+          "answer": "filter",
+          "accept": [
+            "filter"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "EMBOSS",
+          "accept": [
+            "EMBOSS"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "CONTOUR",
+          "accept": [
+            "CONTOUR"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "FIND_EDGES",
+          "accept": [
+            "FIND_EDGES"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "from PIL import ImageFilter\nimg1 = img.filter(ImageFilter.EMBOSS)      # 엠보싱\nimg2 = img.filter(ImageFilter.CONTOUR)      # 연필 스케치\nimg3 = img.filter(ImageFilter.FIND_EDGES)   # 경계선 추출",
+      "explain": "`ImageFilter` 3대 실습 필터는 `EMBOSS`(엠보싱), `CONTOUR`(연필 스케치), `FIND_EDGES`(경계선 추출)입니다."
+    },
+    {
+      "id": "hc-py-48",
+      "category": "PIL·Pygame",
+      "mode": "blanks",
+      "ref": "실습 11장 · code11-1~3",
+      "title": "Pygame 초기화·화면 생성·이미지 로드 및 크기 조절",
+      "prompt": "Pygame을 초기화하고 500×700 창을 만든 뒤 `turtle.png`를 불러와 100×100 크기로 조절하세요.",
+      "template": "import pygame\npygame.{{0}}()\nmonitor = pygame.display.{{1}}((500, 700))\nturtle = pygame.image.{{2}}('turtle.png')\nturtle = pygame.transform.{{3}}(turtle, (100, 100))",
+      "blanks": [
+        {
+          "answer": "init",
+          "accept": [
+            "init"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "set_mode",
+          "accept": [
+            "set_mode"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "load",
+          "accept": [
+            "load"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "scale",
+          "accept": [
+            "scale"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "import pygame\npygame.init()\nmonitor = pygame.display.set_mode((500, 700))\nturtle = pygame.image.load('turtle.png')\nturtle = pygame.transform.scale(turtle, (100, 100))",
+      "explain": "`pygame.init()` → `display.set_mode((w, h))` → `image.load()` → `transform.scale(img, (w, h))` 순서로 게임 화면과 스프라이트를 준비합니다."
+    },
+    {
+      "id": "hc-py-49",
+      "category": "PIL·Pygame",
+      "mode": "blanks",
+      "ref": "실습 11장 · code11-3~4",
+      "title": "Pygame 렌더링(blit·update)과 창 종료(QUIT) 처리",
+      "prompt": "배경을 채우고 거북이를 `(tx, ty)`에 그린 뒤 화면을 갱신하고, 창 닫기 이벤트 시 정상 종료하세요.",
+      "template": "monitor.fill(color)\nmonitor.{{0}}(turtle, (tx, ty))\npygame.display.{{1}}()\nfor e in pygame.event.{{2}}():\n    if e.type in [pygame.{{3}}]:\n        pygame.quit()\n        sys.exit()",
+      "blanks": [
+        {
+          "answer": "blit",
+          "accept": [
+            "blit"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "update",
+          "accept": [
+            "update"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "get",
+          "accept": [
+            "get"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "QUIT",
+          "accept": [
+            "QUIT"
+          ],
+          "width": 6,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "monitor.fill(color)\nmonitor.blit(turtle, (tx, ty))\npygame.display.update()\nfor e in pygame.event.get():\n    if e.type in [pygame.QUIT]:\n        pygame.quit()\n        sys.exit()",
+      "explain": "이미지 출력은 `monitor.blit()`, 화면 반영은 `pygame.display.update()`, 이벤트 조회는 `pygame.event.get()`, 창 닫기 상수는 `pygame.QUIT`입니다."
+    },
+    {
+      "id": "hc-py-50",
+      "category": "PIL·Pygame",
+      "mode": "blanks",
+      "ref": "실습 11장 · code11-4 & lab11-2",
+      "title": "Pygame 키보드 이동(KEYDOWN)과 스페이스바 순간이동",
+      "prompt": "키보드가 눌렸을 때 왼쪽 화살표는 `tx -= 10`, 스페이스바는 화면 내 무작위 좌표로 이동하게 완성하세요.",
+      "template": "if e.type in [pygame.{{0}}]:\n    if e.key == pygame.{{1}}:\n        tx -= 10\n    elif e.key == pygame.{{2}}:\n        tx = random.randint(0, 500)",
+      "blanks": [
+        {
+          "answer": "KEYDOWN",
+          "accept": [
+            "KEYDOWN"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "K_LEFT",
+          "accept": [
+            "K_LEFT"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "K_SPACE",
+          "accept": [
+            "K_SPACE"
+          ],
+          "width": 9,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "if e.type in [pygame.KEYDOWN]:\n    if e.key == pygame.K_LEFT:\n        tx -= 10\n    elif e.key == pygame.K_SPACE:\n        tx = random.randint(0, 500)",
+      "explain": "키 누름 이벤트 타입은 `pygame.KEYDOWN`, 방향키는 `K_LEFT`/`K_RIGHT`/`K_UP`/`K_DOWN`, 스페이스바는 `K_SPACE`입니다."
+    },
+    {
+      "id": "hc-py-51",
+      "category": "PIL·Pygame",
+      "mode": "oneline",
+      "ref": "실습 11장 · ex11-5.py",
+      "title": "한 줄 작성: Pillow 이미지 좌표 영역 잘라내기(crop)",
+      "prompt": "`img`에서 왼쪽 위 `(100, 100)`부터 오른쪽 아래 `(600, 600)` 영역을 잘라 `img`에 다시 저장하는 한 줄 코드를 작성하세요.",
+      "context": "# crop()의 좌표 인자는 4원소 튜플로 전달해야 합니다.",
+      "accept": [
+        "img = img.crop((100, 100, 600, 600))"
+      ],
+      "caseInsensitive": false,
+      "solution": "img = img.crop((100, 100, 600, 600))",
+      "explain": "`img.crop((100, 100, 600, 600))`처럼 `(left, upper, right, lower)` 튜플 하나를 인자로 전달합니다."
+    },
+    {
+      "id": "hc-py-52",
+      "category": "PIL·Pygame",
+      "mode": "oneline",
+      "ref": "실습 · lab05-03 & ex06-01",
+      "title": "한 줄 작성: Turtle 거북이 현재 X 좌표 조회",
+      "prompt": "현재 거북이의 X 좌표를 조회해 `curX` 변수에 저장하는 한 줄 코드를 작성하세요.",
+      "context": "import turtle",
+      "accept": [
+        "curX = turtle.xcor()"
+      ],
+      "caseInsensitive": false,
+      "solution": "curX = turtle.xcor()",
+      "explain": "거북이의 현재 X, Y 좌표는 각각 `turtle.xcor()`와 `turtle.ycor()`로 조회합니다."
+    },
+    {
+      "id": "hc-py-53",
+      "category": "GUI(tkinter)",
+      "mode": "blanks",
+      "ref": "실습 12장 · code12-01~02",
+      "title": "tkinter 윈도우 생성·크기 설정·크기 고정·이벤트 루프",
+      "prompt": "500×200 크기의 고정 창을 만들고 메인 이벤트 루프를 실행하는 기본 뼈대를 완성하세요.",
+      "template": "from tkinter import *\nroot = {{0}}()\nroot.title(\"창조절 연습\")\nroot.{{1}}(\"500x200\")\nroot.{{2}}(width=False, height=False)\nroot.{{3}}()",
+      "blanks": [
+        {
+          "answer": "Tk",
+          "accept": [
+            "Tk"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "geometry",
+          "accept": [
+            "geometry"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "resizable",
+          "accept": [
+            "resizable"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "mainloop",
+          "accept": [
+            "mainloop"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "from tkinter import *\nroot = Tk()\nroot.title(\"창조절 연습\")\nroot.geometry(\"500x200\")\nroot.resizable(width=False, height=False)\nroot.mainloop()",
+      "explain": "tkinter 기본 창은 `Tk()`로 생성하고 `geometry(\"가로x세로\")`, `resizable(width=False, height=False)`, 마지막에 `mainloop()`로 실행합니다."
+    },
+    {
+      "id": "hc-py-54",
+      "category": "GUI(tkinter)",
+      "mode": "blanks",
+      "ref": "실습 12장 · code12-04~05",
+      "title": "tkinter Checkbutton과 IntVar 상태 확인 및 메시지박스",
+      "prompt": "체크버튼 상태를 정수 변수 `chk`에 연동하고, 해제 상태(`0`)일 때 알림창을 띄우세요.",
+      "template": "from tkinter import messagebox\ndef myFunc():\n    if chk.{{0}}() == 0:\n        messagebox.{{1}}(\" \", \"체크버튼 OFF네요\")\nchk = {{2}}()\ncb1 = Checkbutton(root, text=\"클릭하세요\", {{3}}=chk, command=myFunc)\ncb1.pack()",
+      "blanks": [
+        {
+          "answer": "get",
+          "accept": [
+            "get"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "showinfo",
+          "accept": [
+            "showinfo"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "IntVar",
+          "accept": [
+            "IntVar"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "variable",
+          "accept": [
+            "variable"
+          ],
+          "width": 10,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "from tkinter import messagebox\ndef myFunc():\n    if chk.get() == 0:\n        messagebox.showinfo(\" \", \"체크버튼 OFF네요\")\nchk = IntVar()\ncb1 = Checkbutton(root, text=\"클릭하세요\", variable=chk, command=myFunc)\ncb1.pack()",
+      "explain": "체크버튼과 라디오버튼은 `IntVar()` 객체를 `variable=` 옵션으로 연결하고 `.get()`으로 현재 상태를 읽습니다."
+    },
+    {
+      "id": "hc-py-55",
+      "category": "GUI(tkinter)",
+      "mode": "blanks",
+      "ref": "실습 12장 · code12-06",
+      "title": "tkinter Radiobutton 그룹화와 Label 동적 텍스트 변경",
+      "prompt": "같은 `IntVar`로 라디오버튼을 묶고, 선택 시 `label1`의 텍스트를 `\"벤츠\"`로 변경하세요.",
+      "template": "def myFunc():\n    if myVar.get() == 1:\n        label1.{{0}}(text=\"벤츠\")\nmyVar = IntVar()\nrb1 = {{1}}(root, text=\"벤츠\", variable=myVar, {{2}}=1, command=myFunc)\nrb1.pack()",
+      "blanks": [
+        {
+          "answer": "configure",
+          "accept": [
+            "configure",
+            "config"
+          ],
+          "width": 11,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "Radiobutton",
+          "accept": [
+            "Radiobutton"
+          ],
+          "width": 13,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "value",
+          "accept": [
+            "value"
+          ],
+          "width": 7,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "def myFunc():\n    if myVar.get() == 1:\n        label1.configure(text=\"벤츠\")\nmyVar = IntVar()\nrb1 = Radiobutton(root, text=\"벤츠\", variable=myVar, value=1, command=myFunc)\nrb1.pack()",
+      "explain": "라디오버튼은 같은 `variable`에 서로 다른 `value`를 지정해 택1 그룹으로 묶으며, 위젯 속성 동적 변경은 `.configure(text=...)`를 사용합니다."
+    },
+    {
+      "id": "hc-py-56",
+      "category": "GUI(tkinter)",
+      "mode": "blanks",
+      "ref": "실습 12장 · gui-calc-1 & gui-calc-3",
+      "title": "GUI 계산기: Entry 읽기·지우기·삽입과 grid 열 병합",
+      "prompt": "결과 입력창 `eResult`의 기존 내용을 모두 지우고 합계를 삽입한 뒤, 3행 0열에서 4칸 병합 배치하세요.",
+      "template": "num1 = float(e1.{{0}}())\nnum2 = float(e2.{{0}}())\neResult.{{1}}(0, {{2}})\neResult.{{3}}(0, str(num1 + num2))\neResult.grid(row=3, column=0, {{4}}=4)",
+      "blanks": [
+        {
+          "answer": "get",
+          "accept": [
+            "get"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "delete",
+          "accept": [
+            "delete"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "END",
+          "accept": [
+            "END"
+          ],
+          "width": 5,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "insert",
+          "accept": [
+            "insert"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "columnspan",
+          "accept": [
+            "columnspan"
+          ],
+          "width": 12,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "num1 = float(e1.get())\nnum2 = float(e2.get())\neResult.delete(0, END)\neResult.insert(0, str(num1 + num2))\neResult.grid(row=3, column=0, columnspan=4)",
+      "explain": "`Entry`는 `get()`으로 읽고 `delete(0, END)`로 비운 뒤 `insert(0, 값)`으로 채우며, `grid()`에서 가로 여러 열 병합은 `columnspan`입니다."
+    },
+    {
+      "id": "hc-py-57",
+      "category": "GUI(tkinter)",
+      "mode": "blanks",
+      "ref": "실습 12장 · code12-16~17",
+      "title": "tkinter 메뉴바 연결·드롭다운·항목·구분선 추가",
+      "prompt": "`root`에 메인 메뉴를 연결하고 '파일' 드롭다운 메뉴에 '열기' 항목과 구분선을 추가하세요.",
+      "template": "mainMenu = Menu(root)\nroot.{{0}}(menu=mainMenu)\nfileMenu = Menu(mainMenu)\nmainMenu.{{1}}(label=\"파일\", menu=fileMenu)\nfileMenu.{{2}}(label=\"열기\", command=func_open)\nfileMenu.{{3}}()",
+      "blanks": [
+        {
+          "answer": "config",
+          "accept": [
+            "config",
+            "configure"
+          ],
+          "width": 8,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "add_cascade",
+          "accept": [
+            "add_cascade"
+          ],
+          "width": 13,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "add_command",
+          "accept": [
+            "add_command"
+          ],
+          "width": 13,
+          "caseInsensitive": false
+        },
+        {
+          "answer": "add_separator",
+          "accept": [
+            "add_separator"
+          ],
+          "width": 15,
+          "caseInsensitive": false
+        }
+      ],
+      "solution": "mainMenu = Menu(root)\nroot.config(menu=mainMenu)\nfileMenu = Menu(mainMenu)\nmainMenu.add_cascade(label=\"파일\", menu=fileMenu)\nfileMenu.add_command(label=\"열기\", command=func_open)\nfileMenu.add_separator()",
+      "explain": "메뉴바 장착은 `root.config(menu=mainMenu)`, 상위 드롭다운은 `add_cascade`, 실행 항목은 `add_command`, 구분선은 `add_separator()`입니다."
+    },
+    {
+      "id": "hc-py-58",
+      "category": "GUI(tkinter)",
+      "mode": "oneline",
+      "ref": "실습 12장 · code12-10-2.py",
+      "title": "한 줄 작성: pack()으로 위쪽 정렬·가로 채우기·여백 10",
+      "prompt": "`button1`을 위쪽(`TOP`) 정렬, 가로 폭 채우기(`X`), 가로/세로 바깥 여백 각 `10`으로 `pack()` 배치하는 한 줄 코드를 작성하세요.",
+      "context": "# 옵션 순서: side, fill, padx, pady",
+      "accept": [
+        "button1.pack(side=TOP, fill=X, padx=10, pady=10)",
+        "button1.pack(side=TOP, padx=10, pady=10, fill=X)",
+        "button1.pack(fill=X, side=TOP, padx=10, pady=10)",
+        "button1.pack(side=\"top\", fill=\"x\", padx=10, pady=10)",
+        "button1.pack(side=\"top\", padx=10, pady=10, fill=\"x\")",
+        "button1.pack(side=TOP, fill=X, pady=10, padx=10)"
+      ],
+      "caseInsensitive": false,
+      "solution": "button1.pack(side=TOP, fill=X, padx=10, pady=10)",
+      "explain": "`pack(side=TOP, fill=X, padx=10, pady=10)`으로 수직 배치하면서 가로 폭을 채우고 상하좌우 10px 여백을 줍니다."
+    },
+    {
+      "id": "hc-py-59",
+      "category": "GUI(tkinter)",
+      "mode": "oneline",
+      "ref": "실습 12장 · code12-18.py",
+      "title": "한 줄 작성: simpledialog 정수 입력 대화상자",
+      "prompt": "제목 `\"숫자 입력\"`, 안내문 `\"주사위 숫자\"`, 범위 `minvalue=1`, `maxvalue=6`인 정수 입력 대화상자를 띄워 `value`에 저장하세요.",
+      "context": "from tkinter.simpledialog import *",
+      "accept": [
+        "value = askinteger(\"숫자 입력\", \"주사위 숫자\", minvalue=1, maxvalue=6)",
+        "value = askinteger(\"숫자 입력\", \"주사위 숫자\", maxvalue=6, minvalue=1)"
+      ],
+      "caseInsensitive": false,
+      "solution": "value = askinteger(\"숫자 입력\", \"주사위 숫자\", minvalue=1, maxvalue=6)",
+      "explain": "`tkinter.simpledialog.askinteger()`는 `minvalue`와 `maxvalue`로 허용 입력 범위를 지정할 수 있습니다."
+    },
+    {
+      "id": "hc-py-60",
+      "category": "GUI(tkinter)",
+      "mode": "oneline",
+      "ref": "실습 12장 · code12-19.py",
+      "title": "한 줄 작성: filedialog 파일 열기 대화상자",
+      "prompt": "`parent=root`, `filetypes=((\"JPG 파일\", \"*.jpg\"), (\"모든 파일\", \"*.*\"))` 옵션으로 파일 경로를 선택해 `filename`에 저장하세요.",
+      "context": "from tkinter.filedialog import *",
+      "accept": [
+        "filename = askopenfilename(parent=root, filetypes=((\"JPG 파일\", \"*.jpg\"), (\"모든 파일\", \"*.*\")))",
+        "filename = askopenfilename(parent=root, filetypes=[(\"JPG 파일\", \"*.jpg\"), (\"모든 파일\", \"*.*\")])",
+        "filename = askopenfilename(filetypes=((\"JPG 파일\", \"*.jpg\"), (\"모든 파일\", \"*.*\")), parent=root)",
+        "filename = askopenfilename(filetypes=[(\"JPG 파일\", \"*.jpg\"), (\"모든 파일\", \"*.*\")], parent=root)"
+      ],
+      "caseInsensitive": false,
+      "solution": "filename = askopenfilename(parent=root, filetypes=((\"JPG 파일\", \"*.jpg\"), (\"모든 파일\", \"*.*\")))",
+      "explain": "`askopenfilename()`은 사용자가 선택한 파일의 전체 경로 문자열을 반환하며 `filetypes` 튜플로 확장자 필터를 지정합니다."
+    }
+  ]
+}
