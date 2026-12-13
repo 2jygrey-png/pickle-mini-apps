@@ -103,6 +103,8 @@
     └── index.html         공개용 결과물 (QuestNote)
 ```
 
+저장소에는 `pylingo-app/` 폴더를 `pylingo/`라는 이름으로 담았습니다. 안쪽(`src/`·`data/`·`notes/`·`rebuild_bundle.py`)은 같고 `public-app/`은 같은 이름으로 나란히 있어서 `rebuild_bundle.py`가 그대로 돕니다.
+
 1. `src/template.html`과 원본 JSON·MD를 고칩니다
 2. `python rebuild_bundle.py`로 `index.html` 두 개를 다시 만듭니다
 3. 데스크톱과 모바일 390×844(좁은 iframe 360×640)에서 콘솔 오류 0, 가로 넘침 0을 확인합니다
