@@ -1910,7 +1910,7 @@
           <h3>식품안전정보원 식품이력퀴즈</h3>
           <p>공공기관 퀴즈</p>
         </div>
-        <span class="badge coral js-dday-badge">D-9</span>
+        <span class="badge grey js-dday-badge">D-9</span>
       </div>
       <div class="dday">
         <span class="dday-num js-dday">D-9</span>
@@ -1927,7 +1927,7 @@
           <h3>행안부 × 다음 사회연대경제 캠페인 3종</h3>
           <p>공공기관 퀴즈</p>
         </div>
-        <span class="badge coral js-dday-badge">D-15</span>
+        <span class="badge grey js-dday-badge">D-15</span>
       </div>
       <div class="dday">
         <span class="dday-num js-dday">D-15</span>
@@ -2190,7 +2190,7 @@
           <h3>사이버 유엔기념공원 헌화</h3>
           <p>배스킨라빈스 3만원 28명 · 12.15 발표</p>
         </div>
-        <span class="badge coral js-dday-badge">D-3</span>
+        <span class="badge grey js-dday-badge">D-3</span>
       </div>
     </article>
 
@@ -2336,7 +2336,7 @@
       출금 게이지는 이번 달이 기본이고 매달 1일에 새로 시작해<br>
       금화 단계는 지금까지의 출금 전체 + 받은 물건 가치로 자라
     </p>
-    <p class="ver"><span id="appVer">v1.3.6</span></p>
+    <p class="ver"><span id="appVer">v1.3.7</span></p>
   </footer>
 
 </div>
@@ -2420,20 +2420,31 @@
     if (days === 0) return {text: 'D-DAY', days: 0};
     return {text: 'D+' + (-days), days: days};
   }
+  /* 배지 색은 이 한 곳에서만 정한다.
+     D-Day ~ D-3은 강조(coral), D-4 이상·발표일 미정·지난 발표는 기본(grey).
+     HTML의 배지 클래스는 grey로 두고 여기서 덮어써서 카드마다 색이 갈리지 않게 한다. */
+  var DDAY_EMPHASIS_DAYS = 3;
+  function paintDdayBadge(badge, info){
+    if (!badge) return;
+    badge.classList.remove('coral');
+    badge.classList.remove('grey');
+    if (info.days >= 0 && info.days <= DDAY_EMPHASIS_DAYS) badge.classList.add('coral');
+    else badge.classList.add('grey');
+  }
   $$('[data-date]').forEach(function(card){
     var iso = card.getAttribute('data-date');
     var info = ddayText(iso);
     var big = $('.js-dday', card);
     var badge = $('.js-dday-badge', card);
-    if (big) big.textContent = info.text;
-    if (badge) badge.textContent = info.text;
-    if (info.days < 0) {
-      if (big) big.classList.add('past');
-      if (badge) { badge.classList.remove('coral'); badge.classList.add('grey'); }
-    } else if (info.days > 3) {
-      if (badge) { badge.classList.remove('coral'); badge.classList.add('grey'); }
+    if (big) {
+      big.textContent = info.text;
+      big.classList.remove('past');
+      big.classList.remove('soon');
+      if (info.days < 0) big.classList.add('past');
+      else if (info.days === 0) big.classList.add('soon');
     }
-    if (info.days === 0 && big) big.classList.add('soon');
+    if (badge) badge.textContent = info.text;
+    paintDdayBadge(badge, info);
   });
 
   /* ---------- 금액 카드 ---------- */
