@@ -9,7 +9,7 @@
 | 폴더 | 이름 | 현재 버전 | 최근 수정 |
 | --- | --- | --- | --- |
 | `apptech-dashboard/` | 지윤이의 앱테크 저금통 | v1.3.6 | 2026-12-12 20:05 |
-| `pylingo/` | PyLingo — 시험 대비 학습 앱 | v1.2.0 | 2026-12-13 20:10 |
+| `pylingo/` | PyLingo — 시험 대비 학습 앱 | v1.3.0 | 2026-12-15 00:40 |
 | `public-app/` | QuestNote — 공개용 학습 플랫폼 | v1.2.0 | 2026-12-13 20:10 |
 | `dev-changelog/` | 지윤이의 개발일지 | v1.5.1 | 2026-12-13 20:25 |
 
@@ -30,7 +30,7 @@
 - 목표에 닿기 전에는 퍼센트가 100%로 보이지 않게 (2,995/3,000P → 99%)
 - 저금통에는 실시간으로 잔액을 확인할 수 있는 항목만 둡니다 (네이버페이 카드는 v1.3.5에서 제거 — 저장 값 자체는 지우지 않았습니다)
 
-### PyLingo — 시험 대비 학습 앱 v1.2.0
+### PyLingo — 시험 대비 학습 앱 v1.3.0
 
 파이썬·웹프로그래밍·확률과통계·기초글쓰기 기말고사를 앞두고 강의자료와 실습 과제를 문제로 바꿔 풀어 보려고 만든 듀오링고형 학습 앱입니다. 자세한 설명은 [`pylingo/README.md`](pylingo/README.md)에 있습니다.
 
@@ -41,8 +41,11 @@
 - 사계절 연출 — 단원 배너 위 계절 프레임 장식과 떨어지는 입자 채집 이스터에그(10개당 +5XP)
 - 테마 4종, 효과음과 로파이 BGM, Open-Meteo 날씨 연동, SHA-256 로컬 계정과 JSON 백업·복원 — 서버 없이 기기 안에서만 저장
 - 엔진 하나(`src/template.html`)에서 개인용과 무료 배포용 `QuestNote`를 함께 빌드 (`rebuild_bundle.py`)
+- 용어 사전 53개(21개 분야) — 개념 노트에서 용어를 누르면 정의가 작은 창으로 뜹다 (v1.3.0)
+- 순서 조립 문항은 문제마다 유효한 순서만 정답으로 인정하고, 예전 저장 키(`pylingo_accounts`·`pylingo_users`·`pylingo_state_v1` 등)의 계정·진도를 한 번만 자동으로 옮깁니다 — 예전 계정으로 로그인해도 기록이 그대로 보입니다 (v1.3.0)
+- 확률과통계 개념 노트에 핵심 개념 해설 5개(베이즈 정리·조건부 PDF·푸아송·초기하 구분·무기억성)와 PMF·PDF 비교를 보강 (v1.3.0, 33,361자 → 45,193자)
 - 만든 방식: Gemini(네온) 기획·검수, Google Antigravity가 코드 작성·빌드, Google Sites 전체 페이지 삽입으로 아이폰에서 실행
-- 저장소 구성: 결과물 `pylingo/index.html`(1,234,603B)과 `public-app/index.html`(326,007B), 그리고 원본 `src/template.html`·`rebuild_bundle.py`·`data/`(과목 JSON 7종)·`notes/`(노트 4종)를 함께 뒀습니다. 2026-12-13 빌드로 동기화했습니다
+- 저장소 구성: 결과물 `pylingo/index.html`(1,606,853B, 2026-12-15 빌드)과 `public-app/index.html`(326,007B), 그리고 원본 `src/template.html`·`rebuild_bundle.py`·`data/`(과목 JSON 7종 + `glossary.json`)·`notes/`(노트 4종)를 함께 뒀습니다. 12-15 판은 Sites 임베드에 올라간 결과물과 `math_notes.md`·`glossary.json`만이고 `src/template.html`·`rebuild_bundle.py`는 12-13 판입니다
 - 수업 자료 원본(`docs/` 강의 PDF·HWP 실습)은 저작권 때문에 저장소에 넣지 않습니다
 
 ### QuestNote — 공개용 학습 플랫폼 v1.2.0

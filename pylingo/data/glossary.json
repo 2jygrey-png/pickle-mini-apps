@@ -1,0 +1,320 @@
+[
+ {
+  "term": "람다식",
+  "category": "파이썬",
+  "desc": "이름 없이 한 줄로 작성하는 익명 함수(lambda). map·filter·sorted의 key 인자 등에서 간결하게 사용합니다.",
+  "example": "sorted(items, key=lambda x: x[1])"
+ },
+ {
+  "term": "클로저",
+  "category": "함수형",
+  "desc": "외부 함수가 종료된 뒤에도 내부 함수가 외부 스코프의 자유 변수를 기억하고 참조할 수 있는 함수 객체입니다.",
+  "example": "def outer(k): return lambda x: x + k"
+ },
+ {
+  "term": "인스턴스 변수",
+  "category": "OOP",
+  "desc": "각 객체(인스턴스)마다 독립적으로 소유하는 속성으로, 보통 생성자(__init__) 안에서 self.변수명으로 정의합니다.",
+  "example": "self.count = 0  # 객체마다 별도 값 유지"
+ },
+ {
+  "term": "클래스 변수",
+  "category": "OOP",
+  "desc": "클래스 본문에 선언되어 해당 클래스의 모든 인스턴스가 공통으로 공유하는 변수입니다.",
+  "example": "class TV: serialNumber = 0"
+ },
+ {
+  "term": "시맨틱 태그",
+  "category": "HTML5",
+  "desc": "<header>, <nav>, <main>, <article>, <footer>처럼 문서의 구조와 의미를 브라우저·검색엔진에 명확히 전달하는 태그입니다.",
+  "example": "<header>, <nav>, <section>, <footer>"
+ },
+ {
+  "term": "포인터",
+  "category": "자료구조·C",
+  "desc": "데이터 값 자체가 아니라 메모리 주소를 저장해 다른 변수나 노드를 간접 참조하는 변수·참조자입니다.",
+  "example": "int *p = &x;  // 또는 연결 리스트의 next 링크"
+ },
+ {
+  "term": "표준편차",
+  "category": "통계",
+  "desc": "분산에 양의 제곱근을 취한 값(σ = √Var)으로, 자료가 평균으로부터 평균적으로 떨어진 정도를 원래 단위로 나타냅니다.",
+  "example": "분산 σ² = 25 → 표준편차 σ = 5"
+ },
+ {
+  "term": "오버라이딩",
+  "category": "OOP",
+  "desc": "부모 클래스에서 상속받은 메소드를 자식 클래스에서 같은 이름·매개변수로 재정의하여 동작을 바꾸는 기법입니다.",
+  "example": "def getSalary(self): return super().getSalary() + self.bonus"
+ },
+ {
+  "term": "연산자 오버로딩",
+  "category": "OOP",
+  "desc": "__add__, __eq__ 같은 특수 메소드를 정의해 사용자 정의 객체에 +, == 등 기본 연산자를 적용할 수 있게 합니다.",
+  "example": "def __add__(self, other): return Vector2D(self.x+other.x, self.y+other.y)"
+ },
+ {
+  "term": "이터레이터",
+  "category": "파이썬",
+  "desc": "__iter__()와 __next__()를 구현해 값을 하나씩 순차 반환하며, 끝에 도달하면 StopIteration 예외를 발생시키는 객체입니다.",
+  "example": "it = iter([1, 2]); next(it)  # 1"
+ },
+ {
+  "term": "제너레이터",
+  "category": "파이썬",
+  "desc": "yield 키워드로 값을 하나씩 지연 생성(lazy evaluation)해 메모리를 절약하는 이터레이터 생성 함수입니다.",
+  "example": "def gen(): yield 1; yield 2"
+ },
+ {
+  "term": "브로드캐스팅",
+  "category": "NumPy",
+  "desc": "크기(shape)가 다른 NumPy 배열 간 산술 연산 시 작은 배열을 자동으로 확장해 원소별 연산을 수행하는 규칙입니다.",
+  "example": "np.array([1, 2, 3]) + 10  # [11, 12, 13]"
+ },
+ {
+  "term": "컴프리헨션",
+  "category": "파이썬",
+  "desc": "반복문과 조건문을 대괄호/중괄호 안에 간결하게 담아 리스트·딕셔너리·세트를 한 줄로 생성하는 문법입니다.",
+  "example": "[x*x for x in range(1, 6) if x % 2 == 0]"
+ },
+ {
+  "term": "정보 은닉",
+  "category": "OOP",
+  "desc": "객체 내부 속성(__balance 등)의 직접 접근을 제한하고 지정된 메소드로만 안전하게 조작하도록 보호하는 원칙입니다.",
+  "example": "self.__balance = 0  # 클래스 외부 직접 접근 차단"
+ },
+ {
+  "term": "다형성",
+  "category": "OOP",
+  "desc": "동일한 메소드 호출이라도 실제 객체의 타입에 따라 서로 다른 동작이 실행되는 객체지향 특성입니다.",
+  "example": "for s in shapes: s.getArea()"
+ },
+ {
+  "term": "MRO",
+  "category": "OOP",
+  "desc": "Method Resolution Order. 다중 상속 시 메소드를 탐색하는 순서로, C.mro()로 확인할 수 있습니다(C3 선형화).",
+  "example": "class C(A, B): pass → C.mro() = [C, A, B, object]"
+ },
+ {
+  "term": "가변형",
+  "category": "자료형",
+  "desc": "생성 후 내부 원소를 제자리(in-place)에서 추가·수정·삭제할 수 있는 자료형(list, dict, set)입니다.",
+  "example": "a = [1, 2]; a.append(3)  # 동일 객체 수정"
+ },
+ {
+  "term": "불변형",
+  "category": "자료형",
+  "desc": "생성 후 내부 값을 변경할 수 없는 자료형(int, float, str, tuple)으로, 딕셔너리 키로 사용할 수 있습니다.",
+  "example": "t = (1, 2); t[0] = 9  # TypeError 발생"
+ },
+ {
+  "term": "깊은 복사",
+  "category": "파이썬",
+  "desc": "copy.deepcopy()로 중첩된 내부 객체까지 완전히 새로 복제해 원본과 참조를 공유하지 않게 만드는 복사입니다.",
+  "example": "clone = copy.deepcopy(nested_list)"
+ },
+ {
+  "term": "슬라이싱",
+  "category": "파이썬",
+  "desc": "시퀀스에서 [시작:끝:간격] 범위의 부분 시퀀스를 새 객체로 추출하는 연산입니다(끝 인덱스는 미포함).",
+  "example": "'Python'[0:4]  # 'Pyth'"
+ },
+ {
+  "term": "박스 모델",
+  "category": "CSS3",
+  "desc": "모든 HTML 요소를 안쪽부터 Content → Padding → Border → Margin의 4중 사각형 상자로 배치하는 CSS 구조입니다.",
+  "example": "padding: 10px; border: 2px solid #000; margin: 16px;"
+ },
+ {
+  "term": "가상 클래스",
+  "category": "CSS3",
+  "desc": ":hover, :focus, :nth-child(even)처럼 요소의 특정 상태나 위치 조건을 선택하는 CSS 선택자입니다.",
+  "example": "tbody tr:nth-child(even) { background: aliceblue; }"
+ },
+ {
+  "term": "이벤트 위임",
+  "category": "JavaScript",
+  "desc": "여러 자식 요소에 각각 리스너를 달지 않고 공통 상위 요소에 한 번만 등록해 e.target으로 분기 처리하는 패턴입니다.",
+  "example": "ul.onclick = e => { if (e.target.tagName === 'LI') ... }"
+ },
+ {
+  "term": "버블링",
+  "category": "JavaScript",
+  "desc": "이벤트가 발생한 가장 안쪽 타깃 요소에서 시작해 부모·조상 요소(window) 방향으로 전파되는 단계입니다.",
+  "example": "addEventListener('click', fn, false)  // 기본 버블 단계"
+ },
+ {
+  "term": "캡처링",
+  "category": "JavaScript",
+  "desc": "이벤트가 최상위 window 객체에서 시작해 실제 타깃 요소로 내려오며 전파되는 단계입니다.",
+  "example": "addEventListener('click', fn, true)  // 캡처 단계 등록"
+ },
+ {
+  "term": "DOM",
+  "category": "웹",
+  "desc": "Document Object Model. HTML 문서를 트리 형태의 객체로 표현해 JavaScript로 구조·내용·스타일을 동적 제어합니다.",
+  "example": "document.getElementById('box').innerHTML = '변경'"
+ },
+ {
+  "term": "BOM",
+  "category": "웹",
+  "desc": "Browser Object Model. window, location, screen, history, navigator 등 브라우저 창과 환경을 제어하는 객체 집합입니다.",
+  "example": "window.open(url, 'myWin', 'width=500,height=400')"
+ },
+ {
+  "term": "웹 스토리지",
+  "category": "HTML5",
+  "desc": "브라우저에 키-값 쌍을 저장하는 클라이언트 저장소. localStorage(영구 유지)와 sessionStorage(탭 종료 시 삭제)로 나뉩니다.",
+  "example": "localStorage.setItem('theme', 'dark')"
+ },
+ {
+  "term": "웹 워커",
+  "category": "HTML5",
+  "desc": "메인 UI 스레드와 분리된 백그라운드 스레드에서 무거운 연산을 수행하며 postMessage/onmessage로 통신합니다.",
+  "example": "const w = new Worker('task.js'); w.postMessage(100);"
+ },
+ {
+  "term": "시간복잡도",
+  "category": "알고리즘",
+  "desc": "입력 크기 n이 커질 때 알고리즘의 기본 연산 횟수가 증가하는 비율을 Big-O 표기법으로 나타낸 척도입니다.",
+  "example": "이진 탐색 O(log n) < 선형 탐색 O(n) < 버블 정렬 O(n²)"
+ },
+ {
+  "term": "이진 탐색",
+  "category": "알고리즘",
+  "desc": "정렬된 배열에서 중간값과 비교해 탐색 범위를 매 단계 절반으로 줄이는 O(log n) 탐색 알고리즘입니다.",
+  "example": "1,024개 정렬 데이터에서 최대 10회 비교로 탐색"
+ },
+ {
+  "term": "안정 정렬",
+  "category": "알고리즘",
+  "desc": "정렬 기준 키가 같은 원소들의 원래 상대 순서가 정렬 후에도 그대로 유지되는 정렬(병합·삽입·버블 정렬 등)입니다.",
+  "example": "[(A,1), (B,1)] 정렬 후에도 (A,1)이 (B,1)보다 앞 유지"
+ },
+ {
+  "term": "해시 테이블",
+  "category": "자료구조",
+  "desc": "해시 함수로 키를 배열 인덱스에 매핑해 평균 O(1) 시간에 삽입·조회·삭제를 수행하는 자료구조(파이썬 dict)입니다.",
+  "example": "counts['apple'] = counts.get('apple', 0) + 1"
+ },
+ {
+  "term": "연결 리스트",
+  "category": "자료구조",
+  "desc": "각 노드가 데이터와 다음 노드 주소(포인터)를 담아 사슬처럼 연결된 선형 자료구조. 임의 접근은 O(n)입니다.",
+  "example": "[head] → [10|next] → [20|next] → None"
+ },
+ {
+  "term": "베이즈 정리",
+  "category": "확률",
+  "desc": "결과 사건 B가 관측된 뒤 그 원인이 Aᵢ였을 사후확률을 역추론하는 공식입니다. (분자: 특정 원인 경로 / 분모: 전체 원인 경로 합)",
+  "example": "$P(A_i \\mid B) = \\frac{P(A_i)P(B \\mid A_i)}{\\sum_{j=1}^n P(A_j)P(B \\mid A_j)}$ (예: A공장 60%·불량2%, B공장 40%·불량5% → 불량일 때 A공장 확률 $\\frac{0.012}{0.032} = 0.375$)"
+ },
+ {
+  "term": "푸아송 분포",
+  "category": "확률분포",
+  "desc": "일정 시간·공간 안에서 드물고 독립적으로 발생하는 사건의 횟수 분포 P(μ). 평균과 분산이 모두 μ로 같으며, n이 크고 p가 작을 때 이항분포 B(n,p) ≈ P(np)로 근사합니다.",
+  "example": "$P(X=x)=\\frac{\\mu^x e^{-\\mu}}{x!}$, $E(X)=V(X)=\\mu$ (예: $B(100,0.02) \\approx P(2)$)"
+ },
+ {
+  "term": "초기하분포",
+  "category": "확률분포",
+  "desc": "한자 超幾何分布(Hypergeometric). 프로그래밍 초기화(初期化, Initialization)와 무관하며, 유한 모집단 N개(성공 D개)에서 비복원추출로 n개 뽑을 때 성공 개수의 분포입니다.",
+  "example": "$V(X) = n\\frac{D}{N}\\left(1-\\frac{D}{N}\\right)\\frac{N-n}{N-1}$ (비복원 유한모집단 수정계수 곱셈)"
+ },
+ {
+  "term": "무기억성",
+  "category": "확률분포",
+  "desc": "이미 s만큼 경과했다는 사실이 앞으로 t 이상 더 걸릴 확률에 영향을 주지 않는 성질. 연속형 지수분포 Exp(θ)와 이산형 기하분포 Geom(p)만 만족합니다.",
+  "example": "$P(X > s+t \\mid X > s) = P(X > t)$ (예: $P(X>200 \\mid X>150) = P(X>50)$)"
+ },
+ {
+  "term": "조건부 확률밀도함수",
+  "category": "결합분포",
+  "desc": "X=x가 주어졌을 때 Y의 밀도함수. 결합 PDF를 y로 적분해 주변 PDF를 먼저 구한 뒤 나누어 도출하며, 조건부 기댓값·분산 계산에 직결됩니다.",
+  "example": "$f_{Y|X}(y \\mid x) = \\frac{f(x,y)}{f_X(x)}$, $E(Y \\mid X=x) = \\int y\\,f_{Y|X}(y \\mid x)\\,dy$"
+ },
+ {
+  "term": "기댓값",
+  "category": "확률·통계",
+  "desc": "확률변수가 취할 수 있는 값에 각 확률(또는 밀도)을 곱해 합산·적분한 이론적 평균 E(X) = μ입니다.",
+  "example": "E(aX + b) = aE(X) + b"
+ },
+ {
+  "term": "분산",
+  "category": "확률·통계",
+  "desc": "확률변수가 평균에서 퍼진 정도를 제곱 평균으로 나타낸 값 Var(X) = E(X²) - [E(X)]²입니다.",
+  "example": "Var(aX + b) = a²Var(X)  (상수 b는 분산에 영향 없음)"
+ },
+ {
+  "term": "이항분포",
+  "category": "확률분포",
+  "desc": "성공 확률 p인 독립 베르누이 시행을 n회 반복할 때 성공 횟수의 분포 X ~ B(n, p). 평균 np, 분산 np(1-p).",
+  "example": "P(X=k) = C(n,k) pᵏ (1-p)ⁿ⁻ᵏ"
+ },
+ {
+  "term": "정규분포",
+  "category": "확률분포",
+  "desc": "평균 μ 중심으로 좌우 대칭인 종 모양 연속확률분포 N(μ, σ²). Z = (X-μ)/σ로 표준화해 확률을 구합니다.",
+  "example": "변곡점은 x = μ ± σ에 위치"
+ },
+ {
+  "term": "신뢰구간",
+  "category": "통계추론",
+  "desc": "표본 통계량을 바탕으로 미지의 모수(μ 등)가 포함될 것으로 기대되는 구간. 신뢰도가 높을수록 구간 폭이 넓어집니다.",
+  "example": "$\\bar{x} \\pm z_{\\alpha/2} \\cdot \\frac{\\sigma}{\\sqrt{n}}$"
+ },
+ {
+  "term": "p-값",
+  "category": "가설검정",
+  "desc": "귀무가설 H₀가 참일 때 관측된 검정통계량 이상으로 극단적인 결과가 나올 확률. p-값 ≤ α이면 H₀를 기각합니다.",
+  "example": "α = 0.05에서 p = 0.012 → 귀무가설 H₀ 기각"
+ },
+ {
+  "term": "공분산",
+  "category": "통계",
+  "desc": "두 확률변수 X, Y가 함께 변하는 선형적 방향과 크기 Cov(X,Y) = E(XY) - E(X)E(Y). 독립이면 0이지만 역은 불성립.",
+  "example": "상관계수 $\\rho = \\frac{\\text{Cov}(X, Y)}{\\sigma_X \\cdot \\sigma_Y}$"
+ },
+ {
+  "term": "두괄식",
+  "category": "글쓰기",
+  "desc": "단락의 맨 첫 문장에 핵심 주장(소주제문)을 제시하고 이어서 근거와 예시를 전개하는 가장 명료한 논리 구성입니다.",
+  "example": "소주제문(결론 먼저) → 이유·근거 → 구체 사례"
+ },
+ {
+  "term": "주제문",
+  "category": "글쓰기",
+  "desc": "글 전체의 핵심 주장을 한 문장의 완결된 평서문으로 압축해 밝히는 문장입니다.",
+  "example": "생성형 AI는 출처 공개를 전제로 대학 과제에 활용되어야 한다."
+ },
+ {
+  "term": "외각주",
+  "category": "글쓰기",
+  "desc": "본문 인용 구절 끝에 위첨자 번호를 달고 페이지 하단에 저자·서명·출판사·연도·쪽수를 밝히는 주석 방식입니다.",
+  "example": "홍길동, 『글쓰기의 이해』, 서울대출판부, 2024, 42쪽."
+ },
+ {
+  "term": "직접 인용",
+  "category": "글쓰기",
+  "desc": "원문의 문구를 그대로 옮기는 인용. 3줄 이하는 본문 안 큰따옴표(\" \"), 4줄 이상은 줄을 바꿔 들여쓰기 블록으로 처리합니다.",
+  "example": "3줄 이하: \"원문 그대로\"¹ / 4줄 이상: 별도 블록 분리"
+ },
+ {
+  "term": "간접 인용",
+  "category": "글쓰기",
+  "desc": "원문의 핵심 내용을 필자 자신의 문장으로 요약·재서술하는 방식으로, 따옴표는 쓰지 않지만 반드시 출처(각주)를 밝혀야 합니다.",
+  "example": "저자는 독창적 관점이 비평의 핵심이라고 강조한다.¹"
+ },
+ {
+  "term": "성급한 일반화",
+  "category": "논리·오류",
+  "desc": "극히 적은 일부 사례나 특수한 경험을 근거로 전체 집단에 대한 보편적 결론을 섣불리 단정하는 비형식적 오류입니다.",
+  "example": "\"한 번 만난 A지역 사람이 불친절했으니 그 지역 사람은 모두 불친절하다.\""
+ },
+ {
+  "term": "순환 논증",
+  "category": "논리·오류",
+  "desc": "증명해야 할 결론을 전제(근거)로 그대로 되풀이해 논리적 근거 없이 제자리를 맴도는 오류입니다.",
+  "example": "\"그 법은 정당하다. 왜냐하면 옳은 법이기 때문이다.\""
+ }
+]
