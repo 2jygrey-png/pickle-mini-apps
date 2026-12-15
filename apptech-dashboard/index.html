@@ -717,7 +717,7 @@
     font-family:var(--title);font-weight:400;
     font-size:16px;line-height:1.25;margin:1px 0 1px;
     letter-spacing:-0.01em;
-    overflow-wrap:anywhere;
+    word-break:keep-all;overflow-wrap:break-word;
   }
   .card-title p{
     margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.35;
@@ -875,6 +875,11 @@
   .ev-chip[aria-pressed="true"]{
     background:var(--ink);border-color:var(--ink);color:var(--paper);
   }
+  /* 정리 버튼 — 보기 칩 줄 오른쪽 끝 */
+  .ev-clean{
+    margin-left:auto;border-style:dashed;color:var(--ink-3);
+  }
+  .card.cleaned{display:none !important}
   .ev-sub{
     grid-column:1 / -1;
     display:flex;align-items:center;gap:7px;
@@ -1046,6 +1051,37 @@
     opacity:.9;
   }
   @media (prefers-color-scheme: dark){.ver span{background:rgba(255,255,255,.05)}}
+
+  /* 정리 결과 알림 */
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%, 8px);
+    bottom:calc(18px + env(safe-area-inset-bottom));
+    z-index:40;display:flex;align-items:center;gap:10px;
+    max-width:min(88vw, 420px);
+    padding:10px 14px;border-radius:14px;
+    background:rgba(28,25,22,.94);color:#FFFDF9;
+    font-size:12.5px;font-weight:600;letter-spacing:-0.01em;line-height:1.35;
+    box-shadow:0 10px 26px rgba(0,0,0,.22);
+    opacity:0;pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast[hidden]{display:none}
+  .toast button{
+    flex:none;font:inherit;font-weight:700;color:var(--gold);
+    background:none;border:0;padding:2px 0;cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  @media (prefers-color-scheme: dark){
+    .toast{background:rgba(240,234,224,.96);color:#231F1B}
+    .toast button{color:#8A5A10}
+  }
+  .past-more{margin:11px 0 0;font-size:11.5px;color:var(--ink-3)}
+  .past-more button{
+    font:inherit;font-weight:700;color:var(--ink-2);
+    background:none;border:0;padding:0 0 0 2px;cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;
+  }
 
   /* coin drop */
   .coin{transform-box:fill-box;transform-origin:center}
@@ -1883,6 +1919,7 @@
       <button type="button" class="ev-chip" data-view="date" aria-pressed="true">발표순</button>
       <button type="button" class="ev-chip" data-view="platform" aria-pressed="false">플랫폼별</button>
       <button type="button" class="ev-chip" data-view="reward" aria-pressed="false">상품별</button>
+      <button type="button" class="ev-chip ev-clean" id="evCleanBtn" aria-label="발표일이 지난 이벤트 정리">🧹 정리</button>
     </div>
 
     <!-- INGRAM -->
@@ -1936,38 +1973,21 @@
       <p class="event-note">발표 시각이 오전 11시라 그때 페이지를 열어 봐야 해. 그날 확인 예약도 걸려 있어.</p>
     </article>
 
-    <!-- 오늘 응모 완료한 공공기관 이벤트 5건 -->
-    <article class="card ev-mini" data-cat="event" data-platform="공공기관" data-reward="페이·상품권" data-date="2026-12-15">
+    <!-- 공공기관 이벤트 (12.15 발표분은 미당첨 확정으로 정리, 광산구는 발표 확인 중) -->
+    <article class="card" data-cat="event" data-platform="공공기관" data-reward="식품·간식" data-date="2026-12-15" data-hold data-prize="배달앱 쿠폰">
       <div class="card-head">
         <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
         <div class="card-title">
-          <h3>국무총리실 소통채널</h3>
-          <p>네이버페이 1만원권 · 12.15 발표</p>
+          <h3>광산구 SNS 만족도 조사</h3>
+          <p>배달앱 쿠폰 1만원 · 100명 · 12.15 발표</p>
         </div>
-        <span class="badge grey js-dday-badge">D-5</span>
+        <span class="badge grey js-dday-badge">D-DAY</span>
       </div>
-    </article>
-
-    <article class="card ev-mini" data-cat="event" data-platform="공공기관" data-reward="식품·간식" data-date="2026-12-15">
-      <div class="card-head">
-        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
-        <div class="card-title">
-          <h3>광산구 SNS 조사</h3>
-          <p>배달앱 쿠폰 · 12.15 발표</p>
-        </div>
-        <span class="badge grey js-dday-badge">D-5</span>
+      <div class="dday">
+        <span class="dday-num js-dday">D-DAY</span>
+        <span class="dday-when"><b>개별 문자로도 안내</b>블로그·카톡 발표는 아직</span>
       </div>
-    </article>
-
-    <article class="card ev-mini" data-cat="event" data-platform="공공기관" data-reward="커피·음료" data-date="2026-12-15">
-      <div class="card-head">
-        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
-        <div class="card-title">
-          <h3>충남문화포털 조사</h3>
-          <p>투썸 기프티콘 · 12.15 발표</p>
-        </div>
-        <span class="badge grey js-dday-badge">D-5</span>
-      </div>
+      <p class="event-note">12.15 밤까지 블로그·카카오톡채널에 결과발표가 안 올라왔어. 발표는 개별 문자로도 오니 문자·메일함을 확인해 봐.</p>
     </article>
 
     <article class="card ev-mini" data-cat="event" data-platform="공공기관" data-reward="페이·상품권" data-date="2026-12-17">
@@ -1992,18 +2012,7 @@
       </div>
     </article>
 
-    <!-- 오늘 참여 완료한 유튜브 댓글 이벤트 7건 -->
-    <article class="card ev-mini" data-cat="event" data-platform="유튜브" data-reward="커피·음료" data-date="2026-12-15">
-      <div class="card-head">
-        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
-        <div class="card-title">
-          <h3>유보라TV 버스킹</h3>
-          <p>스벅 아메리카노 · 12.15 발표</p>
-        </div>
-        <span class="badge grey js-dday-badge">D-5</span>
-      </div>
-    </article>
-
+    <!-- 유튜브 댓글 이벤트 (유보라TV 12.15 미당첨은 정리) -->
     <article class="card ev-mini" data-cat="event" data-platform="유튜브" data-reward="디지털·가전" data-date="2026-12-16">
       <div class="card-head">
         <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
@@ -2182,18 +2191,7 @@
       </div>
     </article>
 
-    <!-- 12/12 참여 완료한 인스타그램 댓글 이벤트 5건 -->
-    <article class="card ev-mini" data-cat="event" data-platform="인스타그램" data-reward="식품·간식" data-date="2026-12-15">
-      <div class="card-head">
-        <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
-        <div class="card-title">
-          <h3>사이버 유엔기념공원 헌화</h3>
-          <p>배스킨라빈스 3만원 28명 · 12.15 발표</p>
-        </div>
-        <span class="badge grey js-dday-badge">D-3</span>
-      </div>
-    </article>
-
+    <!-- 12/12 참여 완료한 인스타그램 댓글 이벤트 4건 -->
     <article class="card ev-mini" data-cat="event" data-platform="인스타그램" data-reward="페이·상품권" data-date="2026-12-23">
       <div class="card-head">
         <span class="mark m-event"><svg><use href="#i-cal"/></svg></span>
@@ -2260,10 +2258,12 @@
         </div>
       </div>
       <ul class="past">
+        <li>12.15 발표 4건 — 미당첨으로 정리 (사이버 유엔기념공원 · 유보라TV · 국무총리실 · 충남문화포털)</li>
         <li>올푸름 메가티슈 체험단 — 미선정으로 종료</li>
         <li>레뷰 · 똑똑리워드 — 본인인증 보류 (나중에 다시 하기)</li>
         <li>서베이링크 — 이번 정리에서 제외</li>
       </ul>
+      <p class="past-more" id="pastMore" hidden></p>
     </article>
 
     <h2 class="group" data-cat="prizes">받은 물건</h2>
@@ -2331,13 +2331,18 @@
       연두에게 최신 현황 점검 요청하기
     </a>
     <p class="tiny">
-      <b>2026.12.12</b> 기준 · 출금 내역 · 받은 물건 · 직접 고친 숫자는 이 앱에 저장돼<br>
+      <b>2026.12.15</b> 기준 · 출금 내역 · 받은 물건 · 직접 고친 숫자는 이 앱에 저장돼<br>
       지갑 칸은 쿠팡캐시처럼 바로 쓸 수 있는 현금성 돈, 받을 돈은 아직 입금되지 않은 금액만 보여<br>
       출금 게이지는 이번 달이 기본이고 매달 1일에 새로 시작해<br>
       금화 단계는 지금까지의 출금 전체 + 받은 물건 가치로 자라
     </p>
-    <p class="ver"><span id="appVer">v1.3.8</span></p>
+    <p class="ver"><span id="appVer">v1.3.9</span></p>
   </footer>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" id="toastAct" hidden></button>
+  </div>
 
 </div>
 
@@ -3732,6 +3737,7 @@
       var order = (evView === 'platform') ? EV_PLATFORM_ORDER : EV_REWARD_ORDER;
       var groups = {}, keys = [];
       evCards.forEach(function(c){
+        if (isCleaned(c)) return;
         var k = c.getAttribute(attr) || '기타';
         if (!groups[k]){ groups[k] = []; keys.push(k); }
         groups[k].push(c);
@@ -3775,6 +3781,119 @@
     });
   });
 
+  /* ---------- 지난 이벤트 정리 (🧹) ---------- */
+  var CLEAN_PREFIX = 'apptech_clean_';
+
+  function evKeyOf(c){
+    if (c.dataset.evKey) return c.dataset.evKey;
+    var k = c.getAttribute('data-ev');
+    if (!k){
+      var h3 = $('.card-title h3', c);
+      k = (h3 ? h3.textContent : '').trim().replace(/\s+/g, '-').slice(0, 40);
+    }
+    if (!k) k = 'ev' + evCards.indexOf(c);
+    c.dataset.evKey = k;
+    return k;
+  }
+  function isCleaned(c){ return c.classList.contains('cleaned'); }
+  function setCleaned(c, on){
+    var k = CLEAN_PREFIX + evKeyOf(c);
+    if (on){ c.classList.add('cleaned'); lsSet(k, '1'); }
+    else { c.classList.remove('cleaned'); lsDel(k); }
+  }
+
+  var toastTimer = null;
+  function hideToast(){
+    var el = $('#toast');
+    if (!el) return;
+    el.classList.remove('on');
+    el.hidden = true;
+  }
+  function showToast(msg, actLabel, actFn){
+    var el = $('#toast');
+    if (!el) return;
+    var m = $('#toastMsg'), b = $('#toastAct');
+    if (m) m.textContent = msg;
+    if (b){
+      if (actLabel){
+        b.hidden = false;
+        b.textContent = actLabel;
+        b.onclick = function(){ hideToast(); if (actFn) actFn(); };
+      } else {
+        b.hidden = true;
+        b.onclick = null;
+      }
+    }
+    el.hidden = false;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, actLabel ? 6000 : 2800);
+  }
+
+  /* '지난 이야기' 카드 아래에 정리해 둔 개수·되돌리기 */
+  function paintPastMore(){
+    var el = $('#pastMore');
+    if (!el) return;
+    var n = evCards.filter(isCleaned).length;
+    if (!n){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '정리해 둔 이벤트 ' + n + '개 · ';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '되돌리기';
+    b.addEventListener('click', function(){
+      evCards.forEach(function(c){ if (isCleaned(c)) setCleaned(c, false); });
+      paintPastMore();
+      updateTabCounts();
+      paintEventView();
+      showToast('정리한 이벤트를 모두 되돌렸어');
+    });
+    el.appendChild(b);
+  }
+
+  /* 발표일이 지났거나(D+) 탈락·종료로 적힌 카드.
+     data-hold 가 붙은 카드는 발표가 늦어져도 자동으로 건드리지 않는다. */
+  function cleanTargets(){
+    return evCards.filter(function(c){
+      if (isCleaned(c) || c.hasAttribute('data-hold')) return false;
+      var r = c.getAttribute('data-result');
+      if (r === 'lose' || r === 'end') return true;
+      var iso = c.getAttribute('data-date');
+      if (!iso) return false;
+      return ddayText(iso).days < 0;
+    });
+  }
+
+  function applyCleanState(){
+    evCards.forEach(function(c){
+      if (lsGet(CLEAN_PREFIX + evKeyOf(c)) === '1') c.classList.add('cleaned');
+      else c.classList.remove('cleaned');
+    });
+    paintPastMore();
+  }
+
+  var cleanBtn = $('#evCleanBtn');
+  if (cleanBtn){
+    cleanBtn.addEventListener('click', function(){
+      var targets = cleanTargets();
+      if (!targets.length){
+        showToast('정리할 이벤트가 없어 · 다 아직 발표 전이야');
+        return;
+      }
+      targets.forEach(function(c){ setCleaned(c, true); });
+      paintPastMore();
+      updateTabCounts();
+      paintEventView();
+      showToast('지난 이벤트 ' + targets.length + '개를 정리했어', '되돌리기', function(){
+        targets.forEach(function(c){ setCleaned(c, false); });
+        paintPastMore();
+        updateTabCounts();
+        paintEventView();
+        showToast('정리한 ' + targets.length + '개를 되돌렸어');
+      });
+    });
+  }
+
   /* ---------- 탭 ---------- */
   var TABS = {
     all: null,
@@ -3805,6 +3924,7 @@
     var counts = {survey:0, wallet:0, event:0};
     $$('#cards .card[data-cat]').forEach(function(c){
       if (c.hasAttribute('data-nocount')) return;
+      if (c.classList.contains('cleaned')) return;
       var cat = c.getAttribute('data-cat');
       if (counts[cat] !== undefined) counts[cat]++;
     });
@@ -3837,6 +3957,7 @@
   paintHeroAvatar();
   paintTagline();
   renderPrizes();
+  applyCleanState();
   renderAll();
   updateTabCounts();
   paintEventView();
