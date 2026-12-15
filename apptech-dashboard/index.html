@@ -2336,7 +2336,7 @@
       출금 게이지는 이번 달이 기본이고 매달 1일에 새로 시작해<br>
       금화 단계는 지금까지의 출금 전체 + 받은 물건 가치로 자라
     </p>
-    <p class="ver"><span id="appVer">v1.3.7</span></p>
+    <p class="ver"><span id="appVer">v1.3.8</span></p>
   </footer>
 
 </div>
@@ -3676,6 +3676,19 @@
   });
   var evOriginal = evCards.slice();
 
+  /* 발표일(data-date) 오름차순 정렬. 발표일이 없는 상시·미정 카드는 뒤로, 같은 날짜는 원래 순서 유지. */
+  function sortByAnnounceDate(list){
+    return list.map(function(c, i){ return {c: c, i: i, d: c.getAttribute('data-date') || ''}; })
+      .sort(function(a, b){
+        if (!a.d && !b.d) return a.i - b.i;
+        if (!a.d) return 1;
+        if (!b.d) return -1;
+        if (a.d !== b.d) return a.d < b.d ? -1 : 1;
+        return a.i - b.i;
+      })
+      .map(function(x){ return x.c; });
+  }
+
   function syncEventCardLabels(){
     evCards.forEach(function(c){
       var h3 = $('.card-title h3', c);
@@ -3713,7 +3726,7 @@
     });
 
     if (evView === 'date'){
-      evOriginal.forEach(function(c){ evAnchor.parentNode.insertBefore(c, evAnchor); });
+      sortByAnnounceDate(evOriginal).forEach(function(c){ evAnchor.parentNode.insertBefore(c, evAnchor); });
     } else {
       var attr = (evView === 'platform') ? 'data-platform' : 'data-reward';
       var order = (evView === 'platform') ? EV_PLATFORM_ORDER : EV_REWARD_ORDER;
@@ -3742,7 +3755,7 @@
         h.appendChild(nm);
         h.appendChild(n);
         evAnchor.parentNode.insertBefore(h, evAnchor);
-        groups[k].forEach(function(c){ evAnchor.parentNode.insertBefore(c, evAnchor); });
+        sortByAnnounceDate(groups[k]).forEach(function(c){ evAnchor.parentNode.insertBefore(c, evAnchor); });
       });
     }
 
